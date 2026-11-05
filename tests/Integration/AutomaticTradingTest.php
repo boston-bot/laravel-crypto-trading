@@ -3,6 +3,7 @@
 namespace Tests\Integration;
 
 use App\Models\Execution\BrokerOrderBinding;
+use App\Models\Execution\DecisionRecord;
 use App\Models\Execution\OrderIntent;
 use App\Models\PaperTrading\SimulationPosition;
 use App\Models\User;
@@ -31,6 +32,19 @@ use Tests\TestCase;
 
 class AutomaticTradingTest extends TestCase
 {
+    public function test_automatic_plan_denial_is_journaled_without_creating_an_order(): void
+    {
+        [$c] = $this->ready();
+        app(ExecutionControls::class)->set($c, $c->user_id, (string) Str::uuid(), true, false, 'Owner pauses entries.');
+        $this->assertSame(0, app(LiveTradingCycle::class)->tick($c->id)['attempted']);
+        $record = DecisionRecord::where('mcp_connection_id', $c->id)->sole();
+        $this->assertSame('submission_blocked', $record->kind);
+        $this->assertNotNull($record->signal_id);
+        $this->assertStringContainsString('paused', $record->payload['reason']);
+        $this->assertSame([], $this->gateway->calls);
+        $this->assertSame(0, OrderIntent::where('mcp_connection_id', $c->id)->count());
+    }
+
     public function test_missing_cycles_raise_operational_health_alert_and_off_disables_the_expectation(): void
     {
         [$c] = $this->ready();
