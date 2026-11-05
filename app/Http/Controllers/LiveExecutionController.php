@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\McpConnection;
 use App\Services\Execution\AutomaticTrading;
 use App\Services\Execution\BrokerOutcomes;
+use App\Services\Execution\DecisionHistory;
 use App\Services\Execution\ExecutionControls;
 use App\Services\Execution\ExecutionJournal;
 use App\Services\Execution\LivePolicies;
@@ -17,6 +18,18 @@ use Illuminate\Http\Request;
  */
 class LiveExecutionController extends Controller
 {
+    public function decision(Request $request, DecisionHistory $history)
+    {
+        $data = $request->validate(['request_id' => ['required', 'uuid'], 'symbol' => ['required', 'string', 'max:16'],
+            'kind' => ['required', 'in:owner_note,retrospective,selling_suspended,selling_resumed'],
+            'reason' => ['required', 'string', 'max:6000'], 'entry_intent_id' => ['nullable', 'integer', 'min:1'],
+            'confirm_control' => ['required_if:kind,selling_suspended,selling_resumed', 'accepted']]);
+        $history->record($this->connection($request), $request->user()->id, $data['request_id'], $data['symbol'], $data['kind'],
+            ['reason' => $data['reason'], 'origin' => 'owner_form'], null, isset($data['entry_intent_id']) ? (int) $data['entry_intent_id'] : null);
+
+        return $this->done('Decision recorded. A selling suspension blocks future app submissions for this position; orders already sent to Robinhood may still fill.');
+    }
+
     public function startAutomatic(Request $request, AutomaticTrading $automatic)
     {
         $data = $request->validate(['request_id' => ['required', 'uuid'], 'base_version' => ['required', 'integer', 'min:0'],

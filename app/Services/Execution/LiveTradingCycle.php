@@ -80,6 +80,8 @@ final class LiveTradingCycle
                                     }
                                     $plan = app(SubmissionChecks::class)->plan($connection, $signal);
                                     if ($plan['reason'] !== null) {
+                                        app(DecisionHistory::class)->blocked($connection, $signal, $plan['reason']);
+
                                         continue;
                                     }
                                     $intent = app(ExecutionJournal::class)->stage($connection, $connection->user_id, $signal->id,

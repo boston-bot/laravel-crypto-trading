@@ -522,3 +522,6 @@ External checks actually performed:
 Remaining blockers:
 Next milestone:
 ```
+
+
+November 5 decision tracing increment: encrypted append-only decision records, scoped owner selling controls, historical notes, per-signal submission denials, and Control Center history. Additive migration `000039`; original signals/fills remain intact. See [Decision tracing](DECISION-TRACING.md) for verification and runtime evidence.

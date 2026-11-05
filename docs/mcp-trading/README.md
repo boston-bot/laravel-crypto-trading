@@ -1,5 +1,7 @@
 # MCP trading application: start here
 
+November 5 decision tracing: append-only encrypted owner choices, retrospective outage reviews, per-signal automatic submission denials and position-specific selling suspensions. Notes cannot change execution; explicit holds are enforced through the final send boundary and do not carry into later positions. [Behavior and verification](DECISION-TRACING.md).
+
 October 29 M6 submission receipts **deployed `5f1dcf8`**, migration `000038` batch 22, readiness healthy: a validated, correlated placement response can prove its returned broker order ID despite a different reference. Both keys/terms are retained encrypted; history-only matching stays strict and ambiguous submissions are never replayed. Authenticated PSX recovery verified filled exactly once, managed exit context, zero blocking dispatches and no external-order pause. Future live receipts remain unobserved. [Behavior, tests and rollout](M6-SUBMISSION-RECEIPTS.md).
 
 October 28 M6 reconciliation repair **deployed as `1532adf`** (also included in runtime descendant `1a6c864`): persistent dashboard/health reporting, explicit owner-link recovery, immediate reconciliation from fresh stored history, and safe failure categories. Authenticated CRWD link verified filled exactly once; zero blocking dispatches, managed exit context and automatic health `ok`. Different references still require explicit ownership proof. No migration or policy change. [Incident, tests and rollout](M6-ORDER-RECONCILIATION-REPAIR.md).

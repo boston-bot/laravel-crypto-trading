@@ -56,6 +56,7 @@ Route::prefix('mcp')->middleware([McpResponsePrivacy::class, 'auth', FinancialAc
     Route::post('/control/versions/{version}/restore', [ControlCenterController::class, 'restore'])->whereNumber('version')->middleware('throttle:10,1')->name('mcp.control.restore');
     Route::post('/control/versions/{version}/apply-paper', [ControlCenterController::class, 'apply'])->whereNumber('version')->middleware('throttle:10,1')->name('mcp.control.apply');
     Route::post('/control/live/policy', [LiveExecutionController::class, 'policy'])->middleware('throttle:10,1')->name('mcp.live.policy');
+    Route::post('/control/live/decision', [LiveExecutionController::class, 'decision'])->middleware('throttle:30,1')->name('mcp.live.decision');
     Route::post('/control/live/automatic/start', [LiveExecutionController::class, 'startAutomatic'])->middleware('throttle:10,1')->name('mcp.live.automatic.start');
     // A stop must remain available even after the start endpoint's throttle has been exhausted.
     Route::post('/control/live/automatic/stop', [LiveExecutionController::class, 'stopAutomatic'])->name('mcp.live.automatic.stop');

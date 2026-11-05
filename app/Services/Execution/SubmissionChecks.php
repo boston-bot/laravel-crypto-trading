@@ -85,6 +85,9 @@ class SubmissionChecks
         if ($controls['emergency_disabled']) {
             return $deny('execution_emergency_disabled');
         }
+        if ($signal->side === 'SELL' && app(DecisionHistory::class)->sellingHeld($c, $signal->symbol)) {
+            return $deny('owner_suspended_position_selling');
+        }
         if (Incident::where('scope', $scope)->whereIn('incident_key', [BrokerOutcomes::MISMATCH, BrokerOutcomes::MISSING])->where('state', '!=', 'resolved')->exists()) {
             return $deny('execution_reconciliation_review_required');
         }

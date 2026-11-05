@@ -75,6 +75,9 @@ final class ExecutionJournalFixture
         $scope = $bound?->bound_account_id ? AccountScope::key($bound) : null;
         // Test owner only: transactional trigger disable permits narrowly scoped committed-fixture cleanup.
         DB::transaction(function () use ($connection, $scope) {
+            DB::statement('ALTER TABLE "mcp_trading"."mcp_decision_records" DISABLE TRIGGER USER');
+            DB::table('mcp_decision_records')->where('mcp_connection_id', $connection)->delete();
+            DB::statement('ALTER TABLE "mcp_trading"."mcp_decision_records" ENABLE TRIGGER USER');
             foreach (self::TABLES as $suffix) {
                 DB::statement('ALTER TABLE "mcp_trading"."mcp_execution_'.$suffix.'" DISABLE TRIGGER USER');
             }

@@ -9,6 +9,7 @@
         'limit_offset_bps' => 'Limit offset (basis points)', 'quote_max_age_seconds' => 'Maximum quote age (seconds) · 1–60'];
     $saved = $policy?->payload ?? [];
 @endphp
+@include('mcp.dashboard.decision-history')
 <x-panel title="Live execution boundary" subtitle="Owner policy, controls and broker-confirmed outcomes. Separate from paper trading." icon="shield">
     @if($controls['emergency_disabled'])
         <x-callout tone="bad" title="Emergency disable engaged">Every live claim is denied, buys and sells. A claimed order not yet sent is withdrawn.</x-callout>

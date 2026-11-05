@@ -9,6 +9,7 @@ use App\Models\Monitoring\ExternalOrder;
 use App\Models\Monitoring\Incident;
 use App\Services\Broker\Agentic\Capabilities;
 use App\Services\Broker\Agentic\Operation;
+use App\Services\Execution\DecisionHistory;
 use App\Services\Execution\ExecutionControls;
 use App\Services\Execution\ExecutionDispatcher;
 use App\Services\Execution\ExecutionFailure;
@@ -298,7 +299,13 @@ class LiveExecutionDispatchTest extends TestCase
         $this->assertStringStartsWith('withdrawn_', $this->journalState($intent)[1]);
     }
 
-    public function test_live_exit_uses_actual_fills_ignores_paper_state_and_survives_restart_and_watchlist_failure(): void
+    public static function exitHoldVariants(): array
+    {
+        return [[false], [true]];
+    }
+
+    #[DataProvider('exitHoldVariants')]
+    public function test_live_exit_uses_actual_fills_ignores_paper_state_and_survives_restart_and_watchlist_failure(bool $holdDuringReview): void
     {
         [$c, $intent] = $this->ready();
         $before = DB::table('mcp_paper_portfolios')->where('mcp_connection_id', $c->id)->first();
@@ -327,6 +334,18 @@ class LiveExecutionDispatchTest extends TestCase
         $this->assertNull($plan['reason'], json_encode($plan));
         $this->assertSame($intent->payload['quantity'], $plan['draft']['quantity']);
         $sell = app(ExecutionJournal::class)->stage($c, $c->user_id, $exit->id, $plan['draft'] + ['expires_at' => now()->addMinute()->toISOString()]);
+        if ($holdDuringReview) {
+            $this->gateway->calls = [];
+            $this->gateway->beforeReview = fn () => app(DecisionHistory::class)->record($c, $c->user_id, (string) Str::uuid(), 'DEMO',
+                'selling_suspended', ['reason' => 'Owner chose hold during order preview.'], null, $intent->id);
+            $this->assertSame('withdrawn', app(ExecutionDispatcher::class)->dispatch($c, $c->user_id, $sell->id));
+            $this->assertSame(['open', 'review'], $this->gateway->calls, 'An owner hold must win before the final place request.');
+            $this->assertSame(['withdrawn', 'withdrawn_owner_suspended_position_selling'], $this->journalState($sell));
+            $this->assertNotNull((new DecisionHistory)->sellingHeld($c, 'DEMO'), 'Suspension survives a new service instance.');
+            $this->assertSame($exit->id, (new StrategySignals)->recordLiveExits($c, $c->user_id)->sole()->id, 'Original sell signal is preserved.');
+
+            return;
+        }
         $this->assertSame('accepted', app(ExecutionDispatcher::class)->dispatch($c, $c->user_id, $sell->id));
         $this->assertSame('SELL', $sell->payload['side']);
         config(['paper.signal_handoff_enabled' => true]);
