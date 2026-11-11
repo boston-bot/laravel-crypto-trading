@@ -25,9 +25,17 @@ must review and enable automatic trading against the new version. Do not edit an
 existing policy or activation, bypass the fingerprint check, or reset session
 counts. Preserve the CRWD selling suspension.
 
-At the source verification checkpoint, the authenticated localhost session was
-awaiting owner sign-in. Runtime application and activation must be verified
-separately before reporting the four-order policy active.
+Runtime verification: release `e0fa1d8` deployed with healthy `/ready` and doctor
+checks and no pending migrations. An encrypted backup was verified and copied
+offsite before deployment. After the owner signed in, the authenticated Control
+Center applied policy v3. Comparing decrypted v2/v3 payloads confirmed that only
+`max_orders_per_session` changed, from 2 to 4. Account decision records #275 and
+#277 preserve the request and application outcome. CRWD selling remains suspended.
+
+The expected `automatic_authorization_or_policy_changed` gate blocks the prior
+activation. The open Control Center activation form is handed to the owner for
+its final real-order enable action. The policy is saved; automatic trading must
+not be reported active until that separate action is completed and verified.
 
 Next milestone: continue the existing bounded execution pilot; this change does
 not advance the crypto or strategy roadmap.
