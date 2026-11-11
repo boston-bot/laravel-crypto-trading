@@ -525,3 +525,8 @@ Next milestone:
 
 
 November 5 decision tracing increment: encrypted append-only decision records, scoped owner selling controls, historical notes, per-signal submission denials, and Control Center history. Additive migration `000039`; original signals/fills remain intact. See [Decision tracing](DECISION-TRACING.md) for verification and runtime evidence.
+
+November 11 owner-requested session cap: regression verified four permitted claims
+and rejection of the fifth, including cancelled claims. Account policy application
+and activation are separate authenticated operator steps; no migration or default
+policy change. [Evidence and rollout requirements](SESSION-ORDER-LIMIT-2026-11-11.md).
