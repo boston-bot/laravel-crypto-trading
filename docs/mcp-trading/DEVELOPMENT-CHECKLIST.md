@@ -625,3 +625,7 @@ five minutes. Authenticated Enable now refreshes expired metadata read-only
 before locked activation, preserving all checks and showing actionable HTML
 refusals. PostgreSQL 30 tests / 241 assertions plus Composer/Pint/build pass;
 no migration. Owner's final activation retry remains pending.
+
+Activation repair deployed `7365a0a`; doctor/build/ready passed, research review2
+and original books/journal remain verified. Authenticated Enable form prepared;
+owner final click/result pending. Decision #524.

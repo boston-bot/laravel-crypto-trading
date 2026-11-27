@@ -133,3 +133,11 @@ recovery checkpoint invariant is exercised; transactional fixtures correctly
 refused activation until that test setup was corrected. No migration or pinned
 research engine/source change is needed for this controller/view repair.
 Final owner re-enable and observation remain pending at this checkpoint.
+
+Repair deployed as **`7365a0a`**; no pending migrations, build/doctor/ready
+healthy. The authenticated retry form was opened with the existing two owner
+confirmations; the final Enable action was handed to the owner. Runtime
+research report has continuation review 2, no block, both unchanged version-2
+$500 books and passing one-step replay. Decision **#524** records policy v5,
+the observed stale-read refusal, repair and pending owner retry separately from
+any future activation outcome.
