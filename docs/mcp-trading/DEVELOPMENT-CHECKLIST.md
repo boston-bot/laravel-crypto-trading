@@ -550,3 +550,11 @@ write-confirmation and ID-resolution blockers, and a $5M/$10M policy mismatch;
 the owner-supplied task schedule is daily at 8:00. Research-task addendum and
 one paper hypothesis prepared; no task resumed and no live rule changed.
 [Audit, diagnosis and paper protocol](RESEARCH-PIPELINE-REVIEW-2026-11-27.md).
+
+November 27 external-task follow-up: owner selected preserving the verified
+weekday discovery :00 / catalyst :30 cycle. Both existing prompts saved/reread
+with pinned three-list access, liquidity alignment and honest coverage reporting;
+paused discovery resumed, both active. Direct reads verified 20/20/27 members.
+Connector-required edit confirmation remains in force; no watchlist mutation or
+future-run success claimed. Decision #515; documentation-only, no migration or
+deployment. [Verified repair and remaining limit](RESEARCH-PIPELINE-REVIEW-2026-11-27.md#verified-external-task-repair-november-27).

@@ -171,6 +171,48 @@ No live order or execution-policy change was performed by this work.
 This is a bounded operator reconciliation, not a new automatic corporate-action
 hook. New events can still need reconciliation. SIGI remains unclassified under
 the existing rule. Decision #509 records the owner request, task evidence and
-repair. The external tasks and their schedules remain untouched pending explicit
-owner instruction; the supplied daily schedule and visible paused notices are
-not treated as proof of current hourly execution.
+repair. At that checkpoint the external tasks remained untouched; the supplied
+daily schedule and visible paused notices did not prove current hourly execution.
+
+## Verified external-task repair, November 27
+
+After explicit owner authorization, inspected the existing tasks in Chrome's
+ChatGPT Scheduled UI. The saved configuration differed from the earlier pasted
+daily prompt: discovery runs weekdays at :00, 08:00–17:00; catalysts run weekdays
+at :30, 08:30–16:30. Both select Central Time. Together they supply the half-hour
+cycle. The owner explicitly chose to preserve that cycle. Discovery was paused;
+catalysts were already active despite an older paused notice in its chat.
+
+Saved and reopened both prompts to verify the `research_watchlist_v2026_11_27`
+repair addendum. It supplies only the three existing pinned list identities,
+retrieved from the account-scoped application's 18:00:08 UTC revision, so tasks
+need not enumerate other lists. Direct read-only connector calls verified all
+three returned names and custom-list ownership, with counts **20 / 20 / 27**.
+No watchlist mutation was used for verification.
+
+The saved prompts explicitly called the $5M threshold an earlier policy update.
+The repair retains that floor for discovery but requires the app's current $10M
+floor before Core/Growth nomination; $5M–$10M ideas may only be staged in Awaiting
+with that blocker. It does not lower application policy or force list churn.
+Coverage now reports actual symbols screened, unfinished scope, source/bar times,
+and distinct incomplete/read-blocked/edit-blocked outcomes. Proposed edits remain
+separate from verified completed edits.
+
+Resumed discovery and observed the success notification. Final UI showed both
+tasks active (next displayed runs 12:30 and 13:00 Central); schedules were not
+changed and no duplicate was created. Local UI evidence:
+`/private/tmp/research-tasks-repaired-2026-11-27.png`.
+
+**Remaining delivery limit:** Robinhood connector `add_to_watchlist` and
+`remove_from_watchlist` explicitly require user confirmation. Neither prompt nor
+this repair removes that requirement. When confirmation is unavailable, tasks
+must report `EDIT_BLOCKED` and a concrete proposed batch; no alternate write route
+or approval-setting change is authorized. A future scheduled run and successful
+confirmed edit remain unobserved. Research-only boundaries remain intact.
+
+Encrypted decision **#515** records the owner's choice and verified outcome.
+This follow-up changes external task instructions/status and documentation only;
+no PHP change, migration, new deployment, risk change, or order was needed. The
+next milestone is to observe repaired scheduled reads/coverage and resolve actual
+proposed edits through the connector's confirmation flow before evaluating the
+research-only paper hypothesis.
