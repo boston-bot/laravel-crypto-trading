@@ -141,3 +141,36 @@ No live parameter change follows automatically, even if the candidate passes.
 
 Next milestone: operator-reviewed research-task repair and a research-only PHP
 implementation of this one paper candidate, after the delivery audit is reliable.
+
+## Verification and runtime follow-up
+
+Composer validation and scoped Pint passed. Dedicated PostgreSQL audit,
+watchlist and corporate-action suites: **39 tests / 244 assertions**. Audit tests
+verify no provider call or database mutation, account-scope isolation, exclusion
+of paper/future observations, stale-revision labeling, deduplication of repeated
+eligibility reasons and rejection of unauthorized/ambiguous/future windows.
+
+Deployed `9413560` after encrypted backup
+`mcp-trading-20261127T172440Z.dump.enc` (verified, copied offsite). Build, doctor
+and readiness passed; no migration/backfill required for the audit command.
+The real read-only command over 14:30–17:20 UTC returned 217 live evaluations,
+122 market-filter waits and 56 eligibility-unavailable results. Failure reasons
+overlap; these counts do not establish missed profitable trades.
+
+Reconciled the six reviewed historical dividends through the existing
+`PaperCorporateActions` service after new read-only inputs. Application records
+5, 7, 9, 11, 13 and 15 are `no_effect` / `settled_before_paper_exposure`; all six
+returned `observed_window_reconciled`. Each operation checked no prior paper
+fill/open order and unchanged paper cash, reserved cash and ledger version.
+The first operator wrapper accidentally locked portfolio before connection and
+encountered a deadlock with scheduled work after two committed symbols. The
+uncommitted attempt rolled back; remaining symbols succeeded with the normal
+connection-before-portfolio lock order. No journal rows were deleted or edited.
+No live order or execution-policy change was performed by this work.
+
+This is a bounded operator reconciliation, not a new automatic corporate-action
+hook. New events can still need reconciliation. SIGI remains unclassified under
+the existing rule. Decision #509 records the owner request, task evidence and
+repair. The external tasks and their schedules remain untouched pending explicit
+owner instruction; the supplied daily schedule and visible paused notices are
+not treated as proof of current hourly execution.
