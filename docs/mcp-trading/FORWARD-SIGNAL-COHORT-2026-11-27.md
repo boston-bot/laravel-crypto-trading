@@ -101,3 +101,30 @@ Runtime doctor confirmed database `postgres`, schema `mcp_trading`, restricted
 role `mcp_trading_runtime`, owner `admin`. Encrypted backup
 `mcp-trading-20261127T182448Z.dump.enc` passed verification and offsite copy before
 deployment (SHA-256 `6e49de826c6fdd25a9379bf949079703f273423782ddcea27dfb698e9616906c`).
+
+## Runtime activation
+
+Deployed **`2e03cd5`** with the reviewed owner migration. Migration `000040`
+applied successfully; both tables are owned by `admin`, and the restricted
+runtime role has SELECT/INSERT. Build and `/ready` passed. No existing table or
+policy was backfilled or changed.
+
+Enabled only the new `MCP_FORWARD_SIGNAL_COHORT_ENABLED` flag, recached config
+and refreshed services. Registered **cohort 1** at
+**2026-11-27 18:27:11.933024 UTC** (12:27 Central), freezing live policy **v4**
+with its existing 12-position cap. Definition fingerprint:
+`15eb577686fcde966e0199688c2c7767f9fb534ccdf5203c23c2d53cf3441295`.
+Initial capture and report passed: **zero observations, no incompatibility**.
+The native scheduler log subsequently verified
+`mcp:forward-signals record --scheduled` completed at **18:28:05 UTC** (272.50 ms).
+Report remained empty; a scheduler invocation is not a captured market signal.
+
+The app's stored XNYS calendar reports November 27's early close at **18:00 UTC**
+(noon Central), before registration, and the next regular open November 30 at
+14:30 UTC. No after-close observations or weekend activity were fabricated.
+The prospective entry dataset has not yet received a real source evaluation.
+The paired-portfolio performance checkpoint remains unstarted.
+
+Encrypted decision **#517** records authorization, deployment, registration and
+limits. Live trading rules, policy v4, brokerage approvals, watchlists and the
+owner's CRWD selling suspension remain unchanged.

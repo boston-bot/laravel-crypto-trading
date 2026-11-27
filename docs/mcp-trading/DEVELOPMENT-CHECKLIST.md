@@ -569,3 +569,10 @@ November 27 prospective signal cohort: additive `000040`, default-off independen
 capture of actual post-registration equity evaluations, frozen live policy and
 versions, encrypted immutable paired observations and report. No fill/portfolio
 simulation or performance-checkpoint activation. [Behavior, tests and limits](FORWARD-SIGNAL-COHORT-2026-11-27.md).
+
+Runtime follow-up: deployed `2e03cd5`, owner migration `000040`, doctor/build/
+readiness passed. Enabled independent research recorder; cohort 1 registered at
+18:27:11 UTC under unchanged policy v4, with zero initial observations and no
+incompatibility. Native 18:28 scheduled invocation completed. Registration was
+after the app calendar's early close; real prospective entry capture and paired
+portfolio performance remain unobserved/unimplemented respectively. Decision #517.

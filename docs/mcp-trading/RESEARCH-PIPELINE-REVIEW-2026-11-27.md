@@ -270,3 +270,22 @@ The next owner-authorized increment adds the [prospective paired signal
 cohort](FORWARD-SIGNAL-COHORT-2026-11-27.md). It begins recording matched entry
 evidence after registration, while keeping the full independent-portfolio
 performance checkpoint pending. Do not treat signal-pair capture as paper fills.
+
+## Completed catalyst retry
+
+After the owner's “retry now,” invoked **Run now** once for the existing catalyst
+task in ChatGPT's Scheduled UI; no schedule or task identity was changed. The
+12:28 Central report completed with `research_watchlist_v2026_11_27` and states
+all three direct-ID reads succeeded with matching names/identities, **20/20/27**
+members, no duplicates and no capacity violation. It correctly distinguishes
+membership verification from technical eligibility and uses $10M for nomination.
+
+The report is explicitly `RESEARCH_INCOMPLETE`: it reviewed ANET and CRWD from
+the lists plus outside candidate MU at catalyst level, leaving 65 current
+members without fresh technical/catalyst screening. It did not independently
+retrieve completed November 27 daily bars or current spreads. Its market/news
+claims are external research text, not independently verified facts here.
+**Zero additions/removals/moves, no writes attempted**; therefore no successful
+edit or resolved edit-confirmation workflow is claimed. This verifies a completed
+post-repair read/report, not a full review or unattended maintenance. The next
+research coverage priority is the 27 Awaiting names and then Core/Growth risks.
