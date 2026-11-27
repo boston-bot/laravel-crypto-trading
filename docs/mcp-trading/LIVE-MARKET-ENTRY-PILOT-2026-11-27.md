@@ -89,3 +89,30 @@ trigger. Verified encrypted/offsite backup:
 `3aae92d458ece73b0e3ca475dda86be436397831b5b71f38f1bb683f7a0c1e0c`.
 Runtime/operator activation is recorded separately after observation; these
 synthetic checks do not claim a successful broker order or strategy return.
+
+## Observed deployment; operator action pending
+
+Deployed **`02ffe69`**, owner migration `000042` **batch 26**. Build, schema
+doctor and `/ready` passed. Research continuation **review 1 / revision 1**
+accepted this reviewed source integration under current live policy v4. The
+original trial 1 definition and sole step were not rewritten; exact replay
+passed and both books remain version 2, $500 cash, zero orders/fills. Paper,
+monitoring and reconciliation workers are healthy; recent failed jobs zero.
+
+At the final read, current live policy is still **v4 / strict**, account automatic
+activation **v9 ON**, controls **v10** (buy pause false, emergency disable false)
+and activation reason null. The pilot selector is deployed but **not applied**.
+Refreshing the previously signed-in Chrome tab showed the localhost operator
+sign-in page, so authenticated final application is pending. The owner was
+asked to sign in to `/mcp/dashboard/control`; no session/credentials were copied
+or bypassed. Browser financial-action rules require the owner to perform final
+live activation. Decision **#523** records explicit owner approval, deployment,
+unchanged live controls and the precise pending step.
+
+After sign-in, prepare the existing live-policy form with all saved fields
+unchanged and select **Experimental: strong-stock pullbacks at half risk in
+weak markets**. The owner applies the policy and enables automatic trading
+under that new fingerprint. Verify that only `market_entry_mode` changed; then
+append another paper continuation review for the actual new policy ID and
+verify original books/journal again. Do not claim Monday pilot readiness until
+these policy, activation and research checks are observed.

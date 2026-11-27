@@ -610,3 +610,10 @@ admission and sizing, strict default/rollback. Additive `000042` records immutab
 continuation of the unchanged paper-study books. PostgreSQL 156 tests / 1,099
 assertions, Composer/Pint/build passed; no broker write used as a test.
 [Behavior and rollout](LIVE-MARKET-ENTRY-PILOT-2026-11-27.md).
+
+Pilot rollout: deployed `02ffe69`; migration `000042` batch 26, build/doctor/ready
+healthy. Paper continuation review 1 preserved trial 1, both $500 cash books and
+its original one-step verified journal. Final live mode remains strict v4 with
+existing automation v9 ON. Chrome refreshed to sign-in; authenticated owner
+policy application/rearm and subsequent paper policy-ID continuation remain
+pending. Decision #523; no live order used as a test.

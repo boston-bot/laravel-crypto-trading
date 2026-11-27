@@ -1,5 +1,12 @@
 # MacBook setup and operations guide
 
+November 27 bounded live-entry revision: [pilot operation and strict rollback](LIVE-MARKET-ENTRY-PILOT-2026-11-27.md).
+Apply the experimental selector through the authenticated live-policy form,
+then re-enable automatic trading for its new fingerprint. Preserve the two
+independent research books with an explicit `mcp:forward-paper review` followed
+by `verify`; the new live mode does not change their frozen v4 risk or turn
+retrospective data into forward observations.
+
 October 29 submission receipts: deploy additive migration `000038` with the owner helper after verified backup/restore. A valid correlated placement response can bind its exact broker order ID despite a different returned reference; both keys are stored encrypted and the original intent key never changes. Lost responses still need original-reference proof or an owner link. Historical unknown intents do not gain receipts retroactively. Preserve account activation, policy, approval settings and recovery checkpoint. [Details and rollout](M6-SUBMISSION-RECEIPTS.md).
 
 October 28 reconciliation procedure: the automatic panel now shows blocking journal intents independently of the latest cycle. Use **Review and reconcile broker orders** to reach the owner-link form. Recognizing/reviewing an external order alone does not resolve an unknown intent. Compare symbol, side, exact quantity and creation time, then explicitly link the broker order belonging to that intent. A different broker reference is never automatically accepted as proof. Fresh verified stored history is reconciled immediately after linking; otherwise the order remains blocking until monitoring confirms it. Never resend the old intent or clear the checkpoint. [Incident and verification](M6-ORDER-RECONCILIATION-REPAIR.md).
