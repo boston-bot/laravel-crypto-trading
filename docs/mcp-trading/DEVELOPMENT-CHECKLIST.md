@@ -542,3 +542,11 @@ crypto bounds unchanged. PostgreSQL 28 tests / 240 assertions; no migration.
 Data audit found only two completed live trades despite many repeated evaluations;
 no strategy-edge conclusion or parameter optimization. [Capacity and proposed
 forward-review protocol](FORWARD-REVIEW-2026-11-27.md).
+
+November 27 research audit increment: read-only `mcp:strategy-audit` over scoped
+stored watchlist/live-equity evidence, with overlapping failures and explicit
+unknown discovery coverage. Actual research chats expose paused-task notices,
+write-confirmation and ID-resolution blockers, and a $5M/$10M policy mismatch;
+the owner-supplied task schedule is daily at 8:00. Research-task addendum and
+one paper hypothesis prepared; no task resumed and no live rule changed.
+[Audit, diagnosis and paper protocol](RESEARCH-PIPELINE-REVIEW-2026-11-27.md).
