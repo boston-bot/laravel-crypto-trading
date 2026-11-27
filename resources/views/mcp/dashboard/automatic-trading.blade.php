@@ -34,6 +34,7 @@
             <p class="note">Automatic execution is disabled in runtime configuration. Monitoring continues.</p>
         @else
             <details><summary>Enable automatic trading</summary>
+                <p class="note">Enabling refreshes expired account-eligibility data with a read-only account sync. Incomplete or ineligible evidence keeps trading blocked.</p>
                 <form method="post" action="{{ route('mcp.live.automatic.start') }}" class="stack">@csrf
                     <input type="hidden" name="account_scope" value="{{ $automaticScope }}">
                     <input type="hidden" name="request_id" value="{{ Illuminate\Support\Str::uuid() }}">

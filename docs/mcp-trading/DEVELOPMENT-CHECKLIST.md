@@ -617,3 +617,11 @@ its original one-step verified journal. Final live mode remains strict v4 with
 existing automation v9 ON. Chrome refreshed to sign-in; authenticated owner
 policy application/rearm and subsequent paper policy-ID continuation remain
 pending. Decision #523; no live order used as a test.
+
+Operator follow-up: owner applied pilot policy v5 at 21:20:35 UTC; only entry
+mode changed. Paper continuation review 2 preserves frozen v4 risk/books/history
+and exact replay passes. Re-enable 409 traced to account eligibility older than
+five minutes. Authenticated Enable now refreshes expired metadata read-only
+before locked activation, preserving all checks and showing actionable HTML
+refusals. PostgreSQL 30 tests / 241 assertions plus Composer/Pint/build pass;
+no migration. Owner's final activation retry remains pending.

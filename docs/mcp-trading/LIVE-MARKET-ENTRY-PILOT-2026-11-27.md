@@ -90,7 +90,7 @@ trigger. Verified encrypted/offsite backup:
 Runtime/operator activation is recorded separately after observation; these
 synthetic checks do not claim a successful broker order or strategy return.
 
-## Observed deployment; operator action pending
+## Observed deployment and operator policy application
 
 Deployed **`02ffe69`**, owner migration `000042` **batch 26**. Build, schema
 doctor and `/ready` passed. Research continuation **review 1 / revision 1**
@@ -99,20 +99,37 @@ original trial 1 definition and sole step were not rewritten; exact replay
 passed and both books remain version 2, $500 cash, zero orders/fills. Paper,
 monitoring and reconciliation workers are healthy; recent failed jobs zero.
 
-At the final read, current live policy is still **v4 / strict**, account automatic
-activation **v9 ON**, controls **v10** (buy pause false, emergency disable false)
-and activation reason null. The pilot selector is deployed but **not applied**.
-Refreshing the previously signed-in Chrome tab showed the localhost operator
-sign-in page, so authenticated final application is pending. The owner was
-asked to sign in to `/mcp/dashboard/control`; no session/credentials were copied
-or bypassed. Browser financial-action rules require the owner to perform final
-live activation. Decision **#523** records explicit owner approval, deployment,
-unchanged live controls and the precise pending step.
+The owner signed in and applied **live policy v5** at
+**2026-11-27T21:20:35.125255Z**. Decrypted comparison with frozen v4 confirmed
+that **only `market_entry_mode` changed**, to the pilot. Paper continuation
+**review 2 / revision 2**, at **21:22:16 UTC**, accepted the actual new policy ID
+while retaining frozen v4 book risk/costs, both $500 balances and original
+one-step verified journal. No original definition or trading history reset.
 
-After sign-in, prepare the existing live-policy form with all saved fields
-unchanged and select **Experimental: strong-stock pullbacks at half risk in
-weak markets**. The owner applies the policy and enables automatic trading
-under that new fingerprint. Verify that only `market_entry_mode` changed; then
-append another paper continuation review for the actual new policy ID and
-verify original books/journal again. Do not claim Monday pilot readiness until
-these policy, activation and research checks are observed.
+Decision **#523** preserves the earlier authenticated handoff and explicit
+owner authorization. No session/credentials were copied or bypassed. The
+browser's financial-action rules require the owner to perform final activation.
+
+## Activation 409 repair
+
+The owner's re-enable attempt returned a generic 409. The saved policy was
+correct; account eligibility in the latest complete snapshot (21:00:11 UTC)
+was older than the five-minute activation requirement. Automatic activation v9
+remained pinned to v4, correctly blocking new submissions under v5; controls
+v10 and broker approval expectation were unchanged.
+
+The authenticated Enable endpoint now refreshes **expired** account metadata
+through the existing read-only monitor before taking activation locks. The
+domain gate still independently requires fresh, complete, eligible evidence
+afterward. Fresh evidence needs no extra read. Failed/partial/ineligible reads
+cannot enable trading or release controls. HTML refusals return to the Control
+Center with actionable errors; JSON still returns 409. There is no order
+gateway call or relaxation of quote/submission freshness.
+
+Dedicated PostgreSQL activation-refresh/automatic-trading/account-eligibility/
+form/pilot checks: **30 tests / 241 assertions passed**; Composer, Pint, diff and
+frontend build passed. Tests use committed synthetic fixtures so the real
+recovery checkpoint invariant is exercised; transactional fixtures correctly
+refused activation until that test setup was corrected. No migration or pinned
+research engine/source change is needed for this controller/view repair.
+Final owner re-enable and observation remain pending at this checkpoint.

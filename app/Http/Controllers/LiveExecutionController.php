@@ -3,6 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\McpConnection;
+use App\Models\Monitoring\Run;
+use App\Models\Monitoring\Snapshot;
+use App\Services\Execution\AccountEligibility;
 use App\Services\Execution\AutomaticTrading;
 use App\Services\Execution\BrokerOutcomes;
 use App\Services\Execution\DecisionHistory;
@@ -10,7 +13,9 @@ use App\Services\Execution\ExecutionControls;
 use App\Services\Execution\ExecutionJournal;
 use App\Services\Execution\LivePolicies;
 use App\Services\Monitoring\AccountScope;
+use App\Services\Monitoring\Monitor;
 use Illuminate\Http\Request;
+use Symfony\Component\HttpKernel\Exception\HttpException;
 
 /**
  * Owner actions for the live boundary. None of them enables brokerage writes, starts a dispatcher or sends an order;
@@ -34,7 +39,33 @@ class LiveExecutionController extends Controller
     {
         $data = $request->validate(['request_id' => ['required', 'uuid'], 'base_version' => ['required', 'integer', 'min:0'],
             'confirm_automatic' => ['accepted'], 'confirm_exclusive_executor' => ['accepted']]);
-        $automatic->set($this->connection($request), $request->user()->id, $data['request_id'], true, (int) $data['base_version'], true);
+        $connection = $this->connection($request);
+        try {
+            // Off-hours monitoring may be hourly. Refresh expired metadata before taking activation locks;
+            // the domain boundary still independently requires a fresh, complete, eligible account afterward.
+            if ($connection->status === 'connected' && $connection->account_role === 'agentic_monitoring') {
+                $snapshot = Snapshot::where('mcp_connection_id', $connection->id)->where('scope', AccountScope::key($connection))->where('status', 'complete')
+                    ->whereIn('run_id', Run::where('mcp_connection_id', $connection->id)->where('auth_generation', $connection->auth_generation)->select('id'))->latest('publication_version')->first();
+                if ($snapshot && app(AccountEligibility::class)->reason($connection, $snapshot) === 'account_trading_eligibility_stale') {
+                    $refresh = app(Monitor::class)->sync($connection->id, 'activation-refresh:'.$data['request_id'], 'activation_refresh');
+                    abort_unless($refresh->status === 'complete', 409, 'Account refresh did not complete. Sync the account and retry enabling; trading remains blocked.');
+                }
+            }
+            $automatic->set($connection, $request->user()->id, $data['request_id'], true, (int) $data['base_version'], true);
+        } catch (HttpException $failure) {
+            if ($failure->getStatusCode() !== 409 || $request->expectsJson()) {
+                throw $failure;
+            }
+            $message = match ($failure->getMessage()) {
+                'account_trading_eligibility_stale' => 'Account eligibility is still stale. Sync the account and retry enabling.',
+                'account_trading_eligibility_unverified' => 'The broker account refresh did not verify trading eligibility. Sync the account and review the broker connection before retrying.',
+                'account_not_eligible_for_agentic_trading' => 'The broker account is not currently eligible for agentic trading.',
+                'broker_approval_setting_differs' => 'The broker approval setting does not match your saved live policy. Review both settings.',
+                default => 'Activation checks did not pass. Refresh the Control Center and review the account, policy and recovery status before retrying.',
+            };
+
+            return redirect()->route('mcp.dashboard', ['page' => 'control'])->withErrors(['automatic_trading' => $message.' Automatic trading was not re-enabled.']);
+        }
 
         return $this->done('Automatic trading enabled under your current live policy. The next scheduled cycle may submit real orders.');
     }
