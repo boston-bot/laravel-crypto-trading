@@ -583,3 +583,14 @@ sizing/cost rules, exact accounting/action handling, queue delivery with freshne
 checks, daily/capacity/claim controls, coverage and read-only replay. New research
 gate defaults off; separate worker and health probes. No live strategy change.
 [Protocol, implementation and tests](FORWARD-PAPER-TRIAL-2026-11-27.md).
+
+Independent-paper runtime evidence: deployed `798260e`, owner migration `000041`
+batch 25; PostgreSQL 121 tests / 697 assertions, Composer/Pint/build/doctor/ready
+passed. Trial 1 registered at 19:50:42 UTC under unchanged live policy v4 with
+two virtual $500 cash-only books. Dedicated worker acknowledged its probe; native
+19:51 clock step and read-only replay passed, including persistence after worker
+restart. Inception date correctly inadequate after early close; zero fills and
+no performance claim. Old internal signal-only recorder retired with history
+preserved; external research cadence and live controls unchanged. Decision #519.
+Next: prospective coverage, separately reviewed cost amendment before the frozen
+December 31 expiry, then the preregistered manual performance checkpoint.

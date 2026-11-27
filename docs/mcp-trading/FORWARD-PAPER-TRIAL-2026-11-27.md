@@ -152,3 +152,42 @@ existing ledger mutation is included. Verified encrypted backup
 `mcp-trading-20261127T194124Z.dump.enc` (1,273,868,503 bytes), SHA-256
 `9f01c382880f74824963c428fbc081318d99ac572013b6404867f1eea6d3f7bf`,
 was copied offsite before deployment.
+
+## Verified runtime activation
+
+Deployed implementation `798260e` on November 27. The production build,
+schema identity check and `/ready` passed. Owner-applied migration `000041`
+is batch 25; all three new tables are owned by `admin` with the runtime grants
+needed for their respective append/versioned writes and immutable triggers.
+No existing ledger was backfilled. Installed only the dedicated
+`local.investing-ops.forward-paper` LaunchAgent and enabled
+`MCP_FORWARD_PAPER_TRIAL_ENABLED=true`.
+
+Trial **1**, connection 1, registered at **2026-11-27T19:50:42.830352Z** under
+unchanged live policy **v4**. Frozen definition SHA-256:
+`978df7471b714a50bd94ec8141de4a14d8317c0595571cd837a0806f949e56ff`.
+Both books started with virtual cash **$500**, no positions, pending orders or
+carry-in. The former internal signal-only cohort remains preserved; its recorder
+is disabled (`MCP_FORWARD_SIGNAL_COHORT_ENABLED=false`) because this independent
+portfolio study supersedes it. The external discovery/catalyst tasks and their
+combined half-hour cadence were not changed.
+
+The worker acknowledged its exact queue probe at **19:50:43 UTC**. The native
+scheduler's **19:51:06 UTC** clock step atomically advanced both books to version
+2. It correctly recorded the after-close inception date as **inadequate**, with
+unknown opening/terminal samples and no backdated observations. Both books still
+hold $500 cash, zero positions, zero orders/fills and no accounting/version
+blocks. Read-only deterministic verification passed its one journal step, also
+after a dedicated-worker restart; `/ready` remained healthy. Research health is
+`ok`; this is operational readiness, not evidence of strategy returns. The next
+regular session in the stored broker calendar is November 30, 14:30–21:00 UTC
+(8:30 a.m.–3 p.m. Central), conditional on local uptime and source availability.
+
+The applied live policy ID/fingerprint was rechecked against the frozen v4
+snapshot and is unchanged. No live order, approval, selling control or risk limit
+was changed. Account-scoped encrypted **Decision #519** records the owner's
+choice, separate recommendation, actual activation and limitations. The next
+stage is prospective coverage and later manual review; live adoption remains a
+separate decision. Reviewed-cost expiry on December 31 remains a real stop and
+will need an explicit versioned amendment before this longer study can continue
+into 2027.
