@@ -76,3 +76,13 @@ The owner has approved the capacity change, not a strategy parameter change.
 
 The immediate follow-up is reliable forward collection, not a parameter search.
 See [the experiment register](STRATEGY-EXPERIMENTS.md) and [decision tracing](DECISION-TRACING.md).
+
+## Verified policy application
+
+Release `5405429` deployed healthy after verified encrypted/offsite backup
+`mcp-trading-20261127T161309Z.dump.enc`; frontend build completed and no migrations
+were pending. The authenticated Control Center applied policy v4 at 10:15:31
+Central. Decrypted payload comparison confirmed only `max_open_positions`
+changed 8 to 12; automatic OFF, emergency disable and CRWD suspension remain.
+Decision records #494/#495 preserve the request and application. The forward
+protocol above is proposed guidance, not a newly enabled evaluation automation.
