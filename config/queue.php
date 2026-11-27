@@ -31,6 +31,11 @@ return [
 
     'connections' => [
 
+        'mcp_forward_paper' => [
+            'driver' => 'database', 'connection' => null, 'table' => 'jobs', 'queue' => 'forward-paper',
+            'retry_after' => 90, 'after_commit' => true,
+        ],
+
         'sync' => [
             'driver' => 'sync',
         ],

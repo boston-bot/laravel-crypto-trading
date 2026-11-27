@@ -9,7 +9,7 @@ use App\Services\PaperTrading\SignalRules;
 use App\Support\Mcp\Decimal;
 use Brick\Math\RoundingMode;
 
-/** REGIME-RS-001 replay-only admission adapter. Entry/exit/sizing remain in the shared engine. */
+/** REGIME-RS-001 research admission for replay/independent forward paper. Live rules never consume this selector. */
 final class RegimeRelativeStrength
 {
     public const ID = 'regime_rs_001';

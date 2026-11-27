@@ -1,5 +1,10 @@
 # End-to-end implementation plan
 
+November 27 research follow-up: independent forward-paper books extend the
+registered REGIME-RS-001 signal cohort, using the existing PHP rules with separate
+simulated accounting and a bounded worker. No brokerage submission or AI loop.
+[Scope, operations and verification](FORWARD-PAPER-TRIAL-2026-11-27.md).
+
 October 26 M6 source increment: all submission checks now rerun after preview, optional fresh account metadata denies execution when eligibility is unknown, and live exit state comes from app-attributed broker fills in the shared strategy engine. Explicit paper/live signal source identity and a composite cycle/source constraint prevent ledger crossover. Migration `000033` is test-only; both new read/evaluation flags default off. No runtime migration, deployment, activation or broker call. [Evidence and remaining M6 work](M6-LIVE-EXITS-AND-SUBMISSION-EVIDENCE.md).
 
 October 25 M6 second source increment: versioned owner live policy and controls, real local submission checks on broker-confirmed state, and broker-confirmed outcomes/fills reconciled from read-only order history. No write gateway, dispatcher or activation; live writes disabled; no runtime migration or deployment. [Evidence and next work](M6-LIVE-POLICY-AND-OUTCOMES-EVIDENCE.md).

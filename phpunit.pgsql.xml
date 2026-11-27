@@ -71,6 +71,7 @@
         <env name="TRADING_APPROVER_EMAILS" value="" force="true"/>
         <env name="MCP_STRATEGY_EXPERIMENTS_ENABLED" value="false" force="true"/>
         <env name="MCP_FORWARD_SIGNAL_COHORT_ENABLED" value="false" force="true"/>
+        <env name="MCP_FORWARD_PAPER_TRIAL_ENABLED" value="false" force="true"/>
         <env name="MCP_HISTORICAL_QUOTE_REPLAY_ENABLED" value="false" force="true"/>
         <env name="ALPACA_DATA_ENABLED" value="false" force="true"/>
         <env name="ALPACA_KEY" value="" force="true"/>

@@ -576,3 +576,10 @@ readiness passed. Enabled independent research recorder; cohort 1 registered at
 incompatibility. Native 18:28 scheduled invocation completed. Registration was
 after the app calendar's early close; real prospective entry capture and paired
 portfolio performance remain unobserved/unimplemented respectively. Decision #517.
+
+November 27 independent-paper implementation: additive `000041`, two versioned
+encrypted books and immutable paired journals, shared deterministic entry/exit/
+sizing/cost rules, exact accounting/action handling, queue delivery with freshness
+checks, daily/capacity/claim controls, coverage and read-only replay. New research
+gate defaults off; separate worker and health probes. No live strategy change.
+[Protocol, implementation and tests](FORWARD-PAPER-TRIAL-2026-11-27.md).

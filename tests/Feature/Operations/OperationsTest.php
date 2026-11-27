@@ -82,6 +82,19 @@ class OperationsTest extends TestCase
         DB::table('jobs')->where('queue', $queue)->delete();
     }
 
+    public function test_forward_paper_worker_probe_is_conditional_and_detects_a_stopped_worker(): void
+    {
+        $health = app(OperationsHealth::class);
+        $this->assertArrayNotHasKey('queue_forward-paper', $health->evaluate());
+        config(['strategy_experiments.forward_paper_enabled' => true]);
+        $health->probeQueues();
+        $this->assertNotNull(ComponentStatus::where('component', 'probe:forward-paper')->first());
+        $this->travel(16)->minutes();
+        $this->assertSame('critical', $health->evaluate()['queue_forward-paper']['status']);
+        $this->work('forward-paper', 'mcp_forward_paper');
+        $this->assertSame('ok', $health->evaluate()['queue_forward-paper']['status']);
+    }
+
     public function test_incident_episodes_resolve_reopen_and_acknowledgement_covers_the_ongoing_episode(): void
     {
         $this->record('health:disk', 'critical', 'operations');

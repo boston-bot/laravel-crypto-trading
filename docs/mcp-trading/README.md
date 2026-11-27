@@ -1,5 +1,10 @@
 # MCP trading application: start here
 
+November 27 independent forward-paper portfolios: paired, separately accounted
+baseline/candidate books, frozen owner policy, realistic bounded simulated fills,
+exits/actions, gap-aware coverage and deterministic journal replay. Default-off,
+with no live rule/order change. [Behavior, commands and verification](FORWARD-PAPER-TRIAL-2026-11-27.md).
+
 November 27 prospective research increment: registered paired signal evidence
 freezes the owner policy and captures baseline/candidate outcomes only from
 post-registration live evaluations. No fills, independent portfolios or
