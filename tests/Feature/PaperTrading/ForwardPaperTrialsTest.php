@@ -8,6 +8,7 @@ use App\Models\PaperTrading\ForwardPaperStep as Step;
 use App\Models\PaperTrading\MarketInput;
 use App\Services\Broker\Agentic\BrokerGateway;
 use App\Services\Execution\LivePolicies;
+use App\Services\Execution\MarketEntryPolicy;
 use App\Services\Monitoring\Monitor;
 use App\Services\PaperTrading\Experiments\ExperimentDefinition;
 use App\Services\PaperTrading\Experiments\ForwardPaperBook;
@@ -30,6 +31,55 @@ use Tests\TestCase;
 class ForwardPaperTrialsTest extends TestCase
 {
     use RefreshDatabase;
+
+    public function test_reviewed_live_selector_change_preserves_frozen_books_and_journal_then_continues(): void
+    {
+        [$c, $trial] = $this->registered();
+        $service = app(ForwardPaperTrials::class);
+        $original = $trial->definition;
+        $books = Book::orderBy('id')->get()->map(fn ($b) => [$b->version, $b->fingerprint])->all();
+        $step = Step::sole()->fingerprint;
+        $policy = array_diff_key($original['policy']['payload'], ['cost_schedule' => true]);
+        app(LivePolicies::class)->apply($c, $c->user_id, 1, (string) Str::uuid(), ['market_entry_mode' => MarketEntryPolicy::PILOT] + $policy);
+        $this->assertSame('live_policy_changed', $service->report($c, $c->user_id)['blocked_reason']);
+        $request = (string) Str::uuid();
+        $review = $service->reviewContinuation($c, $c->user_id, $request);
+        $this->assertSame($review->id, $service->reviewContinuation($c, $c->user_id, $request)->id);
+        $this->assertSame($original, $trial->fresh()->definition);
+        $this->assertSame($books, Book::orderBy('id')->get()->map(fn ($b) => [$b->version, $b->fingerprint])->all());
+        $this->assertSame($step, Step::sole()->fingerprint);
+        $this->assertNull($service->report($c, $c->user_id)['blocked_reason']);
+        $this->travelTo(CarbonImmutable::parse('2026-10-19T13:45:00Z'));
+        $input = $this->quote($c);
+        $service->tick($c, $c->user_id, $input->id);
+        $this->assertSame($review->id, Step::latest('id')->first()->payload['continuation_review_id']);
+        $this->assertSame(2, $service->verify($c, $c->user_id)['verified_steps']);
+        try {
+            DB::transaction(fn () => DB::table('mcp_forward_paper_reviews')->where('id', $review->id)->update(['payload' => 'tampered']));
+            $this->fail('Review mutation accepted.');
+        } catch (QueryException) {
+            $this->assertSame($review->fingerprint, $review->fresh()->fingerprint);
+        }
+        app(LivePolicies::class)->apply($c, $c->user_id, 2, (string) Str::uuid(), ['risk_per_trade_pct' => '0.5'] + $policy);
+        try {
+            $service->reviewContinuation($c, $c->user_id, (string) Str::uuid());
+            $this->fail('Risk change accepted as unchanged research.');
+        } catch (HttpException $e) {
+            $this->assertSame(409, $e->getStatusCode());
+        }
+    }
+
+    public function test_continuation_cannot_accept_changed_research_engine_or_input_sources(): void
+    {
+        $base = ['app/Services/PaperTrading/Experiments/ForwardPaperBook.php' => 'book', 'app/Services/PaperTrading/Experiments/ForwardPaperInputs.php' => 'input',
+            'app/Services/PaperTrading/Experiments/RegimeRelativeStrength.php' => 'admission', 'app/Services/PaperTrading/StrategySignals.php' => 'live'];
+        $this->assertTrue(ForwardPaperTrials::reviewableSources($base, array_replace($base, ['app/Services/PaperTrading/StrategySignals.php' => 'new_live'])));
+        foreach (array_slice(array_keys($base), 0, 3) as $source) {
+            $this->assertFalse(ForwardPaperTrials::reviewableSources($base, array_replace($base, [$source => 'different'])));
+            $this->assertFalse(ForwardPaperTrials::reviewableSources($base, array_diff_key($base, [$source => true])));
+        }
+        $this->assertFalse(ForwardPaperTrials::reviewableSources($base, $base + ['unknown.php' => 'new_dependency']));
+    }
 
     private function registered(): array
     {

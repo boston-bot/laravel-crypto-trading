@@ -11,6 +11,7 @@ use App\Models\User;
 use App\Services\Execution\BrokerOutcomes;
 use App\Services\Execution\ExecutionControls;
 use App\Services\Execution\ExecutionJournal;
+use App\Services\Execution\MarketEntryPolicy;
 use App\Services\Monitoring\AccountScope;
 use App\Services\Monitoring\ExternalOrders;
 use App\Services\Monitoring\IncidentRecorder;
@@ -67,6 +68,11 @@ class LiveExecutionControlsTest extends TestCase
         $this->assertFalse(ExecutionPolicy::latest('version')->first()->payload['allow_fractional']);
         $this->assertFalse(config('mcp.brokerage_writes_enabled'));
         $this->get('/mcp/dashboard/control')->assertOk()->assertSee('Live execution boundary')->assertSee('Version 3')->assertSee('Brokerage writes disabled');
+        $this->assertSame(MarketEntryPolicy::STRICT, MarketEntryPolicy::assess(null, ['status' => 'unavailable'], $latest->payload)['mode']);
+        $pilot = ['account_scope' => $scope, 'base_version' => 3, 'request_id' => (string) Str::uuid(), 'confirm_live_policy' => '1',
+            'live' => $this->form(['market_entry_mode' => MarketEntryPolicy::PILOT])];
+        $this->post($url, $pilot)->assertRedirect();
+        $this->assertSame(MarketEntryPolicy::PILOT, ExecutionPolicy::latest('version')->first()->payload['market_entry_mode']);
         app()->instance('env', 'local');
         $this->post($url, $body)->assertStatus(419);
     }

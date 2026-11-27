@@ -12,9 +12,11 @@ use App\Models\PaperTrading\Portfolio;
 use App\Models\PaperTrading\SimulationOrder;
 use App\Models\PaperTrading\StrategyCycle;
 use App\Models\PaperTrading\StrategySignal;
+use App\Models\PaperTrading\SymbolProfile;
 use App\Models\User;
 use App\Services\Execution\LivePolicies;
 use App\Services\Execution\LivePositionFacts;
+use App\Services\Execution\MarketEntryPolicy;
 use App\Services\Monitoring\AccountScope;
 use App\Support\Mcp\Decimal;
 use Carbon\CarbonImmutable;
@@ -153,6 +155,10 @@ final class StrategySignals
                     $report['earnings'] = $earnings;
                     $open = ! $live && SimulationOrder::where('paper_portfolio_id', $portfolio->id)->where('symbol', $symbol)->whereIn('status', ['open', 'partial'])->exists();
                     $cooldown = $position['last_exit_at'] === null ? null : $this->sessionsSince($position['last_exit_at'], $cutoff);
+                    $marketAdmission = $live ? MarketEntryPolicy::assess($validProfile ? $profile->payload : null, $earnings, $livePolicy->payload) : null;
+                    if ($live) {
+                        $report['market_entry'] = $marketAdmission + ['policy_id' => $livePolicy->id, 'policy_fingerprint' => $livePolicy->fingerprint];
+                    }
                     $result = match (true) {
                         ! config('mcp.external_order_detection_enabled') => SignalRules::result('unavailable', 'external_order_detection_disabled'),
                         $eligibility['status'] !== 'eligible' => SignalRules::result('unavailable', 'eligibility_'.$eligibility['status']),
@@ -165,7 +171,7 @@ final class StrategySignals
                         $position['last_exit_at'] !== null && $cooldown < $parameters['values']['cooldown_sessions'] => SignalRules::result('wait', 'reentry_cooldown'),
                         $cutoff->lt(CarbonImmutable::parse($session['opens_at'])->addMinutes($parameters['values']['entry_delay_minutes'])) => SignalRules::result('wait', 'opening_entry_delay'),
                         $earnings['status'] !== 'pass' => SignalRules::result($earnings['status'] === 'blocked' ? 'wait' : 'unavailable', $earnings['status'] === 'blocked' ? 'earnings_blackout' : 'earnings_date_unknown'),
-                        $profile->payload['market']['filter'] !== 'on' => SignalRules::result('wait', 'market_filter_off'),
+                        ($live ? $marketAdmission['blocked'] : $profile->payload['market']['filter'] !== 'on') => SignalRules::result('wait', 'market_filter_off'),
                         default => app(SignalRules::class)->entry($profile->payload, $quote['ask'], $parameters['values']),
                     };
                     $report['cooldown_elapsed_sessions'] = $cooldown;
@@ -189,6 +195,19 @@ final class StrategySignals
 
             return StrategySignal::where('cycle_id', $cycle->id)->whereIn('symbol', $selected)->orderBy('symbol')->get();
         });
+    }
+
+    /** Submission rechecks current stored history/profile lineage, not only the earlier signal's daily profile ID. */
+    public function liveEntryProfileCurrent(McpConnection $c, SymbolProfile $profile, CarbonImmutable $at): bool
+    {
+        $history = app(PaperMarketReferences::class)->verifiedHistory($c, $profile->symbol, $at);
+        $benchmark = app(PaperMarketReferences::class)->verifiedHistory($c, SignalParameters::current()['values']['benchmark_symbol'], $at);
+        $previous = $this->session($at)['previous_session'] ?? null;
+
+        return $profile->profile_version === ProfileCalculator::VERSION && $profile->parameters_version === StrategyParameters::VERSION &&
+            ($profile->payload['evidence']['parameters_hash'] ?? null) === StrategyParameters::current()['hash'] &&
+            $history['read'] && $benchmark['read'] && $profile->history_read_id === $history['read_id'] && $profile->benchmark_read_id === $benchmark['read_id'] &&
+            $profile->session_date->toDateString() === $previous && ($benchmark['read']->payload['facts']['last_session'] ?? null) === $previous;
     }
 
     /** The shared exit rules, re-evaluated from live fills and current stored evidence. No signal or ledger writes. */

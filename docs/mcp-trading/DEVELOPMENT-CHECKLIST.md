@@ -603,3 +603,10 @@ entry observations across five names. No weak-market closed-trade outcomes and
 no live promotion. PostgreSQL regression tests 30/155 passed. No migration or
 runtime change; forward trial preserved. Decision #520 records the owner's goal
 and recommendation separately. [Evidence](REGIME-RS-EXISTING-DATA-2026-11-27.md).
+
+November 27 owner-approved live-entry pilot: versioned selective weak-market
+pullbacks at half risk, immutable signal policy facts, fresh final-boundary
+admission and sizing, strict default/rollback. Additive `000042` records immutable
+continuation of the unchanged paper-study books. PostgreSQL 156 tests / 1,099
+assertions, Composer/Pint/build passed; no broker write used as a test.
+[Behavior and rollout](LIVE-MARKET-ENTRY-PILOT-2026-11-27.md).

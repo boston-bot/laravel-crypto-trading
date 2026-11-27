@@ -11,7 +11,7 @@ use Throwable;
 
 class McpForwardPaperCommand extends Command
 {
-    protected $signature = 'mcp:forward-paper {action=report : start, tick, report or verify} {--account= : Operator connection ID} {--request= : Registration UUID} {--scheduled}';
+    protected $signature = 'mcp:forward-paper {action=report : start, tick, report, verify or review} {--account= : Operator connection ID} {--request= : Registration/review UUID} {--scheduled}';
 
     protected $description = 'Independent baseline/candidate forward-paper books; never broker orders or live settings';
 
@@ -19,7 +19,7 @@ class McpForwardPaperCommand extends Command
     {
         $action = $this->argument('action');
         $scheduled = $this->option('scheduled');
-        if (! in_array($action, ['start', 'tick', 'report', 'verify'], true) || ($scheduled && ($action !== 'tick' || $this->option('account') !== null)) ||
+        if (! in_array($action, ['start', 'tick', 'report', 'verify', 'review'], true) || ($scheduled && ($action !== 'tick' || $this->option('account') !== null)) ||
             (! $scheduled && (! is_string($this->option('account')) || ! ctype_digit($this->option('account'))))) {
             $this->error('Use start/tick/report --account, or tick --scheduled.');
 
@@ -46,6 +46,7 @@ class McpForwardPaperCommand extends Command
                     'tick' => $service->tick($c, $c->user_id),
                     'report' => $service->report($c, $c->user_id),
                     'verify' => $service->verify($c, $c->user_id),
+                    'review' => ['review_id' => $service->reviewContinuation($c, $c->user_id, (string) $this->option('request'))->id],
                 };
                 $this->line(json_encode($result, JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES));
             } catch (Throwable $e) {

@@ -28,13 +28,14 @@ class ForwardPaperTrialConcurrencyTest extends TestCase
             TestDatabaseGuard::check(DB::connection()->getDriverName(), DB::connection()->getDatabaseName(), 'postgres');
             DB::transaction(function () {
                 $ids = ForwardPaperTrial::where('mcp_connection_id', $this->fixture)->pluck('id');
-                foreach (['mcp_forward_paper_steps', 'mcp_forward_paper_trials'] as $table) {
+                foreach (['mcp_forward_paper_reviews', 'mcp_forward_paper_steps', 'mcp_forward_paper_trials'] as $table) {
                     DB::statement('ALTER TABLE "mcp_trading"."'.$table.'" DISABLE TRIGGER USER');
                 }
+                DB::table('mcp_forward_paper_reviews')->whereIn('trial_id', $ids)->delete();
                 DB::table('mcp_forward_paper_steps')->whereIn('trial_id', $ids)->delete();
                 DB::table('mcp_forward_paper_books')->whereIn('trial_id', $ids)->delete();
                 DB::table('mcp_forward_paper_trials')->whereIn('id', $ids)->delete();
-                foreach (['mcp_forward_paper_steps', 'mcp_forward_paper_trials'] as $table) {
+                foreach (['mcp_forward_paper_reviews', 'mcp_forward_paper_steps', 'mcp_forward_paper_trials'] as $table) {
                     DB::statement('ALTER TABLE "mcp_trading"."'.$table.'" ENABLE TRIGGER USER');
                 }
             });
@@ -61,6 +62,10 @@ class ForwardPaperTrialConcurrencyTest extends TestCase
             $this->assertSame(2, $book->version);
         }
         $this->race('tick', 'unused');
+        $this->assertSame(1, ForwardPaperStep::where('trial_id', $ids[0])->count());
+        $reviews = $this->race('review', (string) Str::uuid());
+        $this->assertCount(1, array_unique($reviews));
+        $this->assertSame(1, DB::table('mcp_forward_paper_reviews')->where('trial_id', $ids[0])->count());
         $this->assertSame(1, ForwardPaperStep::where('trial_id', $ids[0])->count());
         config(['strategy_experiments.forward_paper_enabled' => true]);
         $this->travelTo(CarbonImmutable::parse('2026-10-19T13:45:00Z'));

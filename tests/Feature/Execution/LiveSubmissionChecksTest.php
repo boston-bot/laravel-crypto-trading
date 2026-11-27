@@ -85,7 +85,8 @@ class LiveSubmissionChecksTest extends TestCase
         foreach ([['risk_per_trade_pct' => '1.1'], ['max_position_pct' => '21'], ['max_position_pct' => '0'], ['daily_loss_pause_pct' => '11'],
             ['max_open_positions' => 13], ['max_orders_per_session' => 0], ['quote_max_age_seconds' => 61], ['sleeve_capital' => 1000],
             ['sleeve_capital' => '1e3'], ['max_order_notional' => '1000.01'], ['order_type' => 'limit'], ['slippage_bps' => '4.99'],
-            ['allow_fractional' => 'yes'], ['order_type' => 'stop', 'allow_fractional' => false], ['require_broker_approval' => '1']] as $patch) {
+            ['allow_fractional' => 'yes'], ['order_type' => 'stop', 'allow_fractional' => false], ['require_broker_approval' => '1'],
+            ['market_entry_mode' => 'unfiltered'], ['market_entry_mode' => null]] as $patch) {
             $this->refused(fn () => $policies->apply($c, $c->user_id, 1, (string) Str::uuid(), $patch + self::POLICY));
         }
         $this->refused(fn () => $policies->apply($c, $c->user_id, 1, (string) Str::uuid(), array_diff_key(self::POLICY, ['max_order_notional' => 1])));

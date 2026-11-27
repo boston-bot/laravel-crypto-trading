@@ -1,5 +1,11 @@
 # End-to-end implementation plan
 
+November 27 owner-approved amendment: versioned bounded live-entry pilot for
+otherwise eligible strong-stock pullbacks while SPY's filter is off, at half
+planned risk. Strict remains the default/rollback; final submission rechecks
+the selected policy and risk. Original paper-study rules and history remain
+fixed through explicit continuation review. [Specification](LIVE-MARKET-ENTRY-PILOT-2026-11-27.md).
+
 November 27 research follow-up: independent forward-paper books extend the
 registered REGIME-RS-001 signal cohort, using the existing PHP rules with separate
 simulated accounting and a bounded worker. No brokerage submission or AI loop.

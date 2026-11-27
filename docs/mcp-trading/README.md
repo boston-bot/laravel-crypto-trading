@@ -1,5 +1,10 @@
 # MCP trading application: start here
 
+November 27 owner-approved bounded live-entry revision: explicit strong-pullback
+exception below SPY's 200-day average at half planned risk, enforced again at
+submission; strict rollback and preserved independent paper study.
+[Behavior, tests and rollout](LIVE-MARKET-ENTRY-PILOT-2026-11-27.md).
+
 November 27 independent forward-paper portfolios: paired, separately accounted
 baseline/candidate books, frozen owner policy, realistic bounded simulated fills,
 exits/actions, gap-aware coverage and deterministic journal replay. Default-off,

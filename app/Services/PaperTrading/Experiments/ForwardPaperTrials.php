@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Services\PaperTrading\Experiments;
 
 use App\Models\McpConnection;
+use App\Models\PaperTrading\ForwardPaperReview as Review;
 use App\Models\PaperTrading\ForwardPaperState as Book;
 use App\Models\PaperTrading\ForwardPaperStep as Step;
 use App\Models\PaperTrading\ForwardPaperTrial as Trial;
@@ -114,7 +115,7 @@ final class ForwardPaperTrials
             if ($inputId === null && $frame['session']['status'] === 'after_close' && $rows->every(fn ($row) => ($row->state['session']['date'] ?? null) === $frame['session']['date'] && ($row->state['session']['closed'] ?? false))) {
                 return ['session' => 'already_closed'];
             }
-            $payload = ['mode' => 'forward_paper_only', 'frame' => $frame, 'books' => [], 'broker_executable' => false];
+            $payload = ['mode' => 'forward_paper_only', 'frame' => $frame, 'books' => [], 'broker_executable' => false, 'continuation_review_id' => $this->reviewFor($trial)?->id];
             foreach (['baseline', 'candidate'] as $variant) {
                 $row = $rows[$variant];
                 $bookFrame = $this->inputs->forBook($frame, $row->state);
@@ -184,6 +185,7 @@ final class ForwardPaperTrials
         return ['trial_id' => $trial->id, 'started_at' => $trial->started_at->toISOString(), 'policy_version' => $trial->definition['policy']['version'],
             'protocol' => $trial->definition['protocol'], 'enabled' => config('strategy_experiments.forward_paper_enabled'),
             'blocked_reason' => ! $books['baseline']['checkpoint_verified'] || ! $books['candidate']['checkpoint_verified'] ? 'checkpoint_integrity_review_required' : $this->reason($c, $trial),
+            'continuation_review_id' => $this->reviewFor($trial)?->id,
             'books' => $books, 'closed_sessions' => $coverage, 'paired_adequate_sessions' => $adequate,
             'comparison' => ['same_observation' => $same, 'return_difference_percentage_points' => $delta($books['candidate']['total_return_pct'], $books['baseline']['total_return_pct']),
                 'observed_drawdown_difference_percentage_points' => $delta($books['candidate']['observed_drawdown_pct'], $books['baseline']['observed_drawdown_pct']),
@@ -226,43 +228,106 @@ final class ForwardPaperTrials
             }
             $c = $this->authorize($c, $actor);
             $trial = Trial::where('mcp_connection_id', $c->id)->where('scope', AccountScope::key($c))->sole();
-            abort_unless(ExperimentDefinition::hash($trial->definition) === $trial->fingerprint && $this->sources() === $trial->definition['source_hashes'] && $this->sources() === self::$processSources,
+            abort_unless(ExperimentDefinition::hash($trial->definition) === $trial->fingerprint && $this->compatibleSources($trial),
                 409, 'Use the frozen research source for verification.');
-            $states = array_fill_keys(['baseline', 'candidate'], ForwardPaperBook::initial($trial->definition['policy']['payload']['sleeve_capital']));
-            $count = 0;
-            Step::where('trial_id', $trial->id)->orderBy('id')->chunkById(200, function ($steps) use (&$states, &$count, $trial) {
-                foreach ($steps as $step) {
-                    $payload = $step->payload;
-                    if (ExperimentDefinition::hash([$trial->fingerprint, $payload]) !== $step->fingerprint) {
-                        throw new \LogicException('Forward paper journal fingerprint changed.');
-                    }
-                    foreach (['baseline', 'candidate'] as $variant) {
-                        $record = $payload['books'][$variant];
-                        if ($record['before_hash'] !== ExperimentDefinition::hash($states[$variant]) || $record['version'] !== $count + 2) {
-                            throw new \LogicException('Forward paper journal chain changed.');
-                        }
-                        $frame = $payload['frame'];
-                        foreach ($record['position_calendar_context'] as $symbol => $context) {
-                            $frame['symbols'][$symbol] = array_replace($frame['symbols'][$symbol], $context);
-                        }
-                        $result = $this->engine->advance($states[$variant], $frame, $trial->definition['parameters']['values'], $trial->definition['policy']['payload'], $variant === 'candidate');
-                        if (ExperimentDefinition::hash($result['state']) !== $record['after_hash'] || ExperimentDefinition::hash($result['events']) !== ExperimentDefinition::hash($record['events']) ||
-                            ExperimentDefinition::hash($result['reasons']) !== ExperimentDefinition::hash($record['reasons'])) {
-                            throw new \LogicException('Forward paper deterministic replay failed.');
-                        }
-                        $states[$variant] = $result['state'];
-                    }
-                    $count++;
-                }
-            });
-            foreach (Book::where('trial_id', $trial->id)->get() as $book) {
-                if ($book->version !== $count + 1 || ExperimentDefinition::hash($states[$book->variant]) !== $book->fingerprint || $book->fingerprint !== ExperimentDefinition::hash($book->state)) {
-                    throw new \LogicException('Forward paper checkpoint differs from journal.');
-                }
-            }
 
-            return ['trial_id' => $trial->id, 'verified_steps' => $count, 'status' => 'passed', 'broker_executable' => false];
+            return $this->verifyBooks($trial);
         });
+    }
+
+    private function verifyBooks(Trial $trial): array
+    {
+        $states = array_fill_keys(['baseline', 'candidate'], ForwardPaperBook::initial($trial->definition['policy']['payload']['sleeve_capital']));
+        $count = 0;
+        Step::where('trial_id', $trial->id)->orderBy('id')->chunkById(200, function ($steps) use (&$states, &$count, $trial) {
+            foreach ($steps as $step) {
+                $payload = $step->payload;
+                if (ExperimentDefinition::hash([$trial->fingerprint, $payload]) !== $step->fingerprint) {
+                    throw new \LogicException('Forward paper journal fingerprint changed.');
+                }
+                foreach (['baseline', 'candidate'] as $variant) {
+                    $record = $payload['books'][$variant];
+                    if ($record['before_hash'] !== ExperimentDefinition::hash($states[$variant]) || $record['version'] !== $count + 2) {
+                        throw new \LogicException('Forward paper journal chain changed.');
+                    }
+                    $frame = $payload['frame'];
+                    foreach ($record['position_calendar_context'] as $symbol => $context) {
+                        $frame['symbols'][$symbol] = array_replace($frame['symbols'][$symbol], $context);
+                    }
+                    $result = $this->engine->advance($states[$variant], $frame, $trial->definition['parameters']['values'], $trial->definition['policy']['payload'], $variant === 'candidate');
+                    if (ExperimentDefinition::hash($result['state']) !== $record['after_hash'] || ExperimentDefinition::hash($result['events']) !== ExperimentDefinition::hash($record['events']) ||
+                        ExperimentDefinition::hash($result['reasons']) !== ExperimentDefinition::hash($record['reasons'])) {
+                        throw new \LogicException('Forward paper deterministic replay failed.');
+                    }
+                    $states[$variant] = $result['state'];
+                }
+                $count++;
+            }
+        });
+        foreach (Book::where('trial_id', $trial->id)->get() as $book) {
+            if ($book->version !== $count + 1 || ExperimentDefinition::hash($states[$book->variant]) !== $book->fingerprint || $book->fingerprint !== ExperimentDefinition::hash($book->state)) {
+                throw new \LogicException('Forward paper checkpoint differs from journal.');
+            }
+        }
+
+        return ['trial_id' => $trial->id, 'verified_steps' => $count, 'status' => 'passed', 'broker_executable' => false];
+    }
+
+    /** Explicit metadata/policy continuation; immutable original hypothesis, cash, trades and engine stay fixed. */
+    public function reviewContinuation(McpConnection $c, int $actor, string $request): Review
+    {
+        Validator::make(['request' => $request], ['request' => ['required', 'uuid']])->validate();
+
+        return DB::transaction(function () use ($c, $actor, $request) {
+            $c = $this->authorize($c, $actor, true);
+            $trial = Trial::where('mcp_connection_id', $c->id)->where('scope', AccountScope::key($c))->sole();
+            if ($prior = Review::where('request_id', $request)->first()) {
+                abort_unless($prior->trial_id === $trial->id && $prior->actor_id === $actor, 409);
+
+                return $prior;
+            }
+            $d = $trial->definition;
+            $policy = LivePolicies::current($trial->scope);
+            abort_unless($c->status === 'connected' && $c->auth_generation === $d['auth_generation'] && $policy &&
+                ExperimentDefinition::hash($d) === $trial->fingerprint && $this->sources() === self::$processSources &&
+                self::reviewableSources($d['source_hashes'], $this->sources()) &&
+                ExperimentDefinition::hash(array_diff_key($policy->payload, ['market_entry_mode' => true])) === ExperimentDefinition::hash(array_diff_key($d['policy']['payload'], ['market_entry_mode' => true])) &&
+                RuleEligibilityPolicies::selected($c)?->id === $d['eligibility_policy_id'] && app(StrategyWatchlists::class)->setting($c)?->id === $d['watchlist_setting_id'],
+                409, 'Continuation requires unchanged book/input/rule sources and frozen risk, eligibility and watchlists.');
+            $verification = $this->verifyBooks($trial);
+            $payload = ['protocol' => 'unchanged_forward_books_live_entry_policy_continuation_v1', 'original_definition' => $trial->fingerprint,
+                'source_hashes' => $this->sources(), 'current_live_policy_id' => $policy->id, 'current_live_policy_fingerprint' => $policy->fingerprint,
+                'frozen_book_policy_id' => $d['policy']['id'], 'verification' => $verification,
+                'reason' => 'Explicit continuation after live entry-policy integration. Original baseline/candidate, risk/cost snapshot, balances, sample and history remain unchanged.'];
+
+            return Review::create(['trial_id' => $trial->id, 'actor_id' => $actor, 'revision' => (Review::where('trial_id', $trial->id)->max('revision') ?? 0) + 1,
+                'request_id' => $request, 'payload' => $payload, 'fingerprint' => ExperimentDefinition::hash([$trial->fingerprint, $payload]), 'reviewed_at' => now()]);
+        });
+    }
+
+    public static function reviewableSources(array $original, array $current): bool
+    {
+        if (array_diff_key($original, $current) !== []) {
+            return false;
+        }
+        $allowed = ['app/Services/Execution/LivePolicies.php', 'app/Services/PaperTrading/StrategySignals.php',
+            'app/Services/PaperTrading/Experiments/ForwardPaperTrials.php', 'app/Models/PaperTrading/ForwardPaperReview.php'];
+        $changed = array_unique([...array_keys(array_diff_assoc($original, $current)), ...array_keys(array_diff_assoc($current, $original))]);
+
+        return array_diff($changed, $allowed) === [];
+    }
+
+    private function reviewFor(Trial $trial): ?Review
+    {
+        $review = Review::where('trial_id', $trial->id)->latest('revision')->first();
+        abort_if($review && $review->fingerprint !== ExperimentDefinition::hash([$trial->fingerprint, $review->payload]), 409, 'Research review fingerprint changed.');
+
+        return $review;
+    }
+
+    private function compatibleSources(Trial $trial): bool
+    {
+        return $this->sources() === ($this->reviewFor($trial)?->payload['source_hashes'] ?? $trial->definition['source_hashes']) && $this->sources() === self::$processSources;
     }
 
     /** Bounded opening/terminal-minute holdings marks, through the existing batched read-only collector. */
@@ -303,8 +368,8 @@ final class ForwardPaperTrials
         return match (true) {
             $c->status !== 'connected' || $c->account_role !== 'agentic_monitoring' || $c->auth_generation !== $d['auth_generation'] => 'authorization_changed',
             ExperimentDefinition::hash($d) !== $trial->fingerprint => 'definition_changed',
-            $this->sources() !== $d['source_hashes'] || $this->sources() !== self::$processSources => 'sources_changed_restart_required',
-            LivePolicies::current($trial->scope)?->id !== $d['policy']['id'] => 'live_policy_changed',
+            ! $this->compatibleSources($trial) => 'sources_changed_restart_required',
+            LivePolicies::current($trial->scope)?->id !== ($this->reviewFor($trial)?->payload['current_live_policy_id'] ?? $d['policy']['id']) => 'live_policy_changed',
             RuleEligibilityPolicies::selected($c)?->id !== $d['eligibility_policy_id'] => 'eligibility_policy_changed',
             app(StrategyWatchlists::class)->setting($c)?->id !== $d['watchlist_setting_id'] => 'watchlist_settings_changed',
             ! TradingCosts::valid($d['policy']['payload']['cost_schedule'], CarbonImmutable::now()) => 'cost_schedule_expired_or_unreviewed',

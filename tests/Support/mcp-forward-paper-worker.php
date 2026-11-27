@@ -18,4 +18,8 @@ Carbon::setTestNow(CarbonImmutable::parse('2026-10-19T13:30:05Z'));
 $c = McpConnection::findOrFail((int) $argv[1]);
 config(['strategy_experiments.forward_paper_enabled' => true, 'mcp.operator_emails' => [User::findOrFail($c->user_id)->email]]);
 $service = app(ForwardPaperTrials::class);
-echo $argv[2] === 'start' ? $service->start($c, $c->user_id, $argv[3])->id : json_encode($service->tick($c, $c->user_id));
+echo match ($argv[2]) {
+    'start' => $service->start($c, $c->user_id, $argv[3])->id,
+    'review' => $service->reviewContinuation($c, $c->user_id, $argv[3])->id,
+    default => json_encode($service->tick($c, $c->user_id)),
+};
