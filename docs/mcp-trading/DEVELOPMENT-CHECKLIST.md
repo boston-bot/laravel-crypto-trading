@@ -530,3 +530,9 @@ November 11 owner-requested session cap: regression verified four permitted clai
 and rejection of the fifth, including cancelled claims. Account policy application
 and activation are separate authenticated operator steps; no migration or default
 policy change. [Evidence and rollout requirements](SESSION-ORDER-LIMIT-2026-11-11.md).
+
+November 27 recovery: reviewed the earnings calendar's added optional inputs and
+updated its exact schema pin; added specific automatic contract-change reporting
+and regression coverage. PostgreSQL 57 tests / 383 assertions. No migration or
+risk-policy change; automatic submission explicitly stopped for recovery.
+[Repair and readiness evidence](EARNINGS-CONTRACT-REPAIR-2026-11-27.md).

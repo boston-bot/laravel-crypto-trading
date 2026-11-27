@@ -93,6 +93,19 @@ class EarningsCalendarTest extends TestCase
         $read->update(['event_count' => 0]);
     }
 
+    public function test_a_further_earnings_contract_change_still_blocks_before_any_tool_call(): void
+    {
+        $this->tool['inputSchema']['required'] = ['symbols'];
+        $this->fake([], fn () => $this->fail('An unreviewed contract must never be called.'));
+        $this->expectException(HttpException::class);
+        try {
+            $this->collect();
+        } finally {
+            $this->assertSame('schema_changed', $this->connection->fresh()->status);
+            Http::assertNotSent(fn ($request) => ($request['method'] ?? '') === 'tools/call');
+        }
+    }
+
     public function test_ambiguous_or_malformed_rows_refuse_the_whole_calendar(): void
     {
         $cases = [

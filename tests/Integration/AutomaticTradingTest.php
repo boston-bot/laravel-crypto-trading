@@ -265,6 +265,15 @@ class AutomaticTradingTest extends TestCase
         $this->assertSame(0, app(LiveTradingCycle::class)->tick($c->id)['attempted']);
     }
 
+    public function test_broker_schema_change_reports_the_actual_blocker_and_never_submits(): void
+    {
+        [$c] = $this->ready();
+        $c->update(['status' => 'schema_changed']);
+        $this->assertSame('broker_api_contract_changed', app(AutomaticTrading::class)->reason($c));
+        $this->assertSame(0, app(LiveTradingCycle::class)->tick($c->id)['attempted']);
+        $this->assertSame([], $this->gateway->calls);
+    }
+
     public function test_live_fill_gets_an_automatic_exit_even_when_buys_paused_and_watchlist_expired(): void
     {
         [$c] = $this->ready();

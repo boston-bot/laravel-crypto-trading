@@ -1,6 +1,6 @@
 {
-  "reviewed_on": "2026-10-19",
-  "scope": "Functional schema only (descriptions stripped as stored by the app). No responses, identifiers or credentials.",
+  "reviewed_on": "2026-11-27",
+  "scope": "Functional schema only (descriptions stripped as stored by the app). No responses, identifiers or credentials. Optional end_date and symbols reviewed; app retains unfiltered 31-day reads.",
   "tool": {
     "name": "get_earnings_calendar",
     "inputSchema": {
@@ -9,11 +9,23 @@
         "start_date": {
           "type": "string"
         },
+        "end_date": {
+          "type": "string"
+        },
         "days": {
           "type": "integer"
         },
         "filter": {
           "type": "string"
+        },
+        "symbols": {
+          "type": [
+            "null",
+            "array"
+          ],
+          "items": {
+            "type": "string"
+          }
         }
       },
       "additionalProperties": false

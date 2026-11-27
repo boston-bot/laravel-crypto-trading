@@ -72,7 +72,8 @@ return [
         // Market-wide (all names when no filter), up to 31 days, one row per company-quarter. Not account-scoped.
         'earnings_calendar' => [
             'tool' => 'get_earnings_calendar', 'reviewed_read_only' => true,
-            'fingerprint' => 'b0e03b8395d0b0c8818e9085edffe8816254b752e005466e9d161967b3fa443b',
+            // November 27 review: optional end_date/symbols inputs; response unchanged. Keep market-wide reads.
+            'fingerprint' => '9e2902b7a081d23cfacecb1d775387b8bdcb6173008c2528a879661672ca76a0',
             'arguments' => ['days' => 31], 'filters' => ['start_date' => 'start_date'], 'required_filter' => 'start_date',
             'records' => 'data.results', 'pagination' => ['kind' => 'single'], 'normalizer' => 'robinhood_v1',
             'coverage' => 'market_wide_earnings_calendar_all_names_31_days',
