@@ -594,3 +594,12 @@ no performance claim. Old internal signal-only recorder retired with history
 preserved; external research cadence and live controls unchanged. Decision #519.
 Next: prospective coverage, separately reviewed cost amendment before the frozen
 December 31 expiry, then the preregistered manual performance checkpoint.
+
+November 27 owner-requested accelerated existing-data test: research-only
+reproducible harness over hashed QUOTE-004C inputs and immutable original live
+signal evidence, using current-v4 independent-book accounting. 17-session
+normal-market replay matched; 356 market-filter waits verified, 44 candidate
+entry observations across five names. No weak-market closed-trade outcomes and
+no live promotion. PostgreSQL regression tests 30/155 passed. No migration or
+runtime change; forward trial preserved. Decision #520 records the owner's goal
+and recommendation separately. [Evidence](REGIME-RS-EXISTING-DATA-2026-11-27.md).

@@ -1,5 +1,12 @@
 # Strategy experiments and findings
 
+November 27 existing-data test: current-live-v4 independent-book replay of the
+17 CRM/MSFT October sessions produced identical +0.09471704% results, two buys
+and zero closed trades in each book; SPY was on throughout. Retrospective source
+audit verified 356 November 27 market-filter waits: candidate produced 44 entry
+observations across five names, with no counterfactual fills/outcomes. No live
+promotion established. [Results and Monday recommendation](REGIME-RS-EXISTING-DATA-2026-11-27.md).
+
 This is the comparison register for the deterministic breakout/pullback rules. The strategy definitions and starting parameters are in the [M5 design](M5-DESIGN.md); each result pins the actual versions used. Operational success, affordability and strategy profitability are separate questions. No experiment applies settings, activates paper trading or authorizes brokerage orders.
 
 Durable execution now lives in the [experiment runner](M5-EXPERIMENT-RUNNER-EVIDENCE.md). Each submitted specification and its hypotheses, versions, attempts, input hashes, verified metrics and comparisons are recorded automatically in PostgreSQL; `mcp:experiment report` retrieves them without LLM calculations. This document remains the human interpretation register. Runner tests use synthetic inputs and are not additional strategy-performance evidence.

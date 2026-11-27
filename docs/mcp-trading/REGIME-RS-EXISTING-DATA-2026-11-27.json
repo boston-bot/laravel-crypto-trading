@@ -1,0 +1,438 @@
+{
+  "protocol": {
+    "id": "REGIME-RS-001-EXISTING-2026-11-27",
+    "registered_at": "2026-11-27T20:08:50.656996Z",
+    "label": "exploratory_retrospective_not_forward_or_held_out",
+    "hypothesis": "REGIME-RS-001",
+    "candidate": "Existing pullbacks only when SPY filter off, >=0.10 unitless 126-session excess return, half baseline risk; every other rule unchanged.",
+    "archive_dataset_hash": "d5a04016b8143baadfeddf00e47e87c6211b6c5901c5b2f823c2f9c97f15c6e8",
+    "manifest": {
+      "session-2026-10-01.json": "a08dfba1dcc9a336d62e01558b97b14cbf658d22433f6873dd6e553850a78291",
+      "session-2026-10-02.json": "b71d66d202c724a39a9573d8bab5102aa826339f465c00cbbfd3f7fd2a79b22c",
+      "session-2026-10-05.json": "f7f1b5d3074cf125900eb4e04dd8026b3f51448cec03595a19bcd08520cba694",
+      "session-2026-10-06.json": "e96ec7a633db5ea1f157e0b0f3e130ed2fdd24201feb2cb62d3b1911a179c093",
+      "session-2026-10-07.json": "43e52e1098139ba6bdfee269e6199cfd68f8116588a779bc07388c1f352f8782",
+      "session-2026-10-08.json": "537049528e2484fae01f0c6f48aebd176726c90ead7473e4b480d26d208c2f37",
+      "session-2026-10-09.json": "cba1fec28a7cbf1d634c9910c560e12c36ff5b16c80860b2f4b4da8330a017e0",
+      "session-2026-10-12.json": "014fdd237266bc6dca2c4cc6bf0459065c6dec190cb2dcedb59dae7019cefbf0",
+      "session-2026-10-13.json": "ed7b9f85077d33bada4df4355376ac7b8e115cf515a77380e8740af7d51eca8a",
+      "session-2026-10-14.json": "eba8746f1fba8f40888827e4e88ab6d35c9f92d6250626f91355013ad8bdc627",
+      "session-2026-10-15.json": "ac922406b14c035b496695e894c9c3233e8d95c4c23aead503c00853cfab0c18",
+      "session-2026-10-16.json": "dd4548a861202c315655d73e3843a1f7706ca2861051a57baf8cdc74217c5b99",
+      "session-2026-10-19.json": "3e8bf8042bda2f43b2e446be26edbf090ab166a75148eab054d47450c0001843",
+      "session-2026-10-20.json": "998fb50e0828cfb437daa529e039f22d7cf1c0ecdee01ffa3fdc0d02690b31de",
+      "session-2026-10-21.json": "7e0055c48292c62d4d08e72118d351673faa49c95a65b2c3acbf75adc8b7adb6",
+      "session-2026-10-22.json": "89e93240283451274ab53726695c4945f27c9fabaa748d0ff71b6946974d84e6",
+      "session-2026-10-23.json": "36f031646dbc43ce35edcd04fd6c8442c6e0677e6b72ae81a8bf3eabb03a878d"
+    },
+    "source_hashes": {
+      "app/Jobs/ProcessForwardPaperInput.php": "a21d2ec88b59f32a8abcb79d399b69c1e6d13107720a9c0918bd06e5e0706232",
+      "app/Models/PaperTrading/CashEntry.php": "8da1c83e04a4349111e0853a8f2c4b3c9cf3df5df08b27d6b98e5f1151f29437",
+      "app/Models/PaperTrading/CorporateActionRecord.php": "aa12a5969f97f65052a438e335045f44fd66b37c3c6582ad6b74df86cca42d3f",
+      "app/Models/PaperTrading/CryptoFeeObservation.php": "2f2dc82a12e658ad09183e160ce761f4ffe7c00c783c63755d814f53ba4dd4c6",
+      "app/Models/PaperTrading/DecisionRun.php": "653d93874b0aca3ef6e15f5486112cb44014deacfa44c55731738fa9f36b8db6",
+      "app/Models/PaperTrading/EarningsCalendarRead.php": "27175c8f3bf18832068e617ad6fbcce2a258a0b30a6d8a847cf8d203ebc3f0fa",
+      "app/Models/PaperTrading/EligibilityAssessment.php": "ba86e1621511538a5966e2d684d080beef85023c67de63b34fc5c74b55ec3c58",
+      "app/Models/PaperTrading/EligibilityPolicy.php": "2fb07d475b791c19ec5aef625eab4bfca73c5dd2cf1091ee0d42455b2c7cf0b6",
+      "app/Models/PaperTrading/ExecutionVersion.php": "25424be15acd1277c98856a92fe94f0c4e72b0d0193ea3185a9d6bd34403521a",
+      "app/Models/PaperTrading/ForwardPaperState.php": "949a8ecd9924754c23320ff0875c0591792b6a67930836a4a2de90fe83eecfe0",
+      "app/Models/PaperTrading/ForwardPaperStep.php": "b800943555eb1277e1107497caf0c7ca004f3ba4b6d0b098794d59dad93c980e",
+      "app/Models/PaperTrading/ForwardPaperTrial.php": "6292ea8e9310ce091ef5745a30c6b2abec86160191cc9852eafd819141ce9900",
+      "app/Models/PaperTrading/ForwardSignalCohort.php": "62ea7a8875260c75e83d4fb9ab61549170191a66c082917f7affb2d10cf41bf1",
+      "app/Models/PaperTrading/ForwardSignalObservation.php": "8a1d8cd5ac869c74cc9479849339a916cef283af2795be551451ff8af2683070",
+      "app/Models/PaperTrading/InstrumentClassification.php": "adcbadf550a169f9034a8cdff5737bdcff32223a72d519c77325845b73d78cdc",
+      "app/Models/PaperTrading/InstrumentPolicy.php": "83c662a2abc8233e6a8b032a323696285d40fbc8df1dc3277993f5f947fb2a8e",
+      "app/Models/PaperTrading/MandateVersion.php": "5c9a273c0c28dda0eba30161ea2451fb8159804c39e4e6e2da24a5b1bd98200e",
+      "app/Models/PaperTrading/MarketInput.php": "3d422e4e29d74d806133f41e360707a684b316271f4791e9a2306adf8b8ad577",
+      "app/Models/PaperTrading/MarketReferenceRead.php": "dcf9f8fc2c5d3fe1f0fe80e1e71461159d11932b21061e66f2600030f747d60f",
+      "app/Models/PaperTrading/OrderHandoff.php": "b5f327ef0558ac580176ada3761894a216af8843ff9486e3f1d4db1b2eeaec9e",
+      "app/Models/PaperTrading/PolicyApplication.php": "46adaabd2673f4203163ad5279bb22a0c203f9304cd4e5096c5db49328f4102f",
+      "app/Models/PaperTrading/Portfolio.php": "7be5bbe76fdbcbb03ad9f80b8b678b3d84d15be8b64224ac06675ea1a67337a5",
+      "app/Models/PaperTrading/SessionValuation.php": "2453b777bec0b8544d3b6bff9d716fbb4012b73c7a76cacfdfce7b216c5dba58",
+      "app/Models/PaperTrading/SignalExecutionPolicy.php": "d9c1bd93ca11f0b6ddfc0996c78f2038e274204f93978d1d3a634b9e4af49112",
+      "app/Models/PaperTrading/SignalOrderHandoff.php": "fc4860ed1408939bfbe55b54d5fe4d76bca71e507711c9809aa49ceb385fec61",
+      "app/Models/PaperTrading/SimulationEvent.php": "4c4f979f9af439f1d14993a7e0dcf2b64795a5e1f3b339ed95a1749a2ae4f6f8",
+      "app/Models/PaperTrading/SimulationObservation.php": "fe004b6102a0744aa15c5486564b8ca03919ca294e817003fa30019802cffd90",
+      "app/Models/PaperTrading/SimulationOrder.php": "b58a0527a9f15f614176bbf3187fdebc96e63593c57d9b6001c7363bb17697c3",
+      "app/Models/PaperTrading/SimulationPosition.php": "f2d743fdcc864434dbd7f947e138169d36330f919b524a2877e362da89a65621",
+      "app/Models/PaperTrading/StrategyCycle.php": "0f351f30c40db859a911e4dc4de494a3a8ceced87bc0b6367e6117b1f1cef2c1",
+      "app/Models/PaperTrading/StrategyExperiment.php": "ea3acb59ad18155105c9d85f04c0aa84620d2b8a5c753eaf9b191375665ceb67",
+      "app/Models/PaperTrading/StrategyExperimentStep.php": "a8e57fb3fc3616d9aef8d0439bc6091828d7d53d2c2b82e5059481f19e0b7821",
+      "app/Models/PaperTrading/StrategyReplayRun.php": "7c6f8e635eccf11d0efeb31bca28dd495c48e2c7fb1e73017146dc6669fb8584",
+      "app/Models/PaperTrading/StrategySignal.php": "4429fc942730aa1da2798e9d04af1850ff5d27d3a77eb1ae17ccbc8ca768e8e2",
+      "app/Models/PaperTrading/SymbolProfile.php": "9882a57f1f7251f4b2b7cbed5e857e82f44b5828f394f07e1398221c9b5a41fc",
+      "app/Models/PaperTrading/WatchlistRead.php": "8d83a1ab7f5e4035884ade53f488df8cddbc81718414e93f068383126dbc119c",
+      "app/Models/PaperTrading/WatchlistRevision.php": "4d22b5d7cf6bcc52c9127d5a81465e2297abe2f19da37769378d60a7b2481e72",
+      "app/Models/PaperTrading/WatchlistSetting.php": "71d08719b628b2e067dc445242af54ddb6440e583db7bd48a9339a6a5ee3fa6a",
+      "app/Services/Execution/LivePolicies.php": "d64226139e13af8e54d2979d0f979e05407ada1b23097d8f04be296c26f6659c",
+      "app/Services/Monitoring/MarketCalendar.php": "f64c75a3175fc23fbd5c11118cb8c3d21cb7d37675f67b8c68f118da82ce6fb6",
+      "app/Services/PaperTrading/BatchMarketInputCollector.php": "446abd3d4b6ad088912bc2672895dae3b2f8c087a5c9027dc66884ed67e347dd",
+      "app/Services/PaperTrading/BookQuoteMatcher.php": "cc991256ad067aa4a1a4cb815c72348efde6384ea48e7dd27744e674f911e520",
+      "app/Services/PaperTrading/BrokerSimulationQuote.php": "f019049a9de1a214572e942775817a25e5d35bba6fb4fca7f4a431c6aa508d11",
+      "app/Services/PaperTrading/CadenceReport.php": "e32455a1dc10cf4fa9671b966458bacae4cf30c6a5089ec3e4a8880c2347852c",
+      "app/Services/PaperTrading/CorporateActionClearance.php": "a38f53f574fd5a0b52a388691aa2b9fdd18aa0bc4982c40dca1f0f93f6982998",
+      "app/Services/PaperTrading/CorporateActionCoverage.php": "6008e4eb3d4e217983f46b8b8d05defb16581f252ace2d9e7a81881911466868",
+      "app/Services/PaperTrading/DecisionFailure.php": "fc40334b560d2eb8992aae2f0c08386c6f0aecefaa777da255ce14921001ccd7",
+      "app/Services/PaperTrading/DecisionInputs.php": "4c389f282bbf2bb85e8b3b79c8e3b2ef0720feec2a4a3ee2f07fd95e91c375bb",
+      "app/Services/PaperTrading/DecisionOverview.php": "fd12ad02c9837148580e4b848a4389ea731f3c6d900fead291fa1840448ed6af",
+      "app/Services/PaperTrading/DecisionRunner.php": "11a5e9e9fce3b29831cad9192610b51f7c893a02bc34ab65b16a0ea51b281bd4",
+      "app/Services/PaperTrading/DecisionScheduler.php": "bb41edda3d46f0bba71aaad4207d97fdaceb463cf659d91f7d9cd44cd5872e39",
+      "app/Services/PaperTrading/DecisionSchema.php": "e2018b6ac729d9fa2f3c1a7c8a3b935ffc0bac132ab5c732a8007c83c38d3232",
+      "app/Services/PaperTrading/EarningsCalendar.php": "43df874bf2e17f93a7d4a8bd2e1760ab6204df71a9116cb489817fa47e97a72e",
+      "app/Services/PaperTrading/EligibilityRules.php": "3b2d0e4f64c3e21e632f749bd8d51d81e2027cf81d2a7ad1c33830f1e2b0c9e7",
+      "app/Services/PaperTrading/ExecutionDataReadiness.php": "cb962fa8982ac01597efb2b3da36800bcc1e346a272ab45b9a90de7d773ef330",
+      "app/Services/PaperTrading/ExecutionOverview.php": "2bd4559b5b6fc90d5407eca4ab83310b8fc1dac5dd7623b1cc5e22240700a0ec",
+      "app/Services/PaperTrading/ExecutionPolicies.php": "46d4f96e9f5c51160a56211d788fb70f237d6d6866f28c42856a06cf0cdcb548",
+      "app/Services/PaperTrading/ExperimentTradeTable.php": "5baeb7f98310c3e20d5d55e5e0c1333aeee06e9b762e132cffe14f873fbfd346",
+      "app/Services/PaperTrading/Experiments/ExperimentAccess.php": "b3b657f914665003c5e7f2040fc49ddc6fd68ca82a9e6b4ba5fd0670988628b1",
+      "app/Services/PaperTrading/Experiments/ExperimentComparisons.php": "1e6ecdccfdfc514de6d34fea9f4e72e2cf1c0d4501b9435ecc2ceae2de9dd41d",
+      "app/Services/PaperTrading/Experiments/ExperimentDefinition.php": "ad5c33a19db32050e07d787cf5eee3781e454c6720d9afe59540b219bb6f1925",
+      "app/Services/PaperTrading/Experiments/ForwardPaperAccounting.php": "8c8587beb1a9432eb2ec6b0a37499c23a55528603d1209eac43df05b3023a717",
+      "app/Services/PaperTrading/Experiments/ForwardPaperActions.php": "1e6f0fa0638c80cacc7ab174795641f5d0954d9039a716b821d74e9fe4662e08",
+      "app/Services/PaperTrading/Experiments/ForwardPaperBook.php": "f89148aaf6ebaa0f821ef4c2577bfe44e97d6414ffe065ee92a90c8a5e89d925",
+      "app/Services/PaperTrading/Experiments/ForwardPaperCoverage.php": "40aad7aac4e457f2e406437a390f2d88784503fd65bcedad1d99308c9448b801",
+      "app/Services/PaperTrading/Experiments/ForwardPaperInputs.php": "b5ca91f48502e83058af4ea83a5278f5f951ed08a224693fe7beb7a185c448c5",
+      "app/Services/PaperTrading/Experiments/ForwardPaperTrials.php": "2a6724cc84fbf07ac203aa158ec03eee51fd8b14e1e3fad78003d6da3bbf9ab6",
+      "app/Services/PaperTrading/Experiments/ForwardSignalCohorts.php": "99d289bcca958f6836edbd4771f330cc48406e6ef1551ac1288909ed0ee3919e",
+      "app/Services/PaperTrading/Experiments/RegimeRelativeStrength.php": "6aa760e94872ab87e546b21ab59293ce06cf1608575914412d3b769d1fc8a9b6",
+      "app/Services/PaperTrading/Experiments/ReplayAccountingVerifier.php": "39453c5eae501a94d4bc8f3121980caceeac56c62b0ff0a92f1d8014a909a9bd",
+      "app/Services/PaperTrading/Experiments/StrategyExperiments.php": "7b76201d2b8008f9dfcd80af361e65dadc82ceaee60504c0283b25d91d3d2cce",
+      "app/Services/PaperTrading/HistoricalQuoteReplays.php": "d13bd06f423d384f46d7768dfd8330dc47e1d4edc92a0b063325149632dccd0a",
+      "app/Services/PaperTrading/InstrumentEligibility.php": "1dd1aee712b734c4191c169131d2fdf42d44e9708dab58da4af99ab5eeb5ec66",
+      "app/Services/PaperTrading/InstrumentSizing.php": "3ddd31311bd66504682f38f7605aedcd87fda3daf766beb1e7624c48034d30f2",
+      "app/Services/PaperTrading/IntradayQuoteReplay.php": "b86b0f037fb1db8f1268c417c777f85bde3fa75f459bc7cc3833490421a32045",
+      "app/Services/PaperTrading/IntradayReplayInputs.php": "1bf0838641c46a26b1555630797a68b822349313dae81bf2ab6c14bb740f01db",
+      "app/Services/PaperTrading/IntradaySymbolWarmup.php": "98bcc1c2bdb797ec92357cf52ab1398bf916c6fb85e3bc7cbae49c53fcaefd43",
+      "app/Services/PaperTrading/MarketInputCollector.php": "99f9ee6c9e80a7d0065155c67e81815f28b91ddf9e35d4aecc915465f7697d1c",
+      "app/Services/PaperTrading/MultiSessionQuoteReplay.php": "ff9234fd80bdf2ac23c3179e9458b07bbc3d21e1019abd419e521af606c1bfdf",
+      "app/Services/PaperTrading/OfflineSimulator.php": "82389025ad6499d061338cc8c181297bc5b801229429930a3e3d7168ed895264",
+      "app/Services/PaperTrading/PaperAttributionService.php": "af1b1262ce7e0a6414f2543c77e75c519a3c5d0df2f717edaeacd75368ad2418",
+      "app/Services/PaperTrading/PaperCorporateActions.php": "774aa04a528ecb44af71684059ff67b807d8c98e9b65f40cf4f968abe05dfcb6",
+      "app/Services/PaperTrading/PaperDashboard.php": "924771e45838eaec14f4bf7a65037eac55585ec8dfba683d21e556e9d107bcfa",
+      "app/Services/PaperTrading/PaperEquityChart.php": "d8b7f470ca5a663f104d3cd18e18675f2745db34d2f9da4dbc01c4dc39da85b0",
+      "app/Services/PaperTrading/PaperExecutionEngine.php": "edeaf029d69d4f56eec35fb98a31ea054d7ab611f21965c660806e9cb5eef39e",
+      "app/Services/PaperTrading/PaperFillPrice.php": "60f1659e22cbe2415a3b7d7b78f90dbc106acd056ac6335618f832ffa10e60c2",
+      "app/Services/PaperTrading/PaperIncome.php": "dd28b667500b8eb05e74502e1eaa993dfd3e4ee4c86bd1fb520cccbe91c155e7",
+      "app/Services/PaperTrading/PaperInstrumentClassifications.php": "80d51f6996ba267666efd55af1006d0e991a5b1c0b7496a900ae242bb221eeb3",
+      "app/Services/PaperTrading/PaperLedger.php": "9b02866826818c4739c856138cb2947e6e0fe614261cbb9b755bad5fb5b7bf0a",
+      "app/Services/PaperTrading/PaperMandates.php": "18d3e4156db08188338625e84838876a544dd46c0aff69a9a2bc3962531569f4",
+      "app/Services/PaperTrading/PaperMarketInputs.php": "b05a3715ba98d2c5cc9027cf923d734b0fda686b680e46c197d1ef0e48dfd852",
+      "app/Services/PaperTrading/PaperMarketReferences.php": "60692300f19cb21046984763c1f3d479953cc8e34711bc9b7adb1ae9b4a89c89",
+      "app/Services/PaperTrading/PaperOrderHandoff.php": "039c13aa28f788f6adb314808202f9b4e8bee962197043b0a1808fab6431d0f6",
+      "app/Services/PaperTrading/PaperPolicies.php": "3d5b17565cde01207c4b98bb0a30c14ba69765b907c30c213af7ff008a656b01",
+      "app/Services/PaperTrading/PaperPortfolioValuationService.php": "82254f42d74243571b3f55a35d4879979211f3fa323a6e6539b6965b8611e0a1",
+      "app/Services/PaperTrading/PaperSessionValuations.php": "f0c5cbad8f430ec6393d08c441e9fea4ac4532916ba4b8bcf302adfb0230a721",
+      "app/Services/PaperTrading/PortfolioEntryLimits.php": "7b6ccc06a55282e10d99698ac26954289e1dbfec9751c74668e07ee7b2ccb907",
+      "app/Services/PaperTrading/ProfileCalculator.php": "452d7fc673eab08679f2ce59af2fd6e76b2c63354f9e77197ed3dba0bac21bdb",
+      "app/Services/PaperTrading/RealDataPaperFills.php": "e5c60dfe755c1a4122051fb2fd750923ebc0a6c8a899fad9b64df26d6b4b3a1f",
+      "app/Services/PaperTrading/ReferenceDataCoverage.php": "a3c119782f692ad01b55c8cb8818f470a542b8ec3e39af0254f51af962025d41",
+      "app/Services/PaperTrading/RegimeRules.php": "4e5b0e2ec8847d4bc42499c27125b546f461858b8270953f11f2cb4394b2c253",
+      "app/Services/PaperTrading/ResearchVariants.php": "201414d1c3b29f3aea5ba1528335a26287139f2e5df78fec1e3a4ae1b8c6493e",
+      "app/Services/PaperTrading/RiskSizer.php": "34d6fb710cb7a09766eb611fb4360c269b7463b2d2ce3876ed768e9c4343bc0e",
+      "app/Services/PaperTrading/RuleEligibility.php": "38969697cbd035892662b8acf74fbed3930b13dc37fcf109493f63260ba804e4",
+      "app/Services/PaperTrading/RuleEligibilityPolicies.php": "970271ace445286167d09737abcd507e3c76d0ae628c59a7a7fb258da22b655f",
+      "app/Services/PaperTrading/SignalExecutionPolicies.php": "a967082f6d78554f00820419a2c5a37f813181d8d81b8e3bd50eff60c5c97653",
+      "app/Services/PaperTrading/SignalOrderAdmission.php": "f5071ba55d0b2437dad19c73f6b9f3dcbfe55a79908c45e92ca02f63d2acfc8e",
+      "app/Services/PaperTrading/SignalOrderPrice.php": "cb8768b0e17bf607933dc00661ba676acad3ef4a57fb393941b6a706050e2681",
+      "app/Services/PaperTrading/SignalPaperCycle.php": "ef1add5e26b27c7885439a1db6d8ad2e61625204fb54c2a203eaded243f7b741",
+      "app/Services/PaperTrading/SignalPaperHandoff.php": "3acbc7750d9f3cb296cb7258e12eb03a3e34b5c6bb2919e76d8cba8226c5f853",
+      "app/Services/PaperTrading/SignalParameters.php": "9ccf1b3be22e205afdbe6910904d671ebf7580fedc977ef3b1494b82937e906e",
+      "app/Services/PaperTrading/SignalPortfolioCapacity.php": "2593f0fc178166bf40febfc31202ab9b6bd0197aeabeb3b33a1806024e7c437c",
+      "app/Services/PaperTrading/SignalPositionFacts.php": "1de1e19d93dfd1cedaca9a08a2d840850ab9fa6ac6accfca22d3165c6ad3eb3a",
+      "app/Services/PaperTrading/SignalRules.php": "284f02d15cafc0bd186a742d8f9d96b93387634d47b135a019eeb7c332eece31",
+      "app/Services/PaperTrading/SimulationAssumptions.php": "5c24673fbf56768c9c28ef32a1d99073f1f85351a393afeedd986a39ce94dec3",
+      "app/Services/PaperTrading/SimulationOverview.php": "e9ee95623224debbd0397b113643333f776512bf9ca53d657a9fca8965f5e9ee",
+      "app/Services/PaperTrading/SimulationQuote.php": "1a1bb173b44a36ba44abed85e2aaeb046bf34e28dcff509cdbaf94d2d8307fdc",
+      "app/Services/PaperTrading/StoredDecisionInputs.php": "991fae5faa8f7042f60d67d5df45f675443b9cb129fce336b88fa872315c9bea",
+      "app/Services/PaperTrading/StoredStrategyQuote.php": "1188fdb84706802303ca010ebec0c17b4c3efb5e2afb900720110a9a34389302",
+      "app/Services/PaperTrading/StrategyParameters.php": "9fb00d4ccdffd09e630fdd777ca7e12d3a98bae503336427ad6884dc8680fd7d",
+      "app/Services/PaperTrading/StrategyPipelineAudit.php": "6280a195996f44fc8bc35169a47f3410c963074ef8a8d54077ca589ee42b958c",
+      "app/Services/PaperTrading/StrategyReplay.php": "0cced9b68020aed1f3416a3101b18ae73cc788637c2601ec5092cfd0e1a0c5dc",
+      "app/Services/PaperTrading/StrategyReplays.php": "c01dd85d9952aa77c03de68c3a48e1bc86fb343076356e4543ea084784ee7d16",
+      "app/Services/PaperTrading/StrategySignals.php": "6d584bbd04bd27eaf1e81d063b35902eda75920b47383fb4d7b53ce9b6f5dad2",
+      "app/Services/PaperTrading/StrategyWatchlists.php": "0d3c5f533c5f5fcb1f7388a7ed41b1b6d42a823d2ec7f3cf06c401330129ccf7",
+      "app/Services/PaperTrading/SymbolProfiles.php": "454a9f16b103cc281802f10b1ca2f0985fa612d8eaa070d7f78a9eaadb2d3537",
+      "app/Services/PaperTrading/SymbolUniverse.php": "e69def6882b7331fec7e57bcca9080567b1a7c6219fdb79c67afcfad7f54cf50",
+      "app/Services/PaperTrading/TradingCosts.php": "acb31a3f32675dc417336bd35527c4339e23fc91e9eac3ecc90253b009c88444",
+      "composer.lock": "d554dba0a66581f3f440e46331c1f538b6961f1e449894a5b8b5230d10b56de6",
+      "config/robinhood_mcp.php": "174a8c6bd945160f9bc4b15d7d81b28afe765617f4b128b7e9eb374c31b23035"
+    },
+    "parameters": {
+      "version": "swing_signal_parameters_v1",
+      "values": {
+        "benchmark_symbol": "SPY",
+        "market_filter_sma_sessions": 200,
+        "fast_sma_sessions": 50,
+        "slow_sma_sessions": 200,
+        "relative_strength_sessions": 126,
+        "atr_sessions": 14,
+        "max_atr_pct": "6",
+        "ema_sessions": 20,
+        "pullback_max_atr_from_ema": "1",
+        "breakout_range_sessions": 20,
+        "breakout_max_range_atr": "3",
+        "max_chase_atr": "0.5",
+        "initial_stop_atr": "2",
+        "trailing_stop_atr": "3",
+        "earnings_blackout_sessions": 5,
+        "entry_delay_minutes": 15,
+        "time_exit_sessions": 20,
+        "cooldown_sessions": 5
+      },
+      "hash": "7f305b77cd773b0f9ac8df8f351586b611f5c73d1bfeff0cc4312627bae5fd5c"
+    },
+    "policy": {
+      "id": 4,
+      "version": 4,
+      "payload": {
+        "sleeve_capital": "500",
+        "max_order_notional": "25",
+        "risk_per_trade_pct": "0.25",
+        "max_position_pct": "10",
+        "daily_loss_pause_pct": "2",
+        "slippage_bps": "10",
+        "limit_offset_bps": "5",
+        "max_open_positions": 12,
+        "max_orders_per_session": 4,
+        "quote_max_age_seconds": 20,
+        "order_type": "market",
+        "allow_fractional": true,
+        "require_broker_approval": false,
+        "cost_schedule": {
+          "version": "rh_listed_equity_2026q4_v1",
+          "reviewed_on": "2026-10-19",
+          "effective_from": "2026-10-01",
+          "effective_through": "2026-12-31",
+          "commission_per_share": "0",
+          "sec_per_million": "20.60",
+          "sec_waiver_notional": "500",
+          "taf_per_share": "0",
+          "taf_waiver_shares": "50",
+          "taf_max_per_execution": "9.79",
+          "cat_per_share": "0.000003",
+          "cat_minimum_charge": "0.01",
+          "rounding_policy": "per_simulated_execution_sec_up_other_half_up_v1",
+          "sources": [
+            "https://robinhood.com/us/en/support/articles/trading-fees-on-robinhood/",
+            "https://www.sec.gov/rules-regulations/fee-rate-advisories/2026-2",
+            "https://www.finra.org/rules-guidance/rule-filings/sr-finra-2026-021"
+          ]
+        }
+      },
+      "fingerprint": "5f4f29f47d42de386deec3af5ff3d234c0fedd392701914eed026a1f04e6f143"
+    },
+    "harness_sha256": "2a62fdb74bf5b6eaf7250a038d9ea35839c7dea3c084f87db9ae47d191953e1b",
+    "live_observation_window": {
+      "from": "2026-10-26T00:00:00Z",
+      "until": "2026-11-27T20:08:50.657339Z"
+    },
+    "decision_rule": "Do not promote on increased signals alone. Compare after-cost return/drawdown on same data; zero weak-market closed trades cannot establish the exception benefit.",
+    "limitations": [
+      "Archive fixed CRM/MSFT universe, not historical membership; earnings, classification/listing and fractional permission assumed.",
+      "Current policy v4 counterfactual, not the policy actually applied in October; archived quote timestamps are event time, not original arrival.",
+      "Historical displayed SIP top sizes are not continuous book depth or queue priority.",
+      "Live audit uses immutable original evidence; no counterfactual fills, post-signal returns or missing outage intervals are invented.",
+      "Previously inspected periods are not new holdouts. No threshold search. No live promotion or forward-ledger writes."
+    ]
+  },
+  "archive": {
+    "dates": [
+      "2026-10-01",
+      "2026-10-02",
+      "2026-10-05",
+      "2026-10-06",
+      "2026-10-07",
+      "2026-10-08",
+      "2026-10-09",
+      "2026-10-12",
+      "2026-10-13",
+      "2026-10-14",
+      "2026-10-15",
+      "2026-10-16",
+      "2026-10-19",
+      "2026-10-20",
+      "2026-10-21",
+      "2026-10-22",
+      "2026-10-23"
+    ],
+    "symbols": [
+      "CRM",
+      "MSFT"
+    ],
+    "regimes": {
+      "2026-10-01": [
+        "on"
+      ],
+      "2026-10-02": [
+        "on"
+      ],
+      "2026-10-05": [
+        "on"
+      ],
+      "2026-10-06": [
+        "on"
+      ],
+      "2026-10-07": [
+        "on"
+      ],
+      "2026-10-08": [
+        "on"
+      ],
+      "2026-10-09": [
+        "on"
+      ],
+      "2026-10-12": [
+        "on"
+      ],
+      "2026-10-13": [
+        "on"
+      ],
+      "2026-10-14": [
+        "on"
+      ],
+      "2026-10-15": [
+        "on"
+      ],
+      "2026-10-16": [
+        "on"
+      ],
+      "2026-10-19": [
+        "on"
+      ],
+      "2026-10-20": [
+        "on"
+      ],
+      "2026-10-21": [
+        "on"
+      ],
+      "2026-10-22": [
+        "on"
+      ],
+      "2026-10-23": [
+        "on"
+      ]
+    },
+    "admitted_quotes": 2682,
+    "expected_quotes": 2720,
+    "deterministic_repeat": true,
+    "books": {
+      "baseline": {
+        "cash": "457.75600803983000",
+        "action_blocks": [],
+        "seq": 2,
+        "drawdown_pct": "0.32162414",
+        "last_equity": "500.47358521983000",
+        "realized_net": "0",
+        "fees": "0.00",
+        "income": "0",
+        "closed_trades": 0,
+        "weak_market_closed_trades": 0,
+        "accounting_blocked": null,
+        "marked_samples": 1357,
+        "exposed_samples": 1353,
+        "missing_samples": 20,
+        "fills_count": 2,
+        "return_pct": "0.09471704",
+        "open_positions": {
+          "CRM": {
+            "quantity": "0.074270",
+            "entry_price": "235.885650000000000000",
+            "entry_at": "2026-10-01T13:45:00.000000Z"
+          },
+          "MSFT": {
+            "quantity": "0.046273",
+            "entry_price": "534.323790000000000000",
+            "entry_at": "2026-10-09T15:00:00.000000Z"
+          }
+        },
+        "adequate_archive_sessions": 14
+      },
+      "candidate": {
+        "cash": "457.75600803983000",
+        "action_blocks": [],
+        "seq": 2,
+        "drawdown_pct": "0.32162414",
+        "last_equity": "500.47358521983000",
+        "realized_net": "0",
+        "fees": "0.00",
+        "income": "0",
+        "closed_trades": 0,
+        "weak_market_closed_trades": 0,
+        "accounting_blocked": null,
+        "marked_samples": 1357,
+        "exposed_samples": 1353,
+        "missing_samples": 20,
+        "fills_count": 2,
+        "return_pct": "0.09471704",
+        "open_positions": {
+          "CRM": {
+            "quantity": "0.074270",
+            "entry_price": "235.885650000000000000",
+            "entry_at": "2026-10-01T13:45:00.000000Z"
+          },
+          "MSFT": {
+            "quantity": "0.046273",
+            "entry_price": "534.323790000000000000",
+            "entry_at": "2026-10-09T15:00:00.000000Z"
+          }
+        },
+        "adequate_archive_sessions": 14
+      }
+    }
+  },
+  "live_entry_audit": {
+    "total_live_evaluations": 33458,
+    "first": "2026-10-26 16:16:15.915244+00",
+    "last": "2026-11-27 17:58:46.38461+00",
+    "market_off_evaluations": 356,
+    "verified": 356,
+    "unverified": 0,
+    "candidate_reasons": {
+      "market_filter_off": 221,
+      "pullback_trigger_crossed": 44,
+      "trigger_not_crossed": 79,
+      "maximum_chase_exceeded": 12
+    },
+    "admission_passes": 135,
+    "additional_buy_observations": 44,
+    "unique_symbol_dates": {
+      "2026-11-27:ECL": {
+        "symbol": "ECL",
+        "first_source_signal_id": 109061,
+        "first_at": "2026-11-27T16:52:02.446756Z",
+        "last_source_signal_id": 110463,
+        "last_at": "2026-11-27T17:56:59.048583Z"
+      },
+      "2026-11-27:MAR": {
+        "symbol": "MAR",
+        "first_source_signal_id": 109093,
+        "first_at": "2026-11-27T16:52:48.725860Z",
+        "last_source_signal_id": 110497,
+        "last_at": "2026-11-27T17:57:48.455254Z"
+      },
+      "2026-11-27:SONO": {
+        "symbol": "SONO",
+        "first_source_signal_id": 109116,
+        "first_at": "2026-11-27T16:53:21.577809Z",
+        "last_source_signal_id": 110298,
+        "last_at": "2026-11-27T17:48:22.582767Z"
+      },
+      "2026-11-27:STGW": {
+        "symbol": "STGW",
+        "first_source_signal_id": 109118,
+        "first_at": "2026-11-27T16:53:23.614101Z",
+        "last_source_signal_id": 110522,
+        "last_at": "2026-11-27T17:58:23.859940Z"
+      },
+      "2026-11-27:LNG": {
+        "symbol": "LNG",
+        "first_source_signal_id": 109825,
+        "first_at": "2026-11-27T17:27:47.242298Z",
+        "last_source_signal_id": 110491,
+        "last_at": "2026-11-27T17:57:42.080688Z"
+      }
+    },
+    "performance": null
+  },
+  "decision": "No live promotion established by this retrospective test."
+}
