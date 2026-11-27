@@ -66,3 +66,40 @@ across captured read contracts, execution gateway, earnings, automatic cycles an
 dispatch. Scoped Pint and diff checks passed. No live preview or placement was
 called. Runtime data refresh remains blocked until this follow-up is deployed and
 its catalog is verified; automatic OFF/emergency disable remain in force.
+
+## Verified runtime recovery
+
+Deployed `266a4a0` after encrypted backup
+`mcp-trading-20261127T155741Z.dump.enc` (verified, copied offsite). No pending
+migrations; doctor and `/ready` healthy. Fresh discovery reports `connected` and
+placement/preview schemas match reviewed pins. Automatic OFF v8 and emergency
+disable v9 remain intact; live policy v3 is unchanged.
+
+Read-only recovery published a complete broker snapshot at 16:02:12 UTC:
+cash/buying power $269.33, eight holdings, zero pending external-order reviews,
+zero blocking submissions, account eligibility passing and approval read complete.
+The current verified calendar closes at 18:00 UTC (noon Central) on November 27.
+Watchlist intake succeeded. Earnings read is complete with 531 events over 31
+days. Refreshed daily history/listing evidence, SEC classifications and 69 complete
+profiles; histories end November 25, the last session before Thanksgiving.
+
+All 69 profiles report `market_filter_off`; no new buy is implied by restored
+connectivity. A separate fresh, read-only 69-symbol input collection completed.
+At each observation, eligibility was 29 eligible, 39 unavailable, one ineligible.
+Unavailable includes data-only/non-nominated symbols, unresolved known corporate
+actions, classification uncertainty and quote freshness. These gates remain
+unchanged. No claim that all symbols are trade-ready is made.
+
+Current read-only exit assessments observed initial stops for EBAY and IQV and
+no exit for TRV. Some other held-symbol checks lacked a quote within the saved
+20-second age, so remained unknown. CRWD's prior exit remains pending but its
+owner selling suspension continues. These are current readiness observations,
+not historical signals for offline periods or executed sells. On activation,
+scheduled cycles must collect and recheck every input; managed sells may occur
+before any new buy. Decision record #491 preserves this review.
+
+Scheduler, monitoring/reconciliation workers, recent-job health, data age,
+backups, alerts and heartbeat checks passed. Automatic trading reports disabled
+as intended. The authenticated Control Center enable form is open for the owner;
+final enable remains a separate action. No broker preview or placement was used
+as a test. No outage fill or historical decision was fabricated.
