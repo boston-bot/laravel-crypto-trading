@@ -1,5 +1,10 @@
 # MCP trading application: start here
 
+November 27 prospective research increment: registered paired signal evidence
+freezes the owner policy and captures baseline/candidate outcomes only from
+post-registration live evaluations. No fills, independent portfolios or
+performance acceptance are implied. [Behavior, operator commands and limits](FORWARD-SIGNAL-COHORT-2026-11-27.md).
+
 November 5 decision tracing: append-only encrypted owner choices, retrospective outage reviews, per-signal automatic submission denials and position-specific selling suspensions. Notes cannot change execution; explicit holds are enforced through the final send boundary and do not carry into later positions. [Behavior and verification](DECISION-TRACING.md).
 
 October 29 M6 submission receipts **deployed `5f1dcf8`**, migration `000038` batch 22, readiness healthy: a validated, correlated placement response can prove its returned broker order ID despite a different reference. Both keys/terms are retained encrypted; history-only matching stays strict and ambiguous submissions are never replayed. Authenticated PSX recovery verified filled exactly once, managed exit context, zero blocking dispatches and no external-order pause. Future live receipts remain unobserved. [Behavior, tests and rollout](M6-SUBMISSION-RECEIPTS.md).

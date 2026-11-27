@@ -564,3 +564,8 @@ variant, fixed baseline comparison, exact excess-return and half-risk admission;
 live gate unchanged. No real-data trial, migration or runtime activation. The
 point-in-time forward cohort and frozen live-v4 policy comparison remain pending.
 [Scope and verification](RESEARCH-PIPELINE-REVIEW-2026-11-27.md#regime-rs-001-mechanics-implementation).
+
+November 27 prospective signal cohort: additive `000040`, default-off independent
+capture of actual post-registration equity evaluations, frozen live policy and
+versions, encrypted immutable paired observations and report. No fill/portfolio
+simulation or performance-checkpoint activation. [Behavior, tests and limits](FORWARD-SIGNAL-COHORT-2026-11-27.md).

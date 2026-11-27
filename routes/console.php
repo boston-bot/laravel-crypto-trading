@@ -189,6 +189,11 @@ if (config('mcp.live_automation_enabled')) {
     Schedule::command('mcp:live-cycle --once')->cron('1-59/5 * * * *')->runInBackground()->withoutOverlapping(10);
 }
 
+// Independent local-only paired observations. No collection, signal replay for gaps, portfolio or broker order.
+if (config('strategy_experiments.forward_signals_enabled')) {
+    Schedule::command('mcp:forward-signals record --scheduled')->everyMinute()->withoutOverlapping(5);
+}
+
 Artisan::command('mcp:symbol-warmup {--once} {--account= : Local operator connection ID}', function (): int {
     if (! $this->option('once') || ($this->option('account') !== null && ! ctype_digit($this->option('account')))) {
         $this->error('Use --once and an optional numeric --account.');

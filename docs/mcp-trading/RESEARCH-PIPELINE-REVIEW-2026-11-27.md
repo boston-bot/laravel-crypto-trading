@@ -265,3 +265,8 @@ experiment definitions, same-dataset queued execution, source hashes, encrypted
 records and unchanged forward ledger. Synthetic tests are mechanics evidence,
 never profitability evidence. No migration, frontend change, runtime activation
 or deployment is part of this source increment.
+
+The next owner-authorized increment adds the [prospective paired signal
+cohort](FORWARD-SIGNAL-COHORT-2026-11-27.md). It begins recording matched entry
+evidence after registration, while keeping the full independent-portfolio
+performance checkpoint pending. Do not treat signal-pair capture as paper fills.
