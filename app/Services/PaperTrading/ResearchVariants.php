@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Services\PaperTrading;
 
 use App\Services\Broker\Agentic\RobinhoodOrderContract;
+use App\Services\PaperTrading\Experiments\RegimeRelativeStrength;
 use App\Support\Mcp\Decimal;
 
 /**
@@ -35,13 +36,18 @@ final class ResearchVariants
     /** @return list<string> */
     public static function parameterKeys(): array
     {
-        return [...array_keys(self::DECIMALS), ...array_keys(self::SESSIONS), ...self::FLAGS];
+        return [...array_keys(self::DECIMALS), ...array_keys(self::SESSIONS), ...self::FLAGS, 'entry_variant'];
     }
 
     /** Validates typed overrides: decimals as quoted strings, sessions as integers, flags as booleans. */
     public static function parameters(array $parameters): array
     {
         abort_if(array_diff(array_keys($parameters), self::parameterKeys()), 422, 'Unsupported research parameter.');
+        if (array_key_exists('entry_variant', $parameters)) {
+            abort_unless($parameters === ['entry_variant' => RegimeRelativeStrength::ID], 422, 'Use REGIME-RS-001 alone with unchanged baseline rules.');
+
+            return $parameters;
+        }
         foreach ($parameters as $key => $value) {
             if (isset(self::DECIMALS[$key])) {
                 [$min, $max] = self::DECIMALS[$key];

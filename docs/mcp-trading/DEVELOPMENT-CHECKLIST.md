@@ -558,3 +558,9 @@ paused discovery resumed, both active. Direct reads verified 20/20/27 members.
 Connector-required edit confirmation remains in force; no watchlist mutation or
 future-run success claimed. Decision #515; documentation-only, no migration or
 deployment. [Verified repair and remaining limit](RESEARCH-PIPELINE-REVIEW-2026-11-27.md#verified-external-task-repair-november-27).
+
+November 27 research mechanics increment: source-only `regime_rs_001` quote
+variant, fixed baseline comparison, exact excess-return and half-risk admission;
+live gate unchanged. No real-data trial, migration or runtime activation. The
+point-in-time forward cohort and frozen live-v4 policy comparison remain pending.
+[Scope and verification](RESEARCH-PIPELINE-REVIEW-2026-11-27.md#regime-rs-001-mechanics-implementation).

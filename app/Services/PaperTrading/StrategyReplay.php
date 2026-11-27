@@ -43,6 +43,9 @@ final class StrategyReplay
      */
     public function run(array $bars, array $benchmark, array $p, array $settings, string $equity, ?string $startDate = null, ?string $endDate = null): array
     {
+        if (array_key_exists('entry_variant', $p)) {
+            throw new \InvalidArgumentException('Named entry variants require the historical quote replay, not daily/crypto approximations.');
+        }
         ksort($bars);
         $mode = $settings['order_mode'] ?? 'whole_share_limit';
         if (! in_array($mode, ['whole_share_limit', 'fractional_market', 'crypto_limit'], true) || ($mode === 'fractional_market' && ! RobinhoodOrderContract::allowsFractional('market'))) {

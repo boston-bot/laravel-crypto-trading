@@ -109,7 +109,8 @@ credentials. Confirm an actual successful list edit separately from a report.
 
 ## First paper hypothesis, registered before implementation/results
 
-Identifier: `REGIME-RS-001`; status **protocol only, not runnable or activated**.
+Identifier: `REGIME-RS-001`; initially protocol only. The follow-up below adds
+source-only retrospective mechanics support; the forward trial is not activated.
 Use the existing PHP engine and paper/replay infrastructure; do not build a
 second decision engine or alter live rules.
 
@@ -216,3 +217,51 @@ no PHP change, migration, new deployment, risk change, or order was needed. The
 next milestone is to observe repaired scheduled reads/coverage and resolve actual
 proposed edits through the connector's confirmation flow before evaluating the
 research-only paper hypothesis.
+
+## REGIME-RS-001 mechanics implementation
+
+The owner's subsequent “keep going” authorized the next research-only increment.
+`Experiments/RegimeRelativeStrength` is a replay admission adapter over existing
+profiles; shared signal, stop, sizing, fees, quote validation and accounting code
+remain authoritative. No live evaluator consumes the new selector.
+
+Quote experiment variant parameters are exactly:
+
+```json
+{"entry_variant":"regime_rs_001"}
+```
+
+Use one unchanged baseline and one same-capital candidate in the existing
+`mcp:experiment` specification. Other rule overrides, alternate benchmarks,
+lookbacks, capital confounds and extra variants are rejected for this registered
+hypothesis. A direct quote-engine call also checks that baseline signal parameters
+are unchanged. Daily/crypto approximations explicitly reject the selector.
+
+When SPY is on, fills reproduce baseline behavior. When explicitly off, only a
+complete pullback with existing technical checks, pass earnings status, no other
+profile blocker, and 126-session excess return **at least 0.10** can proceed.
+Unknown data, breakouts and weaker relative strength remain blocked. Risk per
+trade is multiplied by **0.5** using quoted exact decimals at both acceptance and
+fill recheck. Position/cash limits and existing exits are unchanged. Simulated
+orders retain admission facts, and result/summary metadata labels this
+`exploratory_mechanics_only`, `forward_cohort=false`, with the protocol version.
+Experiment definitions already freeze source hashes, including the new adapter.
+
+This is **not the full forward protocol** above. Historical quote replay still
+assumes earnings clearance, historical listing/broker eligibility and a fixed
+research universe. Its frozen settings come from the applied **paper** policy,
+not live-policy v4; its existing eight-position, two-symbol and twenty-session
+bounds are unchanged. No actual-data candidate run, strategy return or held-out
+result is claimed. An untouched paired forward cohort with point-in-time
+watchlists, earnings and the explicitly frozen v4 policy still needs its own
+implementation before the 60-session / 30-closed-trade checkpoint can begin.
+
+Verification: composer validation and scoped Pint pass. Dedicated PostgreSQL
+selection: **75 tests / 413 assertions**, all passing. Tests cover exact
+threshold/unknown evidence, market-on equivalence, whole and
+fractional half-risk fills against an independent half-risk control, stop exits,
+stale quotes/spread/chase denials, immutable live parameter behavior, fixed
+experiment definitions, same-dataset queued execution, source hashes, encrypted
+records and unchanged forward ledger. Synthetic tests are mechanics evidence,
+never profitability evidence. No migration, frontend change, runtime activation
+or deployment is part of this source increment.

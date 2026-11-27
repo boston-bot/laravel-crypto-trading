@@ -27,6 +27,13 @@ Report quote coverage, reasons for blocked entries, order/fill/closed-trade coun
 
 ## What remains unknown
 
+November 27: **REGIME-RS-001**, a preregistered weak-market pullback exception,
+now has source-only quote-replay mechanics support with a fixed ten-percentage-
+point 126-session SPY excess-return threshold and half risk. No real-data trial
+or forward cohort has run. The historical runner's earnings/universe/policy
+limitations prevent treating it as the proposed forward experiment.
+[Protocol, implementation and verification](RESEARCH-PIPELINE-REVIEW-2026-11-27.md#regime-rs-001-mechanics-implementation).
+
 We have not established which playbook has a repeatable edge, selected better stop parameters, reconstructed historical watchlist/earnings/account eligibility, or passed controlled forward-paper acceptance. Historical research can find defects and reject weak hypotheses sooner. The regular-session collection/latency checks still need actual runtime observations.
 
 Next comparisons should change one rule at a time, record breakout and pullback results separately, retain a benchmark and reserve later data for validation. Any production parameter change needs a new version and explicit policy application; this register never changes the trading policy.
