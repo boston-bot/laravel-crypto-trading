@@ -43,7 +43,7 @@ final class LivePolicies
         $rate = ['required', 'string', 'regex:/^\d{1,3}(?:\.\d{1,8})?$/D'];
         $payload = Validator::make($input + ['request' => $request, 'base' => $base], ['sleeve_capital' => $money, 'max_order_notional' => $money,
             'risk_per_trade_pct' => $rate, 'max_position_pct' => $rate, 'daily_loss_pause_pct' => $rate, 'slippage_bps' => $rate, 'limit_offset_bps' => $rate,
-            'max_open_positions' => ['required', 'integer', 'min:1', 'max:8'], 'max_orders_per_session' => ['required', 'integer', 'min:1', 'max:20'],
+            'max_open_positions' => ['required', 'integer', 'min:1', 'max:12'], 'max_orders_per_session' => ['required', 'integer', 'min:1', 'max:20'],
             'quote_max_age_seconds' => ['required', 'integer', 'min:1', 'max:60'], 'order_type' => ['required', 'in:market,limit'],
             'allow_fractional' => ['present'], 'require_broker_approval' => ['present'], 'request' => ['required', 'uuid'], 'base' => ['integer', 'min:0']])->validate();
         unset($payload['request'], $payload['base']);

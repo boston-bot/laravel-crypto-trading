@@ -4,7 +4,7 @@
     $controls = $live['controls'];
     $labels = ['sleeve_capital' => 'Live sleeve capital (USD)', 'max_order_notional' => 'Maximum order value (USD)',
         'risk_per_trade_pct' => 'Risk per trade (%) · maximum 1', 'max_position_pct' => 'Maximum position (% of sleeve) · maximum 20',
-        'max_open_positions' => 'Maximum open positions · 1–8', 'daily_loss_pause_pct' => 'Daily loss pause (%) · maximum 10',
+        'max_open_positions' => 'Maximum open positions · 1–12', 'daily_loss_pause_pct' => 'Daily loss pause (%) · maximum 10',
         'max_orders_per_session' => 'Maximum orders per session · 1–20', 'slippage_bps' => 'Adverse slippage (basis points) · market minimum 5',
         'limit_offset_bps' => 'Limit offset (basis points)', 'quote_max_age_seconds' => 'Maximum quote age (seconds) · 1–60'];
     $saved = $policy?->payload ?? [];

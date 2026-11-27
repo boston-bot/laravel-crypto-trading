@@ -536,3 +536,9 @@ updated its exact schema pin; added specific automatic contract-change reporting
 and regression coverage. PostgreSQL 57 tests / 383 assertions. No migration or
 risk-policy change; automatic submission explicitly stopped for recovery.
 [Repair and readiness evidence](EARNINGS-CONTRACT-REPAIR-2026-11-27.md).
+
+November 27 owner capacity decision: live position bound raised to 12; paper and
+crypto bounds unchanged. PostgreSQL 28 tests / 240 assertions; no migration.
+Data audit found only two completed live trades despite many repeated evaluations;
+no strategy-edge conclusion or parameter optimization. [Capacity and proposed
+forward-review protocol](FORWARD-REVIEW-2026-11-27.md).
