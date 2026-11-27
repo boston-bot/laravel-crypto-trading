@@ -106,14 +106,14 @@ return [
         ],
         'positions' => [
             'tool' => 'get_equity_positions', 'reviewed_read_only' => true,
-            'fingerprint' => 'a272ab4650e5ee04f76dc5fceb66ac922a39cb3c501a7ce6cb67b54780e81a94',
+            'fingerprint' => '7b3381a2d92853002df21fc02997bf410e003831bb2e2ae7857e2de57eade48c',
             'account_argument' => 'account_number', 'records' => 'data.positions',
             'pagination' => ['kind' => 'cursor', 'argument' => 'cursor', 'next' => 'data.next', 'missing_is_terminal' => true, 'empty_is_terminal' => true, 'broker_cursor' => true],
             'normalizer' => 'robinhood_v1', 'coverage' => 'equities',
         ],
         'orders' => [
             'tool' => 'get_equity_orders', 'reviewed_read_only' => true,
-            'fingerprint' => 'fec6180ea517e0f6003252c95d5a1903147e504299024b94b1ae307f3361a194',
+            'fingerprint' => 'f977b06ac06907e3eea1d978c7086ecb642ce9078468ac0d79c1a13b954ffbfa',
             'account_argument' => 'account_number', 'records' => 'data.orders',
             'filters' => ['order_id' => 'order_id', 'symbol' => 'symbol'],
             'pagination' => ['kind' => 'cursor', 'argument' => 'cursor', 'next' => 'data.next', 'missing_is_terminal' => true, 'empty_is_terminal' => true, 'broker_cursor' => true],

@@ -41,3 +41,28 @@ from fresh broker data; this repair authorizes no liquidation or risk increase.
 
 Next milestone: resume the existing bounded equities pilot after fresh evidence
 and owner activation; crypto automation remains separate.
+
+## Additional contracts exposed during recovery
+
+Release `a867436` deployed healthy with no pending migrations. Discovery under
+the repaired configuration exposed further current schema differences: positions
+adds optional `nonzero`; order history adds optional `state_group` and
+`updated_at_gte`. Their output schemas are unchanged. The November 27 read fixture
+preserves the October baseline and replaces only these two reviewed tools. Broad
+account/history reads continue without these optional filters.
+
+Placement adds optional `direction` and `legs` metadata inside proposed/actual
+approval objects. Its request and direct order response schemas are unchanged;
+the preview schema is unchanged. Reviewed order descriptions clarify regular-hours
+fractional/GFD requirements, optional tax lots and non-empty reference keys. The
+app continues to send explicit share quantities, UUID references, regular-hours
+GFD orders and no tax-lot or option-leg arguments. No permission comes from remote
+workflow prose. Existing receipt matching, ambiguous-outcome blocking, previews,
+approval handling and submission checks remain in force. Placement's structural
+pin and the two reviewed description hashes are updated.
+
+Broader fake-client PostgreSQL verification passed: 61 tests / 423 assertions
+across captured read contracts, execution gateway, earnings, automatic cycles and
+dispatch. Scoped Pint and diff checks passed. No live preview or placement was
+called. Runtime data refresh remains blocked until this follow-up is deployed and
+its catalog is verified; automatic OFF/emergency disable remain in force.

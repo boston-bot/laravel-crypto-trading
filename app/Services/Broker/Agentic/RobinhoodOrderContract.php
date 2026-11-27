@@ -13,13 +13,13 @@ final class RobinhoodOrderContract
 {
     public const REVIEWED_ON = '2026-10-19';
 
-    /** Description-level tools/list re-review; the two order descriptions were byte-identical to October 19. */
-    public const RECONFIRMED_ON = '2026-10-25';
+    /** November 27 tools/list review: clarified regular-hours/fractional rules and non-empty ref_id; app still sends UUIDs. */
+    public const RECONFIRMED_ON = '2026-11-27';
 
     /** sha256 of the reviewed description text for each order, approval and order-history tool. */
     public const DESCRIPTION_SHA256 = [
-        'place_equity_order' => '02d7bb16514d2664b62996e5248264e4fad18e9407bde355adad8c3cc2d2357a',
-        'review_equity_order' => 'ba972f915d507ae4cb8d03e4f3a06af89e0b6051c1834885f4b46556878da729',
+        'place_equity_order' => '7d265be65456c5a54e4a647d763ac6c5925bc357aedf6fc244c6bc98f41804cb',
+        'review_equity_order' => '96d0f085e13936b9a7f713953da9a9541181d9b7b69b156399b67203e651068a',
         'cancel_equity_order' => 'b32dda3969b2acea70516848fa7a92cef79cbc6400115ac8977afd04bc753d85',
         'get_equity_orders' => 'f1b110aa226e6b6e50971f64d9e7b25168ddd167848f80f574bfad14f6986aa7',
         'get_trade_approval_setting' => 'b7ceb94f478ffbc0bbcc1a55157545ad48ff1511fc80fed9596961db229a8a7c',
@@ -29,7 +29,7 @@ final class RobinhoodOrderContract
 
     /** Capabilities::fingerprint of each write tool's sanitized schemas. A change invalidates a future write gateway. */
     public const SCHEMA_FINGERPRINT = [
-        'place_equity_order' => '247eeea504d8189923e523a6934dbb76bad75ac7bc406b3a50d482c7aacf500f',
+        'place_equity_order' => 'bfaf866cf57888f9543d8507d80cf8db05ce842afb3f29a93606e6c0b34a8753',
         'review_equity_order' => '6694eb3ac23ef79878edade77d7a51153b4679bf2979df8737a465d7f1a289f1',
         'cancel_equity_order' => '55dfd311271252765ef05622e39b5e46250f598e21d82856b870d8cced80af67',
         'decline_trade_approval' => '4c736285955ce75c5b76c6cc5450de0e417570d97c54aaa88538631d8b8909c3',
