@@ -81,6 +81,18 @@ class ForwardPaperTrialsTest extends TestCase
         $this->assertFalse(ForwardPaperTrials::reviewableSources($base, $base + ['unknown.php' => 'new_dependency']));
     }
 
+    public function test_quote_contract_continuation_accepts_only_the_exact_reviewed_config_transition(): void
+    {
+        $path = 'config/robinhood_mcp.php';
+        $old = [$path => '174a8c6bd945160f9bc4b15d7d81b28afe765617f4b128b7e9eb374c31b23035'];
+        $current = [$path => hash_file('sha256', base_path($path))];
+        $this->assertTrue(ForwardPaperTrials::reviewableSources($old, $current));
+        $this->assertFalse(ForwardPaperTrials::reviewableSources($old, [$path => 'unreviewed_config']));
+        $this->assertFalse(ForwardPaperTrials::reviewableSources([$path => 'unreviewed_baseline'], $current));
+        $this->assertFalse(ForwardPaperTrials::reviewableSources($current, $old));
+        $this->assertFalse(ForwardPaperTrials::reviewableSources($old, $current + ['unknown.php' => 'new_input']));
+    }
+
     private function registered(): array
     {
         $this->travelTo(CarbonImmutable::parse('2026-10-19T13:29:00Z'));

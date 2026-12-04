@@ -312,6 +312,12 @@ final class ForwardPaperTrials
         }
         $allowed = ['app/Services/Execution/LivePolicies.php', 'app/Services/PaperTrading/StrategySignals.php',
             'app/Services/PaperTrading/Experiments/ForwardPaperTrials.php', 'app/Models/PaperTrading/ForwardPaperReview.php'];
+        // December 4 review permits only the captured quote-contract pin update, never arbitrary broker config.
+        // Prices, units, source times, batch bounds and the paper engine remain unchanged; replay is still required.
+        if (($original['config/robinhood_mcp.php'] ?? null) === '174a8c6bd945160f9bc4b15d7d81b28afe765617f4b128b7e9eb374c31b23035' &&
+            ($current['config/robinhood_mcp.php'] ?? null) === 'a4cd21473fbe80755cbf1aab91970aaaa8f1099c9be101330f8f43f67f17b5c5') {
+            $allowed[] = 'config/robinhood_mcp.php';
+        }
         $changed = array_unique([...array_keys(array_diff_assoc($original, $current)), ...array_keys(array_diff_assoc($current, $original))]);
 
         return array_diff($changed, $allowed) === [];

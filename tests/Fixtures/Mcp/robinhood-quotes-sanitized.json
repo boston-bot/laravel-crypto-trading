@@ -28,7 +28,8 @@
                         "price": "0.00000000",
                         "interpolated": false,
                         "source": "[redacted]"
-                    }
+                    },
+                    "symbol": "TEST"
                 }
             ]
         },

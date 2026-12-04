@@ -128,7 +128,8 @@ return [
         ],
         'quotes' => [
             'tool' => 'get_equity_quotes', 'reviewed_read_only' => true,
-            'fingerprint' => 'ae164ba8c6d2b1bfd9902cb292cd67f8f1ddbae6095daff4fedce7f5e1dc4bf1',
+            // December 4 app-owned catalog review: required result symbol; quote fields/units unchanged.
+            'fingerprint' => '15dbc30bf161ed361a3db4dda797e2e0ac08226e15ca8217b3faaf4eb24faf5d',
             'filters' => ['symbol' => 'symbols'], 'array_filters' => ['symbol'], 'required_filter' => 'symbol',
             'records' => 'data.results', 'pagination' => ['kind' => 'single'],
             'normalizer' => 'robinhood_v1', 'exact_symbol' => true, 'coverage' => 'equity_quotes',

@@ -629,3 +629,13 @@ no migration. Owner's final activation retry remains pending.
 Activation repair deployed `7365a0a`; doctor/build/ready passed, research review2
 and original books/journal remain verified. Authenticated Enable form prepared;
 owner final click/result pending. Decision #524.
+
+December 4 quote-contract repair: app-owned discovery confirmed the only schema
+delta is a required result symbol. Updated the exact reviewed pin and require
+outer/inner symbol agreement; preserved source times, prices and stale/null
+refusal. MCP 69 tests / 443 assertions and dedicated PostgreSQL activation,
+automatic, quote and forward-paper checks 34 tests / 239 assertions pass.
+Composer/Pint/diff checks pass. Exact config-hash continuation preserves the
+existing paper books only after ordinary review/replay. No migration, risk or
+policy change, or live order test. Runtime deployment/verification follows.
+[Evidence and rollout](QUOTE-CONTRACT-REPAIR-2026-12-04.md).

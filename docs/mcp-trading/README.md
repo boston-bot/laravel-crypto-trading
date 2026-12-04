@@ -1,5 +1,10 @@
 # MCP trading application: start here
 
+December 4 quote integration repair: review the newly required outer quote
+symbol, retain exact identity/freshness checks and provide a narrowly pinned
+continuation for the independent paper study. No migration or policy change.
+[Behavior, verification and rollout](QUOTE-CONTRACT-REPAIR-2026-12-04.md).
+
 November 27 owner-approved bounded live-entry revision: explicit strong-pullback
 exception below SPY's 200-day average at half planned risk, enforced again at
 submission; strict rollback and preserved independent paper study.
