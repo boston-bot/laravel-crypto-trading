@@ -639,3 +639,11 @@ Composer/Pint/diff checks pass. Exact config-hash continuation preserves the
 existing paper books only after ordinary review/replay. No migration, risk or
 policy change, or live order test. Runtime deployment/verification follows.
 [Evidence and rollout](QUOTE-CONTRACT-REPAIR-2026-12-04.md).
+
+Repair deployed **517eb0b**: build/doctor/ready passed, no pending migrations.
+App-owned discovery/fresh quote/account sync pass; existing activation v10 and
+policy v5 unchanged, automatic reason null and health OK. Ordinary scheduled
+cycle 1064 completed December 4 at 16:08:30 UTC, 41 evaluated / zero attempts /
+no failure reason. Paper continuation review 3 replayed 3,079 steps and preserved
+books/history; its separate pre-existing ALLE corporate-action alert remains.
+Decision 603. No dispatcher or broker write used as a test.
