@@ -20,7 +20,8 @@ All milestones below are initially **not implemented/verified by this documentat
   repair; empty positions/recent orders/fills/settlements in primary event exchange 0.
   A prior 429 failed closed, with no automatic retry. Canonical account identity
   remains unknown when no order history exists.
-- [ ] Runtime rollout/binding: record actual migration, backup and read evidence below.
+- [x] Runtime rollout/binding: verified deployment, additive migrations, encrypted
+  credentials, completed read and authenticated dashboard; actual evidence below.
 - [ ] Archived history, other subaccounts/exchanges, canonical identity/key rotation,
   cash-flow/promotional-credit reconciliation, qualified real-market entries, applied
   versioned risk policy, demo execution and a production order boundary.
@@ -40,6 +41,33 @@ The existing failure is the unchanged `ConsoleInterfaceTest` action allowlist mi
 checks passed. Owner migration pretend against the verified runtime schema passed;
 this is review evidence, not proof of applied DDL. Next milestone remains read-only
 coverage/canonical binding and owner-policy preparation before any execution work.
+
+Runtime evidence: deployed **`ace8158`** after encrypted verified backup
+`mcp-trading-20261206T212233Z.dump.enc` (**1,749,049,528 bytes**, encrypted offsite copy
+reported copied). Four reviewed additive migrations `000043`–`000046` applied to the
+verified `postgres` / `"mcp_trading"` schema using the separate schema owner; no
+pending migration remains. The first deployment attempt stopped before migrations
+because npm was absent from that shell PATH; the documented verified Node path
+completed the same deployment. No unrelated runtime source or permissions changed.
+
+The explicitly supplied existing login was verified as an existing operator and
+bound to native connection **1**. At **21:26:24 UTC**, persistent production run **1**
+completed with empty selected-scope positions/recent orders/fills/settlements.
+Credential content and private account values are omitted here. Native credentials
+are encrypted, app config cache is owner-only, and only the new Kalshi read flag
+was persistently enabled. Existing equity connection count and all previous runtime
+feature flags were read back unchanged. Both prediction entry flags remain off.
+Encrypted retrospective owner-discussion record **1** preserves recommendation and
+actual choice separately; it applies no policy and permits no order.
+
+Authenticated route rendering returned **200**, showed the saved observation and
+owner decision without private-key material. Actual readiness returned **200**,
+unauthenticated `/mcp/kalshi` returned **302** to login, and `/.env` returned **403**.
+No independent browser visual review was performed. The dashboard reads stored
+observations; **sync is explicit/manual, with no new recurring collector or trading
+schedule**. After five minutes the retained observation is marked stale. Production
+writes/preview/cancellation/funding were not used as tests or performed by this work.
+Unrelated math-skill files remain untouched. No Kalshi automated trading is active.
 
 ## Kalshi onboarding — native read preflight (December 6, 2026)
 

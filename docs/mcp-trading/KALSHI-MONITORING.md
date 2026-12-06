@@ -118,3 +118,18 @@ Primary contracts reviewed:
 [fills](https://docs.kalshi.com/api-reference/portfolio/get-fills),
 [settlements](https://docs.kalshi.com/api-reference/portfolio/get-settlements),
 [rate limits](https://docs.kalshi.com/getting_started/rate_limits).
+
+## Verified runtime activation
+
+Deployed `ace8158` after the normal encrypted backup and migration review. All four
+pending prediction/Kalshi migrations applied; the connection and first complete
+scoped observation are persisted under the explicitly supplied existing operator.
+Only native Kalshi reads were enabled; prior runtime feature flags and the existing
+equity connection count were verified unchanged. The dashboard renders through its
+authenticated route and denies unauthenticated access. Exact check counts and
+read/deployment times are in the checklist. Owner risk discussion is stored only in
+encrypted retrospective decision evidence, with no applied execution policy.
+
+There is no recurring Kalshi collector yet. Run an explicit sync with a new request
+UUID to refresh; dashboard loads never spend broker requests. Old observations are
+visibly stale after five minutes. Automated Kalshi trading remains disabled.

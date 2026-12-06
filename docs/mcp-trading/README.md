@@ -1,14 +1,16 @@
 # MCP trading application: start here
 
 December 6 Kalshi monitoring: persistent encrypted native bindings, staged read-only
-portfolio collection, immutable fill evidence and private decision history. Coverage
+portfolio collection, immutable fill evidence and private decision history, deployed
+as `ace8158` with native binding/read verified. Sync is currently explicit/manual. Coverage
 is primary/event-exchange-0 recent data, with explicit archived-history gaps. No
 Kalshi order path or scheduled trading. [Behavior and rollout](KALSHI-MONITORING.md).
 
 December 6 Kalshi onboarding: two owner-authorized MCP connections confirmed;
 MCP tools are not exposed in this chat. The native Laravel balance preflight passed
-with the owner-provided Ed25519 key. Persistent operator/account binding and full
-portfolio reconciliation remain pending; automated trading is disabled.
+with the owner-provided Ed25519 key. The later monitoring increment binds the existing operator and collects scoped
+recent portfolio observations; archived/full-account reconciliation remains pending.
+Automated Kalshi trading is disabled.
 [Connection steps and explicit limits](KALSHI-CONNECTION-SETUP.md).
 
 December 6 prediction-paper source: fixture-only Phase C accounting, separate $100
