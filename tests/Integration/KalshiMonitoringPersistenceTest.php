@@ -52,10 +52,31 @@ class KalshiMonitoringPersistenceTest extends TestCase
                 $this->assertDatabaseCount('kalshi_'.$suffix, 1);
             }
             $id = $reports[0]['connection_id'];
-            app(KalshiDecisionHistory::class)->record($actor, $id, (string) Str::uuid(), ['kind' => 'owner_note', 'recommendation' => null,
+            $decisionId = app(KalshiDecisionHistory::class)->record($actor, $id, (string) Str::uuid(), ['kind' => 'owner_note', 'recommendation' => null,
                 'owner_choice' => 'Synthetic choice', 'reason' => 'Fixture only', 'source_at' => null, 'occurred_at' => null,
                 'provenance' => 'Test fixture', 'original_signal_ids' => [], 'execution_outcome' => 'no_order_submitted']);
-            foreach (['sync_runs', 'sync_results', 'fill_evidence', 'decision_records'] as $suffix) {
+            $policyInput = json_decode(file_get_contents($input), true);
+            $policyInput['policy_request'] = (string) Str::uuid();
+            $policyInput['decision'] = $decisionId;
+            file_put_contents($input, json_encode($policyInput));
+            $policyWorkers = [];
+            for ($i = 0; $i < 3; $i++) {
+                $p = new Process([PHP_BINARY, base_path('tests/Support/kalshi-monitor-worker.php'), $input], base_path(), [
+                    'APP_ENV' => 'testing', 'APP_KEY' => config('app.key'), 'DB_CONNECTION' => 'pgsql_test', 'DB_URL' => '', 'LOG_CHANNEL' => 'null']);
+                $p->setTimeout(30);
+                $p->start();
+                $workers[] = $p;
+                $policyWorkers[] = $p;
+            }
+            $policyIds = [];
+            foreach ($policyWorkers as $p) {
+                $p->wait();
+                $this->assertTrue($p->isSuccessful(), $p->getOutput().$p->getErrorOutput());
+                $policyIds[] = json_decode($p->getOutput(), true)['policy_id'];
+            }
+            $this->assertCount(1, array_unique($policyIds));
+            $this->assertDatabaseCount('kalshi_policy_versions', 1);
+            foreach (['sync_runs', 'sync_results', 'fill_evidence', 'decision_records', 'policy_versions'] as $suffix) {
                 $table = 'kalshi_'.$suffix;
                 $this->assertNotNull(DB::selectOne("SELECT tablename FROM pg_tables WHERE schemaname = 'mcp_trading' AND tablename = ?", [$table]));
                 foreach (['update', 'delete'] as $operation) {
@@ -87,7 +108,7 @@ class KalshiMonitoringPersistenceTest extends TestCase
                 }
             }
             unlink($input);
-            DB::statement('TRUNCATE "mcp_trading"."kalshi_decision_records", "mcp_trading"."kalshi_fill_evidence", "mcp_trading"."kalshi_sync_results", "mcp_trading"."kalshi_sync_runs", "mcp_trading"."kalshi_connections" RESTART IDENTITY');
+            DB::statement('TRUNCATE "mcp_trading"."kalshi_policy_versions", "mcp_trading"."kalshi_decision_records", "mcp_trading"."kalshi_fill_evidence", "mcp_trading"."kalshi_sync_results", "mcp_trading"."kalshi_sync_runs", "mcp_trading"."kalshi_connections" RESTART IDENTITY');
             $actor->delete();
         }
     }

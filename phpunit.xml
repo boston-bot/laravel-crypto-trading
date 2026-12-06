@@ -21,6 +21,8 @@
         </include>
     </source>
     <php>
+        <env name="KALSHI_SCHEDULED_READS_ENABLED" value="(false)" force="true"/>
+        <env name="KALSHI_HISTORY_READS_ENABLED" value="(false)" force="true"/>
         <env name="KALSHI_ACCOUNT_READS_ENABLED" value="(false)" force="true"/>
         <env name="PREDICTION_MARKETS_ENABLED" value="(false)" force="true"/>
         <env name="PREDICTION_MARKETS_PAPER_ENABLED" value="(false)" force="true"/>

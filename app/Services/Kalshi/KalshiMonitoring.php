@@ -56,6 +56,10 @@ final class KalshiMonitoring
 
                 return [$c, $prior, true];
             }
+            $active = DB::table('kalshi_sync_runs')->where('connection_id', $c->id)
+                ->where('started_at', '>', CarbonImmutable::now('UTC')->subMinutes(2))
+                ->whereNotIn('id', DB::table('kalshi_sync_results')->select('run_id'))->exists();
+            abort_if($active, 409, 'A bounded read is already in progress.');
             $id = DB::table('kalshi_sync_runs')->insertGetId(['connection_id' => $c->id, 'request_id' => $request, 'started_at' => now()]);
 
             return [$c, DB::table('kalshi_sync_runs')->find($id), false];
@@ -69,7 +73,7 @@ final class KalshiMonitoring
             DB::transaction(function () use ($actor, $c, $run, $payload) {
                 $current = $this->connection($actor, $c->id, true);
                 abort_unless($current->state === 'bound' && hash_equals($current->scope, $c->scope), 409, 'Binding changed.');
-                $identity = $payload['broker_user_id_observed'];
+                $identity = $payload['history']['broker_user_id_observed'] ?? $payload['broker_user_id_observed'];
                 if ($identity !== null) {
                     if ($current->broker_user_id !== null && ! hash_equals($current->broker_user_id, $identity)) {
                         throw new RuntimeException('KALSHI_ACCOUNT_IDENTITY_CONFLICT');
@@ -78,7 +82,7 @@ final class KalshiMonitoring
                         $current->update(['broker_user_id' => $identity]);
                     }
                 }
-                foreach ($payload['data']['fills'] as $fill) {
+                foreach (($payload['history']['fills'] ?? $payload['data']['fills']) as $fill) {
                     // Only immutable economic identity is compared: source-time enrichment may arrive later.
                     $economic = $fill;
                     unset($economic['source_at']);
@@ -105,7 +109,7 @@ final class KalshiMonitoring
             // Exception messages from transport, database or decryption must not reach logs/results.
             $code = in_array($e->getMessage(), ['KALSHI_ACCESS_DENIED', 'KALSHI_RATE_LIMITED', 'KALSHI_REPEATED_CURSOR',
                 'KALSHI_PAGINATION_BOUND_EXCEEDED', 'KALSHI_FILL_EVIDENCE_CONFLICT', 'KALSHI_ACCOUNT_IDENTITY_CONFLICT',
-                'KALSHI_BALANCE_CHANGED_DURING_COLLECTION'], true) ? $e->getMessage() : 'KALSHI_SYNC_UNAVAILABLE';
+                'KALSHI_BALANCE_CHANGED_DURING_COLLECTION', 'KALSHI_HISTORY_OVERLAP_CONFLICT', 'KALSHI_ARCHIVE_CUTOFF_CHANGED'], true) ? $e->getMessage() : 'KALSHI_SYNC_UNAVAILABLE';
             KalshiSyncResult::create(['run_id' => $run->id, 'status' => 'unavailable', 'error_code' => $code, 'recorded_at' => now()]);
         }
 
@@ -152,7 +156,7 @@ final class KalshiMonitoring
             'broker_user_identity_observed' => $c->broker_user_id !== null, 'latest_run_id' => $latest?->id,
             'latest_status' => $result?->status ?? ($latest ? 'in_progress_or_interrupted' : 'never_synced'),
             'error_code' => $result?->error_code, 'fresh' => $fresh, 'snapshot' => $valid?->payload,
-            'decision_history' => $decisions, 'position_changes' => $changes, 'automated_trading_enabled' => false, 'execution_eligible' => false];
+            'prepared_policy' => app(KalshiPolicy::class)->latest($actor, $id), 'decision_history' => $decisions, 'position_changes' => $changes, 'automated_trading_enabled' => false, 'execution_eligible' => false];
     }
 
     private function authorize(User $actor, bool $reads): void

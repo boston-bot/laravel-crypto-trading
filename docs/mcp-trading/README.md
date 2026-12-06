@@ -1,5 +1,9 @@
 # MCP trading application: start here
 
+December 6 scheduled Kalshi source: gated five-minute read slots, bounded live/archive
+observations with handoff gaps, and encrypted versioned owner-limit proposals. No
+order path or execution activation. [Behavior and rollout](KALSHI-SCHEDULED-RECONCILIATION.md).
+
 December 6 Kalshi monitoring: persistent encrypted native bindings, staged read-only
 portfolio collection, immutable fill evidence and private decision history, deployed
 as `ace8158` with native binding/read verified. Sync is currently explicit/manual. Coverage

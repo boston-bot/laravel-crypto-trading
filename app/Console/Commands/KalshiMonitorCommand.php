@@ -5,6 +5,7 @@ namespace App\Console\Commands;
 use App\Models\User;
 use App\Services\Kalshi\KalshiDecisionHistory;
 use App\Services\Kalshi\KalshiMonitoring;
+use App\Services\Kalshi\KalshiPolicy;
 use App\Services\Kalshi\KalshiPrivateFile;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Gate;
@@ -12,7 +13,7 @@ use Throwable;
 
 final class KalshiMonitorCommand extends Command
 {
-    protected $signature = 'kalshi:monitor {action : bind|sync|status|disconnect|note} {--actor=} {--connection=} {--request=} {--environment=} {--key-id-file=} {--private-key-file=} {--note-file=}';
+    protected $signature = 'kalshi:monitor {action : bind|sync|status|disconnect|note|prepare-policy} {--actor=} {--connection=} {--request=} {--environment=} {--key-id-file=} {--private-key-file=} {--note-file=} {--policy-file=} {--base=} {--decision=}';
 
     protected $description = 'Explicit encrypted Kalshi binding and read-only primary event portfolio observations; no trading';
 
@@ -23,7 +24,7 @@ final class KalshiMonitorCommand extends Command
             $actor = User::findOrFail($this->option('actor'));
             Gate::forUser($actor)->authorize('operate-finances');
             $action = $this->argument('action');
-            abort_unless(in_array($action, ['bind', 'sync', 'status', 'disconnect', 'note'], true), 422);
+            abort_unless(in_array($action, ['bind', 'sync', 'status', 'disconnect', 'note', 'prepare-policy'], true), 422);
             if ($action === 'bind') {
                 abort_unless(config('kalshi.account_reads_enabled') === true && in_array($this->option('environment'), ['demo', 'production'], true), 422);
                 $c = $monitor->bind($actor, $this->option('environment'), trim($files->read($this->option('key-id-file'))), $files->read($this->option('private-key-file')));
@@ -33,6 +34,15 @@ final class KalshiMonitorCommand extends Command
             }
             abort_unless(ctype_digit((string) $this->option('connection')), 422);
             $id = (int) $this->option('connection');
+            if ($action === 'prepare-policy') {
+                abort_unless(ctype_digit((string) $this->option('base')) && ctype_digit((string) $this->option('decision')), 422);
+                $limits = json_decode($files->read($this->option('policy-file')), true, 32, JSON_THROW_ON_ERROR);
+                $policy = app(KalshiPolicy::class)->prepare($actor, $id, (string) $this->option('request'),
+                    (int) $this->option('base'), (int) $this->option('decision'), $limits);
+                $this->line(json_encode(['policy_id' => $policy['id'], 'version' => $policy['version'], 'status' => 'prepared_only', 'execution_authorized' => false], JSON_THROW_ON_ERROR));
+
+                return self::SUCCESS;
+            }
             if ($action === 'note') {
                 $payload = json_decode($files->read($this->option('note-file')), true, 32, JSON_THROW_ON_ERROR);
                 $record = app(KalshiDecisionHistory::class)->record($actor, $id, (string) $this->option('request'), $payload);

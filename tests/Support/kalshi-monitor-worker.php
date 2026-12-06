@@ -2,6 +2,7 @@
 
 use App\Models\User;
 use App\Services\Kalshi\KalshiMonitoring;
+use App\Services\Kalshi\KalshiPolicy;
 use App\Support\Mcp\TestDatabaseGuard;
 use Illuminate\Contracts\Console\Kernel;
 use Illuminate\Support\Facades\DB;
@@ -37,4 +38,11 @@ Sleep::fake();
 $monitor = app(KalshiMonitoring::class);
 $c = $monitor->bind($actor, 'demo', $input['key_id'], $input['pem']);
 $r = $monitor->sync($actor, $c->id, $input['request']);
-echo json_encode(['connection_id' => $c->id, 'run_id' => $r['latest_run_id']]);
+$policyId = null;
+if (isset($input['policy_request'])) {
+    $policy = app(KalshiPolicy::class)->prepare($actor, $c->id, $input['policy_request'], 0, $input['decision'], [
+        'capital' => '10.00', 'event_loss_cap' => '10.00', 'daily_loss_cap' => '10.00', 'total_loss_cap' => '10.00',
+        'fees_included' => true, 'conditional_bonus_included' => false, 'new_deposits_auto_increase_limits' => false]);
+    $policyId = $policy['id'];
+}
+echo json_encode(['connection_id' => $c->id, 'run_id' => $r['latest_run_id'], 'policy_id' => $policyId]);

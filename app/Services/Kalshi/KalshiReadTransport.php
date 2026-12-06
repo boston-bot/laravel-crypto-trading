@@ -20,6 +20,11 @@ final class KalshiReadTransport
         'positions' => '/trade-api/v2/portfolio/positions',
         'orders' => '/trade-api/v2/portfolio/orders',
         'fills' => '/trade-api/v2/portfolio/fills',
+        'historical_cutoff' => '/trade-api/v2/historical/cutoff',
+        'historical_fills' => '/trade-api/v2/historical/fills',
+        'historical_orders' => '/trade-api/v2/historical/orders',
+        'historical_positions' => '/trade-api/v2/historical/positions',
+        'settled_positions' => '/trade-api/v2/portfolio/positions',
         'settlements' => '/trade-api/v2/portfolio/settlements',
     ];
 
@@ -37,16 +42,19 @@ final class KalshiReadTransport
             default => throw new RuntimeException('EXPLICIT_KALSHI_ENVIRONMENT_REQUIRED'),
         };
         if (! isset(self::PATHS[$resource]) || strlen($cursor) > 2048 || preg_match('/[\x00-\x1f\x7f]/', $cursor)
-            || ($resource === 'balance' && $cursor !== '')) {
+            || (in_array($resource, ['balance', 'historical_cutoff'], true) && $cursor !== '')) {
             throw new RuntimeException('UNREVIEWED_KALSHI_READ');
+        }
+        if ((str_starts_with($resource, 'historical_') || $resource === 'settled_positions') && config('kalshi.history_reads_enabled') !== true) {
+            throw new RuntimeException('KALSHI_HISTORY_READS_DISABLED');
         }
         $path = self::PATHS[$resource];
         $headers = app(KalshiSigner::class)->headers($keyId, $pem, CarbonImmutable::now('UTC')->format('Uv'), $path);
         $query = ['subaccount' => '0'];
-        if ($resource !== 'settlements') {
+        if (! str_starts_with($resource, 'historical_') && ! in_array($resource, ['settlements', 'settled_positions'], true)) {
             $query['exchange_index'] = '0';
         }
-        if ($resource !== 'balance') {
+        if (! in_array($resource, ['balance', 'historical_cutoff'], true)) {
             $query['limit'] = '100';
             if ($cursor !== '') {
                 $query['cursor'] = $cursor;
@@ -54,6 +62,12 @@ final class KalshiReadTransport
         }
         if ($resource === 'positions') {
             $query['settlement_status'] = 'unsettled';
+        }
+        if ($resource === 'settled_positions') {
+            $query['settlement_status'] = 'settled';
+        }
+        if ($resource === 'historical_cutoff') {
+            $query = [];
         }
         if ($resource === 'balance') {
             // Basic balance reads have a separate one-request-per-second bucket and no burst.

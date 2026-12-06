@@ -2,6 +2,34 @@
 
 All milestones below are initially **not implemented/verified by this documentation task**. Work in order. A green checkbox requires test evidence, not only code presence. Use [the implementation plan](IMPLEMENTATION-PLAN.md) as the specification.
 
+## Kalshi scheduled reconciliation and prepared limits (December 6, 2026)
+
+- [x] Default-off five-minute GET-only schedule, native background-child retention,
+  stable present-slot UUIDs, overlap/active-read protection and no retries/backfills.
+- [x] Gated current/settled/archive traversal, stable-cutoff checks, economic overlap
+  deduplication, archival fill evidence and explicit handoff/settlement-detail gaps.
+- [x] Encrypted immutable policy proposals with owned decision/source references,
+  base-version concurrency, exact caps, fee inclusion and bonus/deposit exclusions.
+- [x] Account-scoped dashboard shows archive observations and prepared-only policy.
+- [x] Production history read succeeded at 21:46:35 UTC with empty selected-scope
+  settled positions/combined orders/combined fills; handoff uncertainty remains explicit.
+- [ ] Deploy migration `000047`, activate scheduled/history reads, verify a native
+  scheduler-produced slot and prepare the private owner proposal at runtime.
+- [ ] Qualified real-market data, identity/cash-flow completeness, demo execution,
+  enforced submission-time policy and separate production execution activation.
+
+[Commands, source boundaries and rollback](KALSHI-SCHEDULED-RECONCILIATION.md).
+Final targeted PostgreSQL: **118 tests / 695 assertions** including existing prediction
+foundations/concurrency/placement plus native sync/policy races and immutable policy
+history. Final SQLite: **113 tests / 542 assertions**. Full serial PostgreSQL:
+**1,056 tests / 7,277 assertions, one existing failure, one skip**. The sole failure
+remains the unchanged console-action allowlist missing `mcp.live.decision`.
+Composer validation/platform, Pint and frontend build passed. Owner migration pretend
+review passed against the verified runtime schema. A schedule-registration test
+caught placement below the legacy guard; the registration was moved before that
+return and verified with every legacy schedule disabled. No legacy flag was enabled.
+Source defaults remain off; execution is not implemented or activated by this increment.
+
 ## Kalshi monitoring — persistent native reads (December 6, 2026)
 
 - [x] Existing-operator native credential binding, Laravel encryption, immutable
