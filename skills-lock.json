@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "math": {
+      "commit": "d07ff4b06b62f43771bc0c927d0211b734d6149e",
+      "computedHash": "6c1b8fff77b92b7653856eecfe70a49f42a134e4dae5ee4d9cde4f09fd74f52d",
+      "skillPath": ".claude/skills/math-unified/SKILL.md",
+      "source": "parcadei/Continuous-Claude-v3",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
