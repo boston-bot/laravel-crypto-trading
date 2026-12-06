@@ -130,6 +130,8 @@ authenticated route and denies unauthenticated access. Exact check counts and
 read/deployment times are in the checklist. Owner risk discussion is stored only in
 encrypted retrospective decision evidence, with no applied execution policy.
 
-There is no recurring Kalshi collector yet. Run an explicit sync with a new request
-UUID to refresh; dashboard loads never spend broker requests. Old observations are
-visibly stale after five minutes. Automated Kalshi trading remains disabled.
+At this checkpoint there was no recurring collector. The subsequent
+[scheduled reconciliation increment](KALSHI-SCHEDULED-RECONCILIATION.md), deployed as
+`62d3255`, enables five-minute read slots and archive coverage and stores prepared
+owner-limit proposals. It supersedes the manual-only limitation, while preserving
+all execution prohibitions and explicit historical/identity gaps.

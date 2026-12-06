@@ -127,3 +127,22 @@ Primary contracts: [archive handoff and coverage](https://docs.kalshi.com/gettin
 [historical orders](https://docs.kalshi.com/api-reference/historical/get-historical-orders),
 [historical positions](https://docs.kalshi.com/api-reference/historical/get-historical-positions),
 [cutoffs](https://docs.kalshi.com/api-reference/historical/get-historical-cutoff-timestamps).
+
+## Verified runtime rollout
+
+Deployed `62d3255`, applied migration `000047` through the verified schema owner
+after the normal encrypted backup, and enabled only scheduled/history reads in the
+private runtime configuration. Existing native reads and all captured prior runtime
+feature flags were preserved. The native Mac scheduler launched the new background
+command at 21:55:12 UTC on December 6, and run 2 completed at 21:55:14.584720 UTC
+with its deterministic scheduled-slot UUID and archive pages complete. No manual
+scheduler run or broker mutation was used as a test. One successful slot is observed;
+no uninterrupted-uptime or complete historical-coverage claim is made.
+
+Prepared encrypted owner policy 1/version 1 against that fresh observation, linked
+to original owner decision 1. The current phase instruction is separately recorded
+as encrypted owner note 2. Actual owner amounts remain private. Policy status stays
+`prepared_only`, execution authorization stays false, and the canonical broker user
+identity remains unobserved for this empty order history. Dashboard rendering and
+readiness returned 200; unauthenticated access redirected to login. Test counts,
+backup evidence and the known unrelated full-suite failure are in the checklist.

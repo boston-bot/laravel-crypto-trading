@@ -13,8 +13,8 @@ All milestones below are initially **not implemented/verified by this documentat
 - [x] Account-scoped dashboard shows archive observations and prepared-only policy.
 - [x] Production history read succeeded at 21:46:35 UTC with empty selected-scope
   settled positions/combined orders/combined fills; handoff uncertainty remains explicit.
-- [ ] Deploy migration `000047`, activate scheduled/history reads, verify a native
-  scheduler-produced slot and prepare the private owner proposal at runtime.
+- [x] Deployed migration `000047`, activated scheduled/history reads, verified a
+  native scheduler-produced slot and prepared the private owner proposal at runtime.
 - [ ] Qualified real-market data, identity/cash-flow completeness, demo execution,
   enforced submission-time policy and separate production execution activation.
 
@@ -29,6 +29,36 @@ review passed against the verified runtime schema. A schedule-registration test
 caught placement below the legacy guard; the registration was moved before that
 return and verified with every legacy schedule disabled. No legacy flag was enabled.
 Source defaults remain off; execution is not implemented or activated by this increment.
+
+Runtime evidence: deployed **`62d3255`** after encrypted verified backup
+`mcp-trading-20261206T214907Z.dump.enc` (**1,749,253,325 bytes**, encrypted offsite copy
+reported copied). Reviewed forward migration `000047` applied to the existing
+verified `postgres` / `"mcp_trading"` schema; no pending migration remains. Only
+`KALSHI_SCHEDULED_READS_ENABLED` and `KALSHI_HISTORY_READS_ENABLED` were newly enabled;
+all prior captured feature flags, including native account reads and existing equity
+execution configuration, were read back unchanged. Private environment backup and
+owner-only config cache were verified. No new LaunchAgent or task resumption.
+
+The existing scheduler log records `kalshi:reconcile --once` launched in background
+at **21:55:12 UTC**. Native run **2** completed at **21:55:14.584720 UTC** with the
+expected deterministic scheduled-slot UUID and archive pages complete. No manual
+reconcile command or generic `schedule:run` was used to trigger this acceptance read.
+The installed scheduler's `AbandonProcessGroup=true` was read back, and the child's
+persisted result proves it survived the scheduler parent. Selected-scope settled
+positions and combined orders/fills remain empty; handoff uncertainty and unknown
+canonical broker identity remain explicit. This is one observed successful slot,
+not proof of uninterrupted future availability or complete historical performance.
+
+Prepared encrypted policy **1 / version 1**, referencing original private owner-risk
+decision **1** and fresh scheduled observation **2**. It is **prepared_only** with
+`execution_authorized=false`; actual values remain outside repository documentation.
+Current phase authorization is separately preserved in encrypted owner note **2**.
+No active policy, demo/live order, cancellation, funding, LLM loop or broker permission
+change was introduced. The dashboard returned **200** with archive/proposal content,
+readiness returned **200**, and unauthenticated Kalshi access returned **302**.
+No independent browser visual review was performed. Unrelated math-skill files are
+untouched. Next: qualified market data and a bounded demo execution milestone, with
+identity/cash-flow gaps resolved before any separately activated production boundary.
 
 ## Kalshi monitoring — persistent native reads (December 6, 2026)
 
