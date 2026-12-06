@@ -1,0 +1,39 @@
+[
+  {
+    "canonical_key": "synthetic-cpi-2026-12",
+    "external_id": "SYNTHETIC-CPI-THRESHOLD",
+    "category": "macroeconomic",
+    "correlation_group": "synthetic-cpi-2026-12",
+    "title": "SYNTHETIC: monthly CPI increase greater than 0.2%",
+    "status": "open",
+    "currency": "USD",
+    "payout": "1.00",
+    "tick_size": "0.01",
+    "close_at": "2026-12-10T13:29:00Z",
+    "source_at": "2026-12-06T18:00:00Z",
+    "rules": {
+      "version": "fixture-monthly-v2",
+      "text": "Synthetic test rules only; no real event or venue equivalence.",
+      "source": "synthetic://release/initial",
+      "metric": "cpi_monthly_sa_percent",
+      "operator": ">",
+      "threshold": "0.2",
+      "unit": "percent",
+      "period": "2026-11",
+      "vintage": "initial",
+      "timezone": "America/New_York",
+      "revision_policy": "ignore_later_revisions",
+      "rounding": "one_decimal",
+      "payout_rule": "yes_if_true_else_no",
+      "cancellation_rule": "unavailable"
+    },
+    "quote": {
+      "yes_bid": "0.53",
+      "yes_ask": "0.55",
+      "no_bid": "0.43",
+      "no_ask": "0.47",
+      "depth": null
+    },
+    "fees": null
+  }
+]

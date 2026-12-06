@@ -1,5 +1,26 @@
 # MCP trading application: start here
 
+December 6 Kalshi monitoring: persistent encrypted native bindings, staged read-only
+portfolio collection, immutable fill evidence and private decision history. Coverage
+is primary/event-exchange-0 recent data, with explicit archived-history gaps. No
+Kalshi order path or scheduled trading. [Behavior and rollout](KALSHI-MONITORING.md).
+
+December 6 Kalshi onboarding: two owner-authorized MCP connections confirmed;
+MCP tools are not exposed in this chat. The native Laravel balance preflight passed
+with the owner-provided Ed25519 key. Persistent operator/account binding and full
+portfolio reconciliation remain pending; automated trading is disabled.
+[Connection steps and explicit limits](KALSHI-CONNECTION-SETUP.md).
+
+December 6 prediction-paper source: fixture-only Phase C accounting, separate $100
+experiments, reservations, later-book fills, exits, versioned settlement and
+immutable reconciliation. Default off; real-market entries remain blocked.
+[Acceptance ledger, tests and recovery](PREDICTION-MARKETS-PHASE-C.md).
+
+December 6 prediction-market research: Phase B source adds verified public CPI
+reads, immutable evidence, descriptive baselines/abstention and research benchmarks.
+Default off; no paper or live orders. [Behavior, verification and remaining gates](PREDICTION-MARKETS-PHASE-B.md).
+[Phase A foundation](PREDICTION-MARKETS.md).
+
 December 4 quote integration repair: review the newly required outer quote
 symbol, retain exact identity/freshness checks and provide a narrowly pinned
 continuation for the independent paper study. No migration or policy change.
