@@ -1,5 +1,10 @@
 # MacBook setup and operations guide
 
+December 7, 13:02 UTC: fee-change studies deployed **`cb84b3b`**, no migration,
+after verified encrypted backup/offsite and isolated restore. Readiness/privacy
+passed, 55 existing flags/environment unchanged, new gate off. Existing services
+restored; no new schedule. [Actual rollout](KALSHI-FEE-CHANGE-EVIDENCE.md#verified-rollout).
+
 December 7 fee-change source: default-off `PREDICTION_MARKETS_FEE_CHANGES_ENABLED`,
 no migration, new schedule or worker. Existing immutable research tables are reused;
 no runtime environment edit is needed. [Commands and boundaries](KALSHI-FEE-CHANGE-EVIDENCE.md).

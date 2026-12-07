@@ -1,5 +1,11 @@
 # MCP trading application: start here
 
+December 7, **13:02 UTC**: fee-change studies committed/deployed **`cb84b3b`**,
+verified after encrypted backup/restore, with no migration. Readiness/privacy pass;
+55 prior flags and environment preserved, new gate off. Fresh 13:07 document reads
+still returned 429; full fee/settlement qualification remains open.
+[Actual rollout and next work](KALSHI-FEE-CHANGE-EVIDENCE.md).
+
 December 7 fee-change source: bounded public series/event change evidence and
 current metadata drift bound to a conditional cost study. Native feed sample
 passed; fee PDF and rulebook index still rate-limited. New gate defaults off;

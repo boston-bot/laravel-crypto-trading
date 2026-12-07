@@ -4,6 +4,13 @@ All milestones below are initially **not implemented/verified by this documentat
 
 ## Kalshi fee-change evidence (December 7 UTC)
 
+Committed/deployed **`cb84b3b`**, verified **13:02 UTC**, no migration/backfill.
+Encrypted backup/offsite and isolated **138-table / 1,065,431-row** restore passed.
+Readiness/privacy/help/cache/grant/trigger checks passed; all **55 previous flags**,
+environment hash, migration count and research-row counts unchanged. New gate off;
+no new schedule or execution activation. Fresh document reads at **13:07 UTC**
+still returned 429. [Actual rollout and remaining blockers](KALSHI-FEE-CHANGE-EVIDENCE.md).
+
 - [x] Fixed public KXCPI series/event change routes, strict scope and bounded pages.
 - [x] Owned immutable cost/snapshot/observation binding; exact current fee drift,
   explicit future changes/override clears and independently retained retrieval times.

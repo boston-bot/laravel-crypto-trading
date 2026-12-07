@@ -1,5 +1,10 @@
 # End-to-end implementation plan
 
+December 7, 13:02 UTC: fee-change source **`cb84b3b`** committed/deployed after
+verified backup/restore/readiness, no migration. All 55 prior flags/environment
+preserved, new gate off. Fee PDF and rulebook still return 429 on fresh 13:07 reads;
+settlement/fee applicability stays open. [Actual rollout](KALSHI-FEE-CHANGE-EVIDENCE.md).
+
 December 7 fee-change increment: bounded public feeds, exact metadata comparison
 and immutable owned cost-study binding. No migration or entry/execution change.
 Native feeds reachable; exact fee-PDF/current-rulebook acceptance still blocked

@@ -3,7 +3,29 @@
 December 7 UTC source increment: a bounded public research study now binds current
 series/event fee metadata and reported fee changes to an owned immutable cost study.
 It records known changes and metadata drift without approving fees, settlement,
-paper entries or execution. The new gate defaults off. No migration is needed.
+paper entries or execution. Committed/deployed **`cb84b3b`**, verified at
+**2026-12-07 13:02 UTC**. New gate stays off; no migration was applied.
+
+## Verified rollout
+
+The reviewed 19-file package was committed from baseline `7d07a25` and deployed
+through the Mac runbook. Encrypted backup
+`mcp-trading-20261207T125756Z.dump.enc`, **1,757,396,350 bytes**, and its offsite
+copy completed before checkout. Isolated restore verified **138 tables /
+1,065,431 rows**, encrypted columns readable and scratch database removed.
+
+Before checkout, queued jobs, submitting dispatches and bounded command children
+were zero. Locked Composer install, frontend build, database doctor, optimization
+and readiness passed. No pending migration; migration count stayed unchanged.
+`/ready` **200**, unauthenticated `/mcp/kalshi` **302**, `/.env` **403** and document/
+fee-study command help passed. Runtime database/schema/role, all **55 existing
+feature flags** and `.env` hash were preserved. Research tables and their row
+counts, immutable triggers and runtime SELECT/INSERT grants were verified;
+config cache remains 0600 without a cached deployment-owner connection.
+
+Research/observation/paper/document/stream gates and the new fee-change gate are
+off. Previously loaded services were restored; no new schedule, brokerage
+permission, risk policy, entry activation or live brokerage mutation was introduced.
 
 ## Collection and binding
 
@@ -73,6 +95,10 @@ acceptance items remain open. The API's [settlement documentation](https://docs.
 also distinguishes simple yes/no settlement from scalar rounding; do not assume
 one unconditional zero-settlement-cost rule for every possible outcome.
 
+After deployment, fresh reads at **13:07 UTC** again returned **HTTP 429** for
+both the exact fee PDF and official rulebook index. The fee PDF response at
+13:07:17 UTC was not a PDF. Neither blocked acceptance item was marked complete.
+
 Next: retrieve/review exact fee and current rulebook bytes, reconcile per-market
 contingencies and fee applicability/entitlement, then vintage-safe evidence and
 calibration. Entry qualification and bounded demo/live execution remain separate.
@@ -103,5 +129,5 @@ and concurrent immutable publication. Final full serial PostgreSQL regression:
 (`mcp.live.decision`) and two skips (existing environment case plus SQLite-only
 fixture). No new failure; the full suite is not completely green.
 Composer validation/platform, Pint and diff checks pass. No live brokerage mutation
-was used as a test. Actual rollout follows in the checklist; existing dependency
+was used as a test. Actual rollout is recorded above; existing dependency
 advisories remain separate maintenance work.
