@@ -1,5 +1,10 @@
 # End-to-end implementation plan
 
+Deployment follow-up, December 7 at 04:02 UTC: authenticated stream source
+**`6c8cb20`**, migration `000049` batch 30, verified after encrypted backup/restore.
+All prior flags/environment preserved; new stream and prediction entry gates stay
+off. [Actual rollout](KALSHI-STREAM-EVIDENCE.md).
+
 December 7 authenticated-stream increment: a bounded manual native CPI subscription
 uses the existing app-owned key, encrypts sequence/clock/raw-source evidence and
 preserves publication versus event versus receipt time. Migration `000049` is

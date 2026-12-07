@@ -1,5 +1,11 @@
 # MacBook setup and operations guide
 
+December 7, 04:02 UTC: native stream source deployed as **`6c8cb20`**, migration
+`000049` batch 30, following encrypted backup and isolated restore verification.
+All existing flags/environment preserved; new stream/research/paper gates remain
+off. The manual collector adds no service or schedule.
+[Actual rollout and read boundaries](KALSHI-STREAM-EVIDENCE.md).
+
 December 6 Central / December 7 UTC: Kalshi public-evidence and conditional-cost
 source deployed as **`980745e`**, migration `000048` batch 29, after a verified
 encrypted backup/restore. Research/observation/paper remain off; existing native

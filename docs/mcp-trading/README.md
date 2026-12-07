@@ -1,5 +1,11 @@
 # MCP trading application: start here
 
+December 7, **04:02 UTC**: authenticated stream collector **committed/deployed
+`6c8cb20`**, migration `000049` batch **30**, after verified encrypted backup/restore.
+Readiness/privacy, encrypted tables/grants/triggers and 53 preserved prior flags
+passed. The new stream gate and prediction research/observation/paper gates remain
+off; no execution activation. [Actual rollout and source evidence](KALSHI-STREAM-EVIDENCE.md).
+
 December 6 Central / December 7 UTC: authenticated CPI stream source adds bounded
 native snapshots/deltas, encrypted evidence and distinct publication/event/receipt
 times. Two-book authenticated candidate preflight passed; quote time and trading

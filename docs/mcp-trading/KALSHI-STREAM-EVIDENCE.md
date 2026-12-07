@@ -1,5 +1,13 @@
 # Bounded authenticated Kalshi stream evidence
 
+Deployment follow-up: **`6c8cb20`**, migration `000049` batch **30**, verified by
+**2026-12-07 04:02 UTC**. Encrypted backup/restore passed (135 tables / 1,056,046
+rows); readiness/privacy, empty encrypted tables, immutable triggers, runtime grants
+and private cache passed. All 53 prior flags and the runtime environment were
+preserved. **Native stream, prediction research/observations/paper remain off.**
+No persisted operator capture or trading activation occurred.
+[Actual rollout detail](DEVELOPMENT-CHECKLIST.md#kalshi-authenticated-stream-capture-december-6-central--december-7-utc).
+
 December 6 Central / December 7 UTC, 2026. This increment adds manual authenticated
 CPI snapshot capture, using the application's existing encrypted native binding.
 It introduces no strategy, paper/live order path, subscription schedule, callback,
@@ -111,7 +119,8 @@ input/result fingerprints are checked on review. Lost-process runs remain explic
 
 There is no backfill, policy application, automatic retry or destructive rollback.
 Rollback disables the new flag and preserves the encrypted evidence and APP_KEY.
-Only the dedicated test schema was migrated during source verification.
+Only the dedicated test schema was migrated during initial source verification;
+the later operator deployment is recorded above. No backfill was needed.
 
 ## Commands
 

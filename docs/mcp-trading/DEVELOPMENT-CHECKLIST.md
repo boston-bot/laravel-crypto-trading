@@ -4,6 +4,29 @@ All milestones below are initially **not implemented/verified by this documentat
 
 ## Kalshi authenticated stream capture (December 6 Central / December 7 UTC)
 
+Deployment follow-up: committed/deployed **`6c8cb20`**, verified by **2026-12-07
+04:02 UTC**. Migration `000049` applied as **batch 30** through the reviewed owner
+helper to `postgres` / `"mcp_trading"`. Both new encrypted evidence tables are empty,
+have enabled immutable triggers and runtime SELECT/INSERT grants; no pending
+migrations or backfill. Config cache is **0600**, with no owner connection cached.
+
+Encrypted backup **`mcp-trading-20261207T035643Z.dump.enc`**, **1,751,607,303 bytes**,
+verified and offsite `copied`. Isolated restore passed **135 tables / 1,056,046
+rows**, encrypted columns readable, scratch database dropped and zero remaining
+restore plaintext files. Independent remote retrieval is not established by copying.
+The maintenance window waited for one queued job and two bounded children to finish,
+then observed zero jobs/submitting dispatches/children before checkout. Locked
+dependency install, frontend build, config refresh and service restart completed.
+Readiness **200**, unauthenticated Kalshi access **302**, `/.env` **403** and new CLI
+help passed; only previously loaded agents were restored.
+
+All **53** previous effective feature flags and the private runtime environment file
+were verified unchanged. The **new native stream flag is false**; research,
+observations and paper remain false. Existing native monitoring continues under
+its prior settings. No persisted operator capture, new schedule, broker mutation,
+permission/policy change or entry activation was used as a deployment test. The
+two-book native preflight below was a separate, explicit in-memory candidate read.
+
 - [x] Explicit default-off manual native CPI subscription, fixed WSS/signing/channel
   surface, shared native credentials, maintained locked client and bounded session.
 - [x] Contiguous subscription sequence, per-market clocks/UUIDs, snapshots/replacement,
@@ -16,8 +39,9 @@ All milestones below are initially **not implemented/verified by this documentat
 - [x] Live authenticated candidate preflight: two CPI books / three messages /
   2,254 bytes at **03:40:31 UTC**, with no database writes or persistent flag change.
 - [x] Owner-helper pretend review of `000049` passed against verified `postgres` /
-  `"mcp_trading"`; 53 prior runtime flags captured privately. No operator DDL yet.
-- [ ] Exact committed release deployment and persisted operator capture/activation.
+  `"mcp_trading"`; 53 prior runtime flags captured privately before deployment.
+- [x] Exact committed release deployment and unchanged disabled stream gate verified.
+- [ ] Persisted operator capture/activation under separately configured read gates.
 - [ ] Hash-bound contract/fee review, original release vintages and calibration;
   real-market paper/live eligibility stays blocked.
 
