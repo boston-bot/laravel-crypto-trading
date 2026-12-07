@@ -15,11 +15,44 @@ final class PublicResearchHttp
     /** Fixed read-only routes; no credentials, redirects, automatic retries or user-supplied URLs. */
     public function get(string $resource, array $query = []): array
     {
+        $ticker = null;
+        if (in_array($resource, ['kalshi_cpi_market', 'kalshi_cpi_event'], true)) {
+            $ticker = $query['ticker'] ?? null;
+            $pattern = $resource === 'kalshi_cpi_market'
+                ? '/^KXCPI-\d{2}(?:JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)-[A-Z0-9.\-]+$/D'
+                : '/^KXCPI-\d{2}(?:JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)$/D';
+            if (array_keys($query) !== ['ticker'] || ! is_string($ticker) || strlen($ticker) > 200 || ! preg_match($pattern, $ticker)) {
+                throw new RuntimeException('Invalid CPI detail scope.');
+            }
+            $query = $resource === 'kalshi_cpi_event' ? ['exclude_markets' => 'true'] : [];
+        }
         $url = match ($resource) {
             'kalshi_cpi' => 'https://external-api.kalshi.com/trade-api/v2/markets',
+            'kalshi_cpi_series' => 'https://external-api.kalshi.com/trade-api/v2/series/KXCPI',
+            'kalshi_books' => 'https://external-api.kalshi.com/trade-api/v2/markets/orderbooks',
+            'kalshi_cpi_market' => 'https://external-api.kalshi.com/trade-api/v2/markets/'.$ticker,
+            'kalshi_cpi_event' => 'https://external-api.kalshi.com/trade-api/v2/events/'.$ticker,
             'bls_cpi' => 'https://api.bls.gov/publicAPI/v2/timeseries/data/CUSR0000SA0',
             default => throw new RuntimeException('Unsupported research resource.'),
         };
+        if ($resource === 'kalshi_cpi_series' && $query !== []) {
+            throw new RuntimeException('Unsupported series query.');
+        }
+        if ($resource === 'kalshi_books') {
+            $tickers = $query['tickers'] ?? null;
+            if (array_keys($query) !== ['tickers'] || ! is_array($tickers) || ! array_is_list($tickers)
+                || count($tickers) < 1 || count($tickers) > 75 || count(array_unique($tickers, SORT_REGULAR)) !== count($tickers)) {
+                throw new RuntimeException('Invalid book scope.');
+            }
+            foreach ($tickers as $ticker) {
+                if (! is_string($ticker) || strlen($ticker) > 200
+                    || ! preg_match('/^KXCPI-\d{2}(?:JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)-[A-Z0-9.\-]+$/D', $ticker)) {
+                    throw new RuntimeException('Invalid CPI book ticker.');
+                }
+            }
+            // OpenAPI form/explode array: repeat tickers, never PHP tickers[0] query syntax.
+            $query = implode('&', array_map(fn ($ticker) => 'tickers='.rawurlencode($ticker), $tickers));
+        }
         try {
             $response = Http::acceptJson()->connectTimeout(5)->timeout(15)
                 ->withOptions(['allow_redirects' => false, 'cookies' => false])->get($url, $query);

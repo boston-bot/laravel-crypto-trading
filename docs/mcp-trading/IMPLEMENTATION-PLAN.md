@@ -1,5 +1,17 @@
 # End-to-end implementation plan
 
+December 6 Kalshi contract-cost source increment: immutable hypothetical fill-cost
+studies reuse the public-evidence journal, bind current contract/series/event
+metadata, and retain unknown fee entitlement and quote time as blockers. No new
+migration beyond the previous pending `000048`, account policy or execution change.
+[Scope and verification](KALSHI-CONTRACT-COST-STUDIES.md).
+
+December 6 Kalshi data-qualification source increment: manual, separately gated
+public CPI batched depth/series observations with immutable request/results.
+No account policy, scheduler, real-market paper entry, demo or live execution change.
+Authoritative book times, per-market rule/fee binding and vintage/calibration gates
+remain open. [Scope and evidence](KALSHI-MARKET-DATA-EVIDENCE.md).
+
 November 27 owner-approved amendment: versioned bounded live-entry pilot for
 otherwise eligible strong-stock pullbacks while SPY's filter is off, at half
 planned risk. Strict remains the default/rollback; final submission rechecks

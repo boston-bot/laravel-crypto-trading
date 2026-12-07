@@ -2,6 +2,113 @@
 
 All milestones below are initially **not implemented/verified by this documentation task**. Work in order. A green checkbox requires test evidence, not only code presence. Use [the implementation plan](IMPLEMENTATION-PLAN.md) as the specification.
 
+## Kalshi research release preparation (December 6, 2026)
+
+The owner requested committing and deploying the two tested research increments.
+The runtime checkout is clean at `62d3255`; its local origin is this development
+repository. Read-only preflight verified database `postgres`, quoted schema
+`"mcp_trading"`, restricted role `mcp_trading_runtime` and owner `admin`. The owner
+helper's selected-path pretend review of `000048` passed: two additive evidence
+tables, foreign/unique constraints and immutable triggers, with no backfill.
+All 52 existing effective feature flags were captured privately for comparison.
+Research/paper are off; existing native Kalshi monitoring/scheduled/history reads
+are on. Release will preserve those values and keep the new observation gate off.
+
+Release procedure: commit the reviewed files, fresh encrypted backup and isolated
+restore drill, drain existing work during a brief scheduler/worker maintenance
+interruption, deploy the exact commit through the existing script with the private
+owner migration helper, then verify schema/grants/immutability, private cache,
+unchanged environment/flags, readiness and endpoint privacy before restoring only
+previously loaded services. No research activation, account policy or trading
+permission change is included. Actual commit/backup/deployment evidence follows
+only after successful verification; this preparation is not a deployment claim.
+
+## Kalshi contract-bound cost studies — source increment (December 6, 2026)
+
+- [x] Exact versioned hypothetical single-order fill fees: microdollar ceiling,
+  explicit balance precision, negative cash-flow floor, partial-fill carry/rebates
+  and mixed maker/taker liquidity, with independent worked examples.
+- [x] Owned observation/snapshot binding, bounded current market/event/series GETs,
+  contract/rule/document-reference change detection and paired event fee overrides.
+- [x] Flat/unknown fee models, changed/closed contracts and unknown fee entitlement
+  cannot become zero costs, actual fills, forecast outputs or entry eligibility.
+- [x] Shared immutable read journal preserves depth request fingerprints, claim
+  concurrency, interruption/no-replay behavior and publication authorization.
+- [x] New CLI with explicit hypothetical fill inputs, conditional totals and all
+  entry gates retained; source defaults and existing runtime settings unchanged.
+- [ ] Authenticated timestamped stream capture, hash-bound document/fee applicability
+  review, first-release vintages and calibration before real-market paper entries.
+- [ ] New detail/event path live preflight, operator deployment and activation;
+  account identity/cash-flow completeness and bounded demo execution remain open.
+
+[Behavior, commands, model assumptions and source contracts](KALSHI-CONTRACT-COST-STUDIES.md).
+Targeted PostgreSQL **183 tests / 1,009 assertions passed**; SQLite prediction/unit
+tests **177 tests / 827 assertions passed**. Includes original depth concurrency and
+three concurrent cost workers with exactly one three-GET sequence, immutable results,
+schema placement and rollback/redeployment checks. No additional migration; this
+increment reuses pending `000048`. No operator DDL, brokerage mutation, flag/policy
+change, schedule, dependency update, frontend edit or paid model call.
+
+Commands:
+
+- `vendor/bin/phpunit -c phpunit.pgsql.xml tests/Feature/PredictionMarkets tests/Unit/PredictionMarkets tests/Integration/PredictionObservationPersistenceTest.php tests/Integration/PredictionMarketFoundationTest.php tests/Integration/PredictionPaperConcurrencyTest.php tests/Integration/KalshiMonitoringPersistenceTest.php tests/Integration/SchemaPlacementTest.php`
+- `vendor/bin/phpunit tests/Feature/PredictionMarkets tests/Unit/PredictionMarkets`
+- `vendor/bin/phpunit -c phpunit.pgsql.xml --stop-on-error`
+- `composer validate --no-check-publish`, `composer check-platform-reqs`,
+  `vendor/bin/pint --dirty --test`, `git diff --check`.
+
+Full serial PostgreSQL: **1,121 tests / 7,591 assertions, one existing failure,
+one skip**. The unchanged console action allowlist still omits `mcp.live.decision`;
+no shared UI/route/allowlist file changed. Composer validation/platform, final Pint
+and `git diff --check` passed. No frontend build was required because no assets or
+views changed. New detail/event provider paths were not exercised live; HTTP and
+failure contracts are verified with fakes and primary documentation. Next:
+authenticated timestamped provenance and hash-bound semantic/fee review, preserving
+all entry gates.
+
+## Kalshi market-data observations — source increment (December 6, 2026)
+
+- [x] Separately default-off manual public CPI book batch and fixed series reads;
+  owned snapshot scope, exact decimals, identity/order checks and bounded transport.
+- [x] Exact opposite-outcome bid-to-ask conversion; empty/one-sided books remain
+  unknown, and missing authoritative source time cannot be replaced by retrieval.
+- [x] Immutable staged requests and terminal results; concurrent claim, changed-input
+  rejection, no replay after interruption, authorization recheck and sanitized failures.
+- [x] Additive migration `000048` tested only on the dedicated PostgreSQL fixture;
+  placement, immutable triggers, concurrency and destructive-rollback refusal verified.
+- [x] Credential-free public adapter preflight passed: two CPI books / 90 bid levels
+  and normalized series metadata at **22:58:53.012529 UTC**. No database write.
+- [ ] Runtime deployment/observation activation and persisted native operator read.
+- [ ] Authoritative book times, exact per-market rules and applicable fee versions,
+  original-release vintages and calibration; real-market paper entries stay blocked.
+- [ ] Canonical account identity/cash-flow completeness, bounded demo execution and
+  a separately activated production execution boundary.
+
+[Behavior, commands, source contracts and limitations](KALSHI-MARKET-DATA-EVIDENCE.md).
+Focused PostgreSQL: **145 tests / 848 assertions passed**, including all prediction
+feature tests, observation/foundation/paper concurrency, Kalshi persistence and schema
+placement. SQLite prediction features: **139 tests / 675 assertions passed**.
+Full serial PostgreSQL: **1,083 tests / 7,430 assertions, one existing failure,
+one skip**. The failure is the unchanged console-action allowlist missing
+`mcp.live.decision`, already documented before this increment. No shared UI, route
+or action-allowlist file changed. Composer validation/platform, targeted Pint and
+`git diff --check` passed. No frontend build was required because assets/views
+are unchanged.
+
+Commands:
+
+- `vendor/bin/phpunit -c phpunit.pgsql.xml tests/Feature/PredictionMarkets tests/Integration/PredictionObservationPersistenceTest.php tests/Integration/PredictionMarketFoundationTest.php tests/Integration/PredictionPaperConcurrencyTest.php tests/Integration/KalshiMonitoringPersistenceTest.php tests/Integration/SchemaPlacementTest.php`
+- `vendor/bin/phpunit tests/Feature/PredictionMarkets`
+- `vendor/bin/phpunit -c phpunit.pgsql.xml --stop-on-error`
+- `composer validate --no-check-publish`, `composer check-platform-reqs`,
+  `vendor/bin/pint --dirty --test`, `git diff --check`.
+
+No operator migration, deployment, runtime flag/policy/credential change, scheduler,
+frontend edit or paid model call. No order/preview/cancel/funding path was added or
+called. Source defaults remain off. The existing explorer/evaluation/paper engine
+does not consume these observations. Next: timestamped provenance and verified
+per-market rule/cost binding before real-market paper qualification.
+
 ## Kalshi scheduled reconciliation and prepared limits (December 6, 2026)
 
 - [x] Default-off five-minute GET-only schedule, native background-child retention,
