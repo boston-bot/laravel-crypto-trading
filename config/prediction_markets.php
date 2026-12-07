@@ -6,6 +6,7 @@ return [
     'market_observations_enabled' => env('PREDICTION_MARKETS_OBSERVATIONS_ENABLED', false),
     'documents_enabled' => env('PREDICTION_MARKETS_DOCUMENTS_ENABLED', false),
     'fee_changes_enabled' => env('PREDICTION_MARKETS_FEE_CHANGES_ENABLED', false),
+    'document_imports_enabled' => env('PREDICTION_MARKETS_DOCUMENT_IMPORTS_ENABLED', false),
     // Explicit research and isolated fixture paper only; no scheduled or real-market simulation.
     'paper_starting_cash' => '100',
     'paper_event_loss_pct' => '2',

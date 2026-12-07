@@ -1,5 +1,11 @@
 # End-to-end implementation plan
 
+December 7 local-document increment: bounded owner-supplied PDF/CSV import,
+immutable provenance and independent stored CPI cost-study bindings. No migration,
+backfill or entry/execution change. Local files remove the download dependency;
+governing-version/cross-reference applicability remains explicit and unverified.
+[Evidence and remaining gates](KALSHI-LOCAL-DOCUMENTS.md).
+
 December 7, 13:02 UTC: fee-change source **`cb84b3b`** committed/deployed after
 verified backup/restore/readiness, no migration. All 55 prior flags/environment
 preserved, new gate off. Fee PDF and rulebook still return 429 on fresh 13:07 reads;

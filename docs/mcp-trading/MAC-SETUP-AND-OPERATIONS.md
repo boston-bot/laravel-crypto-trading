@@ -1,5 +1,10 @@
 # MacBook setup and operations guide
 
+December 7 local-document source: no migration or new service; default-off
+`PREDICTION_MARKETS_DOCUMENT_IMPORTS_ENABLED`. Explicit local imports reuse immutable
+research tables. Keep native HTTP versus owner-supplied acquisition distinct;
+rollback closes the gate and preserves history. [Commands](KALSHI-LOCAL-DOCUMENTS.md).
+
 December 7, 13:02 UTC: fee-change studies deployed **`cb84b3b`**, no migration,
 after verified encrypted backup/offsite and isolated restore. Readiness/privacy
 passed, 55 existing flags/environment unchanged, new gate off. Existing services

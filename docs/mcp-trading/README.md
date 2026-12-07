@@ -1,5 +1,10 @@
 # MCP trading application: start here
 
+December 7 local-document source: owner-supplied PDF/CSV import, immutable hashes
+and stored cost-study bindings. Seven-file native dry run passed; new gate defaults
+off. Rulebook reference alignment and full fee/settlement qualification remain open.
+[Behavior and evidence](KALSHI-LOCAL-DOCUMENTS.md).
+
 December 7, **13:02 UTC**: fee-change studies committed/deployed **`cb84b3b`**,
 verified after encrypted backup/restore, with no migration. Readiness/privacy pass;
 55 prior flags and environment preserved, new gate off. Fresh 13:07 document reads

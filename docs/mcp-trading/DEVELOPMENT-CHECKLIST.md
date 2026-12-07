@@ -2,6 +2,33 @@
 
 All milestones below are initially **not implemented/verified by this documentation task**. Work in order. A green checkbox requires test evidence, not only code presence. Use [the implementation plan](IMPLEMENTATION-PLAN.md) as the specification.
 
+## Local Kalshi document import and binding (December 7)
+
+- [x] Explicit bounded PDF/CSV imports, fixed source claims, exact bytes/hash/local
+  acquisition; reject HTML challenge pages, symlinks, malformed and oversized files.
+- [x] Immutable scoped atomic archive, distinct receipts/deduplication, interrupted
+  claims, concurrent workers without HTTP, revocation and offline integrity review.
+- [x] Owned stored import/cost/snapshot/observation binding; conditional CPI fee
+  profile and literal rulebook-reference mismatch; no automatic semantic approval.
+- [x] Supplemental exact-ticker coverage, with absent/empty/multiple rows explicit.
+- [x] Native seven-file dry run, all reviewed hashes match, no HTTP/database writes.
+- [ ] Governing rulebook/contract applicability, current/account fees, vintage/
+  calibration and full real-market paper qualification.
+
+Focused PostgreSQL **271 / 1,491**, one SQLite-only fixture skip; SQLite **262 /
+1,255 passed**. Composer validation/platform, Pint/diff pass. No migration, backfill,
+dependency or frontend-source change. Final full PostgreSQL **1,209 / 8,073**, only
+the pre-existing console allowlist failure (`mcp.live.decision`), two skips. The
+oversized test fixture initially exhausted the full suite's memory budget; a sparse
+fixture fixes the test allocation and the final full run completes with no new
+failure. Final focused local import/persistence after that change: **15 / 96 pass**.
+Full command: `vendor/bin/phpunit -c phpunit.pgsql.xml --stop-on-error`.
+Deployment/native persisted evidence follows.
+[Behavior and import evidence](KALSHI-LOCAL-DOCUMENTS.md).
+
+Verification commands: `vendor/bin/phpunit tests/Feature/PredictionMarkets tests/Unit/PredictionMarkets`;
+`vendor/bin/phpunit -c phpunit.pgsql.xml tests/Feature/PredictionMarkets tests/Unit/PredictionMarkets tests/Integration/PredictionDocumentPersistenceTest.php tests/Integration/KalshiStreamPersistenceTest.php tests/Integration/PredictionObservationPersistenceTest.php tests/Integration/PredictionMarketFoundationTest.php tests/Integration/PredictionPaperConcurrencyTest.php tests/Integration/KalshiMonitoringPersistenceTest.php tests/Integration/SchemaPlacementTest.php`.
+
 ## Kalshi fee-change evidence (December 7 UTC)
 
 Committed/deployed **`cb84b3b`**, verified **13:02 UTC**, no migration/backfill.
