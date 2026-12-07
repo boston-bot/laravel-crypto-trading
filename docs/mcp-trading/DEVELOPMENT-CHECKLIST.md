@@ -4,6 +4,12 @@ All milestones below are initially **not implemented/verified by this documentat
 
 ## Kalshi document archive and conditional bindings (December 7 UTC)
 
+Committed/deployed **`88a3ba3`**, verified by **04:56 UTC**; migration `000050`
+batch **31**. Encrypted backup/offsite copy and isolated **137-table / 1,057,016-row**
+restore passed. Readiness/privacy/CLI/grants/immutability/cache checks passed;
+all **54 existing flags** and `.env` hash unchanged. New document gate and existing
+prediction/stream gates off, no new schedule or trade. [Actual rollout](KALSHI-DOCUMENT-EVIDENCE.md#verified-deployment).
+
 - [x] Fixed public document collector; exact bytes/hash/URI/time; no redirects or retries.
 - [x] Additive immutable user-scoped archive and atomic request/result bindings;
   deduplicated versions, separate retrieval receipts, interruption and concurrent claims.

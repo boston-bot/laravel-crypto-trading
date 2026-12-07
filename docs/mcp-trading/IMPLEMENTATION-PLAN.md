@@ -1,5 +1,10 @@
 # End-to-end implementation plan
 
+Deployment verified December 7, 04:56 UTC: document archive **`88a3ba3`**, migration
+`000050` batch31, backup/restore/readiness passed. All existing flags/environment
+preserved, new document gate off. Exact fee PDF remains unavailable (429); full
+settlement/fee qualification stays open. [Actual evidence](KALSHI-DOCUMENT-EVIDENCE.md).
+
 December 7 document-evidence increment: exact public bytes, immutable hashes and
 owned cost-study bindings, with offline review. Two native byte profiles verified;
 fee PDF unavailable (429), settlement/fee applicability remains unverified. New

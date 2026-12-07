@@ -1,5 +1,10 @@
 # MacBook setup and operations guide
 
+December 7, 04:56 UTC: document archive deployed **`88a3ba3`**, migration `000050`
+batch **31**, after verified encrypted backup/offsite copy and isolated restore.
+Readiness/privacy passed; 54 prior flags and runtime environment unchanged. New
+document gate stays off; no new schedule. [Actual rollout](KALSHI-DOCUMENT-EVIDENCE.md#verified-deployment).
+
 December 7 document archive source: additive migration `000050`; new
 `PREDICTION_MARKETS_DOCUMENTS_ENABLED=false` default needs no environment edit.
 No new schedule/worker. Use the established encrypted backup/restore and owner

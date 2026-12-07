@@ -3,7 +3,26 @@
 December 6 Central / December 7 UTC source increment: exact public document bytes
 can now be retained and bound to an owned conditional cost study. This is research
 evidence, with no paper eligibility, fee entitlement, settlement approval or order
-authority. Deployment evidence follows after release checks.
+authority. Source committed/deployed **`88a3ba3`**, verified by **2026-12-07
+04:56 UTC**. Migration `000050` applied in batch **31**. No activation followed.
+
+## Verified deployment
+
+The reviewed 17-file package was committed from clean baseline `0beb19d` and
+deployed through the established Mac runbook. Encrypted backup
+`mcp-trading-20261207T045140Z.dump.enc` (**1,751,975,846 bytes**) and offsite copy
+completed before checkout. Isolated restore verified **137 tables / 1,057,016
+rows**, encrypted columns readable and scratch database removed.
+
+Bounded work drained before the maintenance switch. Composer locked install,
+frontend build, database doctor, owner migration, optimization and readiness
+passed. `/ready` **200**, unauthenticated `/mcp/kalshi` **302**, `/.env` **403**;
+document/cost-study command help passed. Runtime database/schema/role identity,
+all **54 prior feature flags** and `.env` hash were preserved. Research,
+observation, paper, stream and new document gates remain off. The new archive
+is empty, with immutable trigger and runtime SELECT/INSERT grants verified;
+no pending migration or cached deployment-owner connection, config cache 0600.
+Previously loaded services were restored; no new schedule or trading was started.
 
 ## Behavior
 

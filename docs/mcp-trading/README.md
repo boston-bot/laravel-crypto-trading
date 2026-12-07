@@ -1,5 +1,11 @@
 # MCP trading application: start here
 
+December 7, **04:56 UTC**: document archive committed/deployed **`88a3ba3`**,
+migration `000050` batch **31**, after encrypted backup/restore verification.
+Readiness/privacy pass; all 54 prior flags/environment preserved. New gate stays
+off; fee-PDF 429 and full settlement/fee qualification remain unresolved.
+[Actual rollout and next work](KALSHI-DOCUMENT-EVIDENCE.md).
+
 December 7 document-evidence source: immutable exact-byte archive and conditional
 study bindings. Native two-source dry run passed; fee PDF returns HTTP 429, so full
 fee/settlement qualification remains blocked. New gate defaults off.
