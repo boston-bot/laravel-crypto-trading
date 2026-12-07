@@ -1,5 +1,9 @@
 # Contract-bound Kalshi cost studies
 
+The next [authenticated-stream increment](KALSHI-STREAM-EVIDENCE.md) now provides
+bounded private sequence/clock evidence and a successful native two-book preflight.
+It retains all quote-time, semantic, fee, vintage and calibration blockers.
+
 Deployment follow-up: committed/deployed **`980745e`**, migration `000048` batch 29,
 verified December 7 at 03:15 UTC (December 6 Central). Research/observation/paper
 remain disabled; all prior flags/environment were preserved. Verified encrypted

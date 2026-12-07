@@ -1,5 +1,12 @@
 # End-to-end implementation plan
 
+December 7 authenticated-stream increment: a bounded manual native CPI subscription
+uses the existing app-owned key, encrypts sequence/clock/raw-source evidence and
+preserves publication versus event versus receipt time. Migration `000049` is
+additive; native preflight passed, but stream/research/paper remain disabled and
+quote source time/contract/fee/vintage/calibration qualification is incomplete.
+[Scope and verification](KALSHI-STREAM-EVIDENCE.md).
+
 Deployment follow-up, December 6 Central / December 7 UTC: Kalshi research source
 **`980745e`**, migration `000048` batch 29, verified after encrypted backup/restore.
 Features stay disabled; quote/document/fee qualification gates remain open.

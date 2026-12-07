@@ -2,6 +2,54 @@
 
 All milestones below are initially **not implemented/verified by this documentation task**. Work in order. A green checkbox requires test evidence, not only code presence. Use [the implementation plan](IMPLEMENTATION-PLAN.md) as the specification.
 
+## Kalshi authenticated stream capture (December 6 Central / December 7 UTC)
+
+- [x] Explicit default-off manual native CPI subscription, fixed WSS/signing/channel
+  surface, shared native credentials, maintained locked client and bounded session.
+- [x] Contiguous subscription sequence, per-market clocks/UUIDs, snapshots/replacement,
+  exact deltas/depth, poisoning on gaps/reset and no retry/reconnect or guessed quotes.
+- [x] Separate server publication/delta/local receipt times. Observed 48 ms clock
+  skew is preserved with a bounded 0–250 ms transport allowance, never quote freshness.
+- [x] Encrypted immutable request/results, fresh owner/binding publication checks,
+  one persisted connection claim under concurrency, interruption/no-replay and offline
+  retained review after read flags/disconnection, with fixed counts-only CLI output.
+- [x] Live authenticated candidate preflight: two CPI books / three messages /
+  2,254 bytes at **03:40:31 UTC**, with no database writes or persistent flag change.
+- [x] Owner-helper pretend review of `000049` passed against verified `postgres` /
+  `"mcp_trading"`; 53 prior runtime flags captured privately. No operator DDL yet.
+- [ ] Exact committed release deployment and persisted operator capture/activation.
+- [ ] Hash-bound contract/fee review, original release vintages and calibration;
+  real-market paper/live eligibility stays blocked.
+
+[Scope, time semantics, commands and limits](KALSHI-STREAM-EVIDENCE.md).
+Final targeted PostgreSQL: **214 tests / 1,158 assertions passed**. SQLite prediction/
+unit tests: **207 / 956 passed**. Includes three concurrent private-capture workers,
+immutable triggers, encrypted annotations, schema placement and all prior prediction
+accounting/monitoring tests. Final full serial PostgreSQL: **1,152 tests / 7,740
+assertions, one pre-existing console allowlist failure and one skip**. The unchanged
+failure still omits `mcp.live.decision`; no shared console route/form was changed.
+Initial zero-tolerance native preflights were rejected for small clock skew; no
+timestamps were rewritten. An initial large-string stress fixture hit the shared
+JSON decoder limit before the wire-byte test; the fixture now uses many small fields
+to test the intended aggregate bound. The superseded broad run stopped on that
+fixture error; final verification uses the corrected fixture and clock tests.
+
+Locked client **amphp/websocket-client 2.0.2** adds 19 packages total, with **zero
+existing version changes**. Composer audit reports **34 advisories across eight
+pre-existing packages**, none for new dependencies; audit is not a pass and security
+remediation is separate. Composer validation/platform, Pint and diff checks passed.
+No frontend edit or build requirement in source; no scheduler or order surface.
+Migration `000049` adds two forward-only encrypted evidence tables, with no backfill.
+
+Commands:
+
+- `vendor/bin/phpunit -c phpunit.pgsql.xml tests/Feature/PredictionMarkets tests/Unit/PredictionMarkets tests/Integration/KalshiStreamPersistenceTest.php tests/Integration/PredictionObservationPersistenceTest.php tests/Integration/PredictionMarketFoundationTest.php tests/Integration/PredictionPaperConcurrencyTest.php tests/Integration/KalshiMonitoringPersistenceTest.php tests/Integration/SchemaPlacementTest.php`
+- `vendor/bin/phpunit tests/Feature/PredictionMarkets tests/Unit/PredictionMarkets`
+- `vendor/bin/phpunit -c phpunit.pgsql.xml --stop-on-error`
+- `composer validate --no-check-publish`, `composer check-platform-reqs`,
+  `composer audit --locked --format=json`, `vendor/bin/pint --dirty --test`,
+  `git diff --check`.
+
 ## Kalshi research deployment verified (December 6 Central / December 7 UTC)
 
 Committed and deployed **`980745e`**, verified by **2026-12-07 03:15 UTC**. Reviewed

@@ -1,5 +1,11 @@
 # MCP trading application: start here
 
+December 6 Central / December 7 UTC: authenticated CPI stream source adds bounded
+native snapshots/deltas, encrypted evidence and distinct publication/event/receipt
+times. Two-book authenticated candidate preflight passed; quote time and trading
+eligibility remain unknown/false. New stream gate defaults off.
+[Behavior and verification](KALSHI-STREAM-EVIDENCE.md).
+
 December 6 Central / December 7 UTC: Kalshi research increments **committed and
 deployed `980745e`**, migration `000048` batch **29**, after a verified encrypted
 backup/restore. Readiness/privacy, immutable tables/grants and unchanged prior flags

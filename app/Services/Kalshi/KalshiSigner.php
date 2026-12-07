@@ -10,12 +10,25 @@ use SensitiveParameter;
 
 final class KalshiSigner
 {
+    public const WEBSOCKET_PATH = '/trade-api/ws/v2';
+
     /** Explicit GET-only signing boundary; credentials never cross into ChatGPT/MCP sessions. */
     public function headers(#[SensitiveParameter] string $keyId, #[SensitiveParameter] string $pem, string $timestamp, string $path = '/trade-api/v2/portfolio/balance'): array
     {
         if (! in_array($path, KalshiReadTransport::PATHS, true)) {
             throw new RuntimeException('UNREVIEWED_KALSHI_READ_PATH');
         }
+
+        return $this->sign($keyId, $pem, $timestamp, $path);
+    }
+
+    public function websocketHeaders(#[SensitiveParameter] string $keyId, #[SensitiveParameter] string $pem, string $timestamp): array
+    {
+        return $this->sign($keyId, $pem, $timestamp, self::WEBSOCKET_PATH);
+    }
+
+    private function sign(#[SensitiveParameter] string $keyId, #[SensitiveParameter] string $pem, string $timestamp, string $path): array
+    {
         if (! preg_match('/^[a-f0-9-]{36}$/iD', $keyId) || ! Str::isUuid($keyId)
             || ! preg_match('/^\d{13}$/D', $timestamp) || strlen($pem) > 16384
             || ! preg_match('/^-----BEGIN (?:RSA )?PRIVATE KEY-----\r?\n/', trim($pem))) {
