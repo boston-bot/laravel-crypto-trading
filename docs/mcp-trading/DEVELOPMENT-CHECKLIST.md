@@ -2,6 +2,28 @@
 
 All milestones below are initially **not implemented/verified by this documentation task**. Work in order. A green checkbox requires test evidence, not only code presence. Use [the implementation plan](IMPLEMENTATION-PLAN.md) as the specification.
 
+## Kalshi fee-change evidence (December 7 UTC)
+
+- [x] Fixed public KXCPI series/event change routes, strict scope and bounded pages.
+- [x] Owned immutable cost/snapshot/observation binding; exact current fee drift,
+  explicit future changes/override clears and independently retained retrieval times.
+- [x] Rejection without partial evidence, interruption/concurrency/revocation guards,
+  scoped offline integrity review, new default-off gate and no order path.
+- [x] Native two-feed sample at 05:03:09 UTC, empty rows/terminal cursor, no writes.
+- [ ] Fee-PDF bytes and current rulebook: native sources still return 429.
+- [ ] Full settlement/fee applicability, vintage/calibration and real-market paper admission.
+
+Focused PostgreSQL **254 / 1,391**, one SQLite-only fixture skip; SQLite **246 /
+1,168 passed**. Composer validation/platform, Pint and whitespace pass. No migration,
+backfill, dependency or frontend-source change. Full serial PostgreSQL **1,192 /
+7,973**, only the pre-existing console allowlist failure (`mcp.live.decision`), two
+skips (existing environment + SQLite-only fixture). No new failure. Command:
+`vendor/bin/phpunit -c phpunit.pgsql.xml --stop-on-error`, guarded test database only.
+[Behavior, current sources and precise blockers](KALSHI-FEE-CHANGE-EVIDENCE.md).
+
+Commands: `vendor/bin/phpunit tests/Feature/PredictionMarkets tests/Unit/PredictionMarkets`;
+`vendor/bin/phpunit -c phpunit.pgsql.xml tests/Feature/PredictionMarkets tests/Unit/PredictionMarkets tests/Integration/PredictionDocumentPersistenceTest.php tests/Integration/KalshiStreamPersistenceTest.php tests/Integration/PredictionObservationPersistenceTest.php tests/Integration/PredictionMarketFoundationTest.php tests/Integration/PredictionPaperConcurrencyTest.php tests/Integration/KalshiMonitoringPersistenceTest.php tests/Integration/SchemaPlacementTest.php`.
+
 ## Kalshi document archive and conditional bindings (December 7 UTC)
 
 Committed/deployed **`88a3ba3`**, verified by **04:56 UTC**; migration `000050`

@@ -16,6 +16,25 @@ final class PublicResearchHttp
     public function get(string $resource, array $query = []): array
     {
         $ticker = null;
+        if ($resource === 'kalshi_cpi_series_fee_changes') {
+            if ($query !== []) {
+                throw new RuntimeException('Unsupported fee series query.');
+            }
+            $query = ['series_ticker' => 'KXCPI', 'show_historical' => 'true'];
+        }
+        if ($resource === 'kalshi_cpi_event_fee_changes') {
+            $event = $query['event_ticker'] ?? null;
+            $cursor = $query['cursor'] ?? null;
+            if (! is_string($event) || ! preg_match('/^KXCPI-\d{2}(?:JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)$/D', $event)
+                || array_diff(array_keys($query), ['event_ticker', 'cursor']) !== []
+                || ($cursor !== null && (! is_string($cursor) || strlen($cursor) > 1024 || preg_match('/[\x00-\x20\x7f]/', $cursor)))) {
+                throw new RuntimeException('Invalid fee event scope.');
+            }
+            $query = ['event_ticker' => $event, 'limit' => 100];
+            if ($cursor !== null) {
+                $query['cursor'] = $cursor;
+            }
+        }
         if (in_array($resource, ['kalshi_cpi_market', 'kalshi_cpi_event'], true)) {
             $ticker = $query['ticker'] ?? null;
             $pattern = $resource === 'kalshi_cpi_market'
@@ -29,6 +48,8 @@ final class PublicResearchHttp
         $url = match ($resource) {
             'kalshi_cpi' => 'https://external-api.kalshi.com/trade-api/v2/markets',
             'kalshi_cpi_series' => 'https://external-api.kalshi.com/trade-api/v2/series/KXCPI',
+            'kalshi_cpi_series_fee_changes' => 'https://external-api.kalshi.com/trade-api/v2/series/fee_changes',
+            'kalshi_cpi_event_fee_changes' => 'https://external-api.kalshi.com/trade-api/v2/events/fee_changes',
             'kalshi_books' => 'https://external-api.kalshi.com/trade-api/v2/markets/orderbooks',
             'kalshi_cpi_market' => 'https://external-api.kalshi.com/trade-api/v2/markets/'.$ticker,
             'kalshi_cpi_event' => 'https://external-api.kalshi.com/trade-api/v2/events/'.$ticker,

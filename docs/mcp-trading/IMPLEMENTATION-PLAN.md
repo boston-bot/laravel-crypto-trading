@@ -1,5 +1,10 @@
 # End-to-end implementation plan
 
+December 7 fee-change increment: bounded public feeds, exact metadata comparison
+and immutable owned cost-study binding. No migration or entry/execution change.
+Native feeds reachable; exact fee-PDF/current-rulebook acceptance still blocked
+by native 429 responses. [Evidence and remaining gates](KALSHI-FEE-CHANGE-EVIDENCE.md).
+
 Deployment verified December 7, 04:56 UTC: document archive **`88a3ba3`**, migration
 `000050` batch31, backup/restore/readiness passed. All existing flags/environment
 preserved, new document gate off. Exact fee PDF remains unavailable (429); full

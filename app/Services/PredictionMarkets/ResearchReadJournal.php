@@ -26,6 +26,29 @@ final class ResearchReadJournal
         return config('prediction_markets.enabled') === true && config('prediction_markets.market_observations_enabled') === true;
     }
 
+    public function review(User $actor, string $requestId, string $version): array
+    {
+        $this->authorize($actor);
+        if (! Str::isUuid($requestId)) {
+            throw new RuntimeException('Explicit research request required.');
+        }
+        $request = DB::table('pm_data_requests')->where('user_id', $actor->id)->where('request_id', strtolower($requestId))->sole();
+        $inputs = json_decode($request->inputs, true, 32, JSON_THROW_ON_ERROR);
+        if (($inputs['version'] ?? null) !== $version || ! hash_equals($request->fingerprint, hash('sha256', $request->inputs))) {
+            throw new RuntimeException('Research request integrity mismatch.');
+        }
+        $result = DB::table('pm_data_results')->where('request_id', $request->id)->first();
+        if (! $result) {
+            return ['status' => 'pending_or_interrupted'];
+        }
+        $payload = json_decode($result->payload, true, 32, JSON_THROW_ON_ERROR);
+        if (($payload['version'] ?? null) !== $version || ! hash_equals($result->fingerprint, hash('sha256', $result->payload))) {
+            throw new RuntimeException('Research result integrity mismatch.');
+        }
+
+        return $payload;
+    }
+
     public function claim(User $actor, string $requestId, array $inputs): array
     {
         if (! Str::isUuid($requestId)) {

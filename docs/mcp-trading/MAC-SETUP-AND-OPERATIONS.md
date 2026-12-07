@@ -1,5 +1,9 @@
 # MacBook setup and operations guide
 
+December 7 fee-change source: default-off `PREDICTION_MARKETS_FEE_CHANGES_ENABLED`,
+no migration, new schedule or worker. Existing immutable research tables are reused;
+no runtime environment edit is needed. [Commands and boundaries](KALSHI-FEE-CHANGE-EVIDENCE.md).
+
 December 7, 04:56 UTC: document archive deployed **`88a3ba3`**, migration `000050`
 batch **31**, after verified encrypted backup/offsite copy and isolated restore.
 Readiness/privacy passed; 54 prior flags and runtime environment unchanged. New

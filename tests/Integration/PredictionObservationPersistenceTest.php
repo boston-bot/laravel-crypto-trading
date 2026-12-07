@@ -86,6 +86,34 @@ class PredictionObservationPersistenceTest extends TestCase
             $costResult = DB::table('pm_data_results as r')->join('pm_data_requests as q', 'q.id', '=', 'r.request_id')
                 ->where('q.user_id', $actor->id)->where('q.request_id', $costRequest)->value('r.payload');
             $this->assertSame('0.021900', json_decode($costResult, true)['calculation']['total_net_fee']);
+            $costId = DB::table('pm_data_results as r')->join('pm_data_requests as q', 'q.id', '=', 'r.request_id')
+                ->where('q.user_id', $actor->id)->where('q.request_id', $costRequest)->value('r.id');
+            $feeRequest = (string) Str::uuid();
+            $feeWorkers = [];
+            for ($i = 0; $i < 3; $i++) {
+                $worker = new Process([PHP_BINARY, base_path('tests/Support/prediction-fee-worker.php'), (string) $actor->id,
+                    $feeRequest, (string) $costId], base_path(), [
+                        'APP_ENV' => 'testing', 'APP_KEY' => config('app.key'), 'DB_CONNECTION' => 'pgsql_test',
+                        'DB_URL' => '', 'LOG_CHANNEL' => 'null',
+                    ]);
+                $worker->setTimeout(20);
+                $worker->start();
+                $feeWorkers[] = $worker;
+                $workers[] = $worker;
+            }
+            $feeCalls = 0;
+            foreach ($feeWorkers as $worker) {
+                $worker->wait();
+                $this->assertTrue($worker->isSuccessful(), $worker->getErrorOutput().$worker->getOutput());
+                $output = json_decode($worker->getOutput(), true);
+                $this->assertContains($output['status'], ['completed', 'pending_or_interrupted']);
+                $feeCalls += $output['http_calls'];
+            }
+            $this->assertSame(4, $feeCalls);
+            $this->assertSame(3, DB::table('pm_data_requests')->where('user_id', $actor->id)->count());
+            $fee = DB::table('pm_data_results as r')->join('pm_data_requests as q', 'q.id', '=', 'r.request_id')
+                ->where('q.user_id', $actor->id)->where('q.request_id', $feeRequest)->value('r.payload');
+            $this->assertFalse(json_decode($fee, true)['fee_applicability_verified']);
             foreach (['pm_data_requests', 'pm_data_results'] as $table) {
                 $this->assertNotNull(DB::selectOne("SELECT tablename FROM pg_tables WHERE schemaname = 'mcp_trading' AND tablename = ?", [$table]));
                 foreach (['update', 'delete'] as $operation) {
