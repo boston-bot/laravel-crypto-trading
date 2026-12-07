@@ -149,6 +149,37 @@ class KalshiFeeChangeStudyTest extends TestCase
         Http::assertSentCount(5);
     }
 
+    public function test_event_metadata_may_omit_both_optional_override_fields(): void
+    {
+        $event = Fixture::event();
+        unset($event['event']['fee_type_override'], $event['event']['fee_multiplier_override']);
+        $this->fakeFeeds(event: $event);
+        $result = $this->study();
+        $this->assertSame('completed', $result['status']);
+        $this->assertSame('series', $result['current_fee_metadata']['fee_scope']);
+        $this->assertTrue($result['current_metadata_matches_study']);
+        $this->assertFalse($result['fee_applicability_verified']);
+        Http::assertSentCount(4);
+    }
+
+    public function test_partial_event_metadata_and_omitted_change_pairs_are_rejected(): void
+    {
+        foreach (['fee_type_override', 'fee_multiplier_override'] as $field) {
+            foreach ([null, '1'] as $remaining) {
+                $event = Fixture::event();
+                unset($event['event'][$field]);
+                $other = $field === 'fee_type_override' ? 'fee_multiplier_override' : 'fee_type_override';
+                $event['event'][$other] = $remaining;
+                $this->fakeFeeds(event: $event);
+                $this->assertSame('rejected', $this->study()['status']);
+            }
+        }
+        $change = self::eventChange();
+        unset($change['fee_type_override'], $change['fee_multiplier_override']);
+        $this->fakeFeeds(eventChanges: [$change]);
+        $this->assertSame('rejected', $this->study()['status']);
+    }
+
     #[DataProvider('badRows')]
     public function test_malformed_cross_scope_or_unpaired_changes_reject_the_whole_study(array $row, bool $event): void
     {

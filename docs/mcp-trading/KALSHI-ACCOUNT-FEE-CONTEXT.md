@@ -28,6 +28,16 @@ no archived fills. This is not a complete-history assertion. Empty observations
 cannot prove zero fees, account entitlement or a fee-model replay. Current account
 and public fee sources must be refreshed before a new context is prepared.
 
+The first native preparation stopped at rejected public fee-change result **8**;
+no private context was written. The native Get Event response omitted both optional
+override fields. Its [official schema](https://docs.kalshi.com/api-reference/events/get-event.md)
+marks both nullable/omittable and gives a present override precedence over series
+fees. The reader now accepts both fields absent in event metadata only. Partial
+pairs and missing change-record pairs still reject the entire study. The rejected
+UUID/result remains immutable; a subsequent attempt must use a new fee-read UUID.
+Focused PostgreSQL fee-change/context/concurrency checks after the fix:
+**36 tests / 177 assertions pass**; Composer validation and Pint pass.
+
 ## Source and lifecycle checks
 
 New `KALSHI_FEE_CONTEXTS_ENABLED` defaults false; native account reads must also

@@ -55,7 +55,7 @@ final class KalshiFeeChangeStudy
                 throw new RuntimeException('Fee metadata scope mismatch.');
             }
             $base = $this->fee($series, false);
-            $override = $this->fee($event, true);
+            $override = $this->fee($event, true, true);
             $current = $override ?? $base;
             $current['fee_scope'] = $override === null ? 'series' : 'event_override';
             $seriesChanges = $http->get('kalshi_cpi_series_fee_changes');
@@ -152,10 +152,15 @@ final class KalshiFeeChangeStudy
         return app(ResearchReadJournal::class)->enabled() && config('prediction_markets.fee_changes_enabled') === true;
     }
 
-    private function fee(array $row, bool $event): ?array
+    private function fee(array $row, bool $event, bool $optionalOverride = false): ?array
     {
         $type = $event ? 'fee_type_override' : 'fee_type';
         $multiplier = $event ? 'fee_multiplier_override' : 'fee_multiplier';
+        // Get Event omits both optional fields when the series fee applies.
+        // Change records still require an explicit pair, including override clears.
+        if ($event && $optionalOverride && ! array_key_exists($type, $row) && ! array_key_exists($multiplier, $row)) {
+            return null;
+        }
         if (! array_key_exists($type, $row) || ! array_key_exists($multiplier, $row)) {
             throw new RuntimeException('Missing fee fields.');
         }
