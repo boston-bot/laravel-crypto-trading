@@ -1,5 +1,11 @@
 # MacBook setup and operations guide
 
+December 7, 14:19 UTC: local document import/binding deployed **`c9aeec6`**, no
+migration, after verified encrypted backup/restore. Seven-file authorized import
+and fresh CPI conditional binding/readback passed using process-only gates. All
+56 previous flags/environment preserved; persistent research/new import gates
+remain off. [Actual rollout and source trust](KALSHI-LOCAL-DOCUMENTS.md#verified-deployment-and-native-records).
+
 December 7 local-document source: no migration or new service; default-off
 `PREDICTION_MARKETS_DOCUMENT_IMPORTS_ENABLED`. Explicit local imports reuse immutable
 research tables. Keep native HTTP versus owner-supplied acquisition distinct;

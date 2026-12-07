@@ -1,5 +1,10 @@
 # End-to-end implementation plan
 
+December 7, 14:19 UTC: local document source **`c9aeec6`** deployed after verified
+backup/restore/readiness, no migration. Native seven-file import and fresh CPI
+conditional binding passed; settlement/fee applicability stays unqualified. All
+56 prior flags/environment preserved, new gate off. [Actual records](KALSHI-LOCAL-DOCUMENTS.md).
+
 December 7 local-document increment: bounded owner-supplied PDF/CSV import,
 immutable provenance and independent stored CPI cost-study bindings. No migration,
 backfill or entry/execution change. Local files remove the download dependency;

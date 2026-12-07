@@ -5,6 +5,47 @@ fee/rulebook PDFs and target CSVs, with exact bytes, hashes and acquisition reco
 A separate binding compares a stored packet with an owned conditional CPI cost
 study. No execution or paper eligibility follows from a document match.
 
+## Verified deployment and native records
+
+Committed/deployed **`c9aeec6`**, verified **2026-12-07 14:19 UTC**, no migration
+or backfill. The reviewed 19-file package came from baseline `dc9c01c`.
+Encrypted backup `mcp-trading-20261207T141522Z.dump.enc`, **1,757,937,542 bytes**,
+and offsite copy completed before checkout. Isolated restore verified **138 tables /
+1,066,778 rows**, encrypted columns readable and scratch database removed.
+
+Jobs, submitting dispatches and bounded command children drained to zero. Locked
+dependency installation, frontend build, doctor, optimization and readiness passed.
+`/ready` **200**, unauthenticated `/mcp/kalshi` **302**, `/.env` **403**, new command
+help passed. No pending migration; migration count unchanged. Prior research-row
+counts, immutable triggers/runtime grants, private 0600 config cache and deployment
+owner isolation were verified before the separately authorized native import.
+
+All **56 prior feature flags** and `.env` hash were preserved. The new import gate
+and existing research/observation/paper/document/fee-change/stream gates stay off.
+Only previously loaded agents were restored. No new schedule, broker permission,
+live policy or trading activation was introduced.
+
+The owner-authorized one-shot import persisted **seven documents**, with all pinned
+byte identities and exact stored-byte readback verified, **without HTTP**. Request
+`9b88c757-f9cd-42da-ac3a-87e9e23db4ff`. It used process-only research/observation/
+import gates; no environment setting was saved. Source authenticity remains an
+unverified owner-supplied claim, distinct from successful byte identification.
+
+A fresh bounded public CPI discovery retained **20 markets** and selected the first
+nonnegative supported threshold in ticker order for a descriptive sample,
+**`KXCPI-26DEC-T0.0`**. The actual observation, conditional cost study and local
+binding completed; binding request **`0e4068fb-1eb7-4041-8057-e274c9fbb8f0`**.
+The cost input was explicitly hypothetical: one taker buy at 0.50 with assumed
+0.0001 balance precision. It was never an order, real fill or account entitlement.
+
+Native result: reviewed core bytes **true**, contract-reference match **true**,
+conditional CPI fee-profile match **true**; both target indexes **no exact ticker**;
+DCM/CPI reference alignment **requires confirmation**. Full source authenticity,
+settlement/fee applicability, paper and execution flags remain **false**. No old
+record or past availability was reconstructed. Final readback with persistent gates
+off verifies both receipts, unchanged 56 flags/environment/migration state and
+exactly four new research results (import, observation, cost, binding).
+
 ## Inputs and trust
 
 The owner's supplied files resolve the earlier inability to retrieve the documents

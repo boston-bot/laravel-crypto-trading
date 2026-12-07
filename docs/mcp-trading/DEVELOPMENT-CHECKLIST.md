@@ -4,6 +4,15 @@ All milestones below are initially **not implemented/verified by this documentat
 
 ## Local Kalshi document import and binding (December 7)
 
+Deployed **`c9aeec6`**, verified **14:19 UTC**, no migration. Encrypted backup/
+offsite and isolated **138-table / 1,066,778-row** restore passed; readiness/privacy/
+help/grants/cache checks pass. All **56 existing flags** and environment/migration
+state unchanged, new gate off. Authorized one-shot native import retained seven
+files; fresh 20-market discovery and sampled `KXCPI-26DEC-T0.0` binding pass core
+hashes, contract reference and conditional CPI fee-profile checks. Two target
+indexes lack that ticker; rulebook alignment still requires confirmation. Four
+research results and stored bytes verified with gates off. [Actual records](KALSHI-LOCAL-DOCUMENTS.md#verified-deployment-and-native-records).
+
 - [x] Explicit bounded PDF/CSV imports, fixed source claims, exact bytes/hash/local
   acquisition; reject HTML challenge pages, symlinks, malformed and oversized files.
 - [x] Immutable scoped atomic archive, distinct receipts/deduplication, interrupted
@@ -12,6 +21,8 @@ All milestones below are initially **not implemented/verified by this documentat
   profile and literal rulebook-reference mismatch; no automatic semantic approval.
 - [x] Supplemental exact-ticker coverage, with absent/empty/multiple rows explicit.
 - [x] Native seven-file dry run, all reviewed hashes match, no HTTP/database writes.
+- [x] Native persisted seven-file import/readback and fresh conditional CPI binding,
+  with all permanent settings unchanged and qualification flags false.
 - [ ] Governing rulebook/contract applicability, current/account fees, vintage/
   calibration and full real-market paper qualification.
 

@@ -1,5 +1,11 @@
 # MCP trading application: start here
 
+December 7, **14:19 UTC**: local document import/binding committed/deployed
+**`c9aeec6`**, verified after backup/restore, no migration. Seven files imported;
+fresh CPI sample matches reviewed hashes, contract reference and conditional fee
+profile. Settlement reference alignment remains open. All 56 prior flags/environment
+preserved, new gate off. [Actual rollout and records](KALSHI-LOCAL-DOCUMENTS.md).
+
 December 7 local-document source: owner-supplied PDF/CSV import, immutable hashes
 and stored cost-study bindings. Seven-file native dry run passed; new gate defaults
 off. Rulebook reference alignment and full fee/settlement qualification remain open.
