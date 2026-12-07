@@ -2,6 +2,30 @@
 
 All milestones below are initially **not implemented/verified by this documentation task**. Work in order. A green checkbox requires test evidence, not only code presence. Use [the implementation plan](IMPLEMENTATION-PLAN.md) as the specification.
 
+## Prepared account fee context (December 7)
+
+- [x] Owner direct-account confirmation recorded in encrypted decision history (#3),
+  with unknown signup/source times left null and no policy/execution effect.
+- [x] Versioned encrypted research context, owned source binding and 300-second
+  freshness, latest-run/production checks, request/base conflicts and concurrency.
+- [x] Exact observed fee costs with null for no observations; no model replay or
+  entitlement inferred from empty history; no change to old fill fingerprints.
+- [x] Additive immutable `000051`, default-off gate, offline review and dry run.
+- [ ] Broker fee-entitlement/replay and full governing rulebook/contract applicability.
+
+Focused PostgreSQL **282 / 1,543**, one SQLite-only fixture skip; final migration/
+concurrency **1 / 16 pass**; SQLite **272 / 1,293 pass**. Composer validation/platform,
+Pint/diff pass. No dependency/frontend-source change or backfill. Full regression
+completed: **1,220 / 8,127**, one pre-existing console allowlist failure
+(`mcp.live.decision`), two skips. The initial full process exceeded its 128 MiB
+memory budget in a large JSON fixture; final run used test-process-only 256 MiB,
+with production limits unchanged. Command:
+`php -d memory_limit=256M vendor/bin/phpunit -c phpunit.pgsql.xml --stop-on-error`.
+Deployment pending. [Behavior and concrete clarification questions](KALSHI-ACCOUNT-FEE-CONTEXT.md).
+
+Commands: `vendor/bin/phpunit tests/Feature/PredictionMarkets tests/Unit/PredictionMarkets`;
+`vendor/bin/phpunit -c phpunit.pgsql.xml tests/Feature/PredictionMarkets tests/Unit/PredictionMarkets tests/Integration/KalshiFeeContextPersistenceTest.php tests/Integration/PredictionDocumentPersistenceTest.php tests/Integration/KalshiStreamPersistenceTest.php tests/Integration/PredictionObservationPersistenceTest.php tests/Integration/PredictionMarketFoundationTest.php tests/Integration/PredictionPaperConcurrencyTest.php tests/Integration/KalshiMonitoringPersistenceTest.php tests/Integration/SchemaPlacementTest.php`.
+
 ## Local Kalshi document import and binding (December 7)
 
 Deployed **`c9aeec6`**, verified **14:19 UTC**, no migration. Encrypted backup/

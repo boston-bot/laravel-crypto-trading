@@ -108,7 +108,7 @@ class KalshiMonitoringPersistenceTest extends TestCase
                 }
             }
             unlink($input);
-            DB::statement('TRUNCATE "mcp_trading"."kalshi_stream_results", "mcp_trading"."kalshi_stream_requests", "mcp_trading"."kalshi_policy_versions", "mcp_trading"."kalshi_decision_records", "mcp_trading"."kalshi_fill_evidence", "mcp_trading"."kalshi_sync_results", "mcp_trading"."kalshi_sync_runs", "mcp_trading"."kalshi_connections" RESTART IDENTITY');
+            DB::statement('TRUNCATE "mcp_trading"."kalshi_fee_contexts", "mcp_trading"."kalshi_stream_results", "mcp_trading"."kalshi_stream_requests", "mcp_trading"."kalshi_policy_versions", "mcp_trading"."kalshi_decision_records", "mcp_trading"."kalshi_fill_evidence", "mcp_trading"."kalshi_sync_results", "mcp_trading"."kalshi_sync_runs", "mcp_trading"."kalshi_connections" RESTART IDENTITY');
             $actor->delete();
         }
     }

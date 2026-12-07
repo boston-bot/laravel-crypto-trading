@@ -1,5 +1,10 @@
 # MCP trading application: start here
 
+December 7 account fee-context source: owner-confirmed direct signup, encrypted
+versioned research context bound to fresh account/fee observations. New gate off;
+no execution or policy activation. Paid-fee replay and governing contract versions
+remain unverified. [Evidence and clarification questions](KALSHI-ACCOUNT-FEE-CONTEXT.md).
+
 December 7, **14:19 UTC**: local document import/binding committed/deployed
 **`c9aeec6`**, verified after backup/restore, no migration. Seven files imported;
 fresh CPI sample matches reviewed hashes, contract reference and conditional fee

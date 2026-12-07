@@ -1,5 +1,11 @@
 # End-to-end implementation plan
 
+December 7 account fee context: encrypted prepared-only owner-origin/rounding
+assumptions linked to scoped fresh native/account and public fee evidence. Additive
+`000051`, no backfill or execution change. New gate defaults off. Original filing,
+market secondary text and amended terms require applicability confirmation.
+[Scope and remaining gates](KALSHI-ACCOUNT-FEE-CONTEXT.md).
+
 December 7, 14:19 UTC: local document source **`c9aeec6`** deployed after verified
 backup/restore/readiness, no migration. Native seven-file import and fresh CPI
 conditional binding passed; settlement/fee applicability stays unqualified. All

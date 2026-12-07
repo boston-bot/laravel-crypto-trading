@@ -75,7 +75,7 @@ class PredictionMarketFoundationTest extends TestCase
                 }
             }
             // Test database guard already ran. Only this module's synthetic fixture data is cleared.
-            DB::statement('TRUNCATE "mcp_trading"."pm_data_results", "mcp_trading"."pm_data_requests", "mcp_trading"."pm_evaluations", "mcp_trading"."pm_forecasts", "mcp_trading"."pm_evidence", "mcp_trading"."pm_snapshots", "mcp_trading"."pm_runs", "mcp_trading"."pm_markets", "mcp_trading"."pm_events" RESTART IDENTITY');
+            DB::statement('TRUNCATE "mcp_trading"."kalshi_fee_contexts", "mcp_trading"."pm_data_results", "mcp_trading"."pm_data_requests", "mcp_trading"."pm_evaluations", "mcp_trading"."pm_forecasts", "mcp_trading"."pm_evidence", "mcp_trading"."pm_snapshots", "mcp_trading"."pm_runs", "mcp_trading"."pm_markets", "mcp_trading"."pm_events" RESTART IDENTITY');
             $actor->delete();
         }
     }

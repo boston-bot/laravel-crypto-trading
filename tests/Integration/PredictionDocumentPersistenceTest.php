@@ -48,7 +48,7 @@ class PredictionDocumentPersistenceTest extends TestCase
                 }
             }
             unlink($file);
-            DB::statement('TRUNCATE "mcp_trading"."pm_documents", "mcp_trading"."pm_data_results", "mcp_trading"."pm_data_requests" RESTART IDENTITY');
+            DB::statement('TRUNCATE "mcp_trading"."kalshi_fee_contexts", "mcp_trading"."pm_documents", "mcp_trading"."pm_data_results", "mcp_trading"."pm_data_requests" RESTART IDENTITY');
             $actor->delete();
         }
     }
@@ -108,7 +108,7 @@ class PredictionDocumentPersistenceTest extends TestCase
                     $worker->stop();
                 }
             }
-            DB::statement('TRUNCATE "mcp_trading"."pm_documents", "mcp_trading"."pm_data_results", "mcp_trading"."pm_data_requests" RESTART IDENTITY');
+            DB::statement('TRUNCATE "mcp_trading"."kalshi_fee_contexts", "mcp_trading"."pm_documents", "mcp_trading"."pm_data_results", "mcp_trading"."pm_data_requests" RESTART IDENTITY');
             $actor->delete();
         }
     }

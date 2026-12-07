@@ -1,5 +1,10 @@
 # MacBook setup and operations guide
 
+December 7 account fee-context source: additive `000051`, no backfill, new
+`KALSHI_FEE_CONTEXTS_ENABLED=false`. Encrypted prepared research only, no schedule
+or policy activation. Use normal backup/restore and owner migration helper;
+preserve prior flags/environment. [Commands and limits](KALSHI-ACCOUNT-FEE-CONTEXT.md).
+
 December 7, 14:19 UTC: local document import/binding deployed **`c9aeec6`**, no
 migration, after verified encrypted backup/restore. Seven-file authorized import
 and fresh CPI conditional binding/readback passed using process-only gates. All
