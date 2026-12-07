@@ -1,5 +1,10 @@
 # MCP trading application: start here
 
+December 7 document-evidence source: immutable exact-byte archive and conditional
+study bindings. Native two-source dry run passed; fee PDF returns HTTP 429, so full
+fee/settlement qualification remains blocked. New gate defaults off.
+[Behavior and evidence](KALSHI-DOCUMENT-EVIDENCE.md).
+
 December 7, **04:02 UTC**: authenticated stream collector **committed/deployed
 `6c8cb20`**, migration `000049` batch **30**, after verified encrypted backup/restore.
 Readiness/privacy, encrypted tables/grants/triggers and 53 preserved prior flags

@@ -10,7 +10,7 @@ final class PredictionConfiguration
 {
     public function validate(): void
     {
-        foreach (['enabled', 'paper_enabled', 'market_observations_enabled'] as $key) {
+        foreach (['enabled', 'paper_enabled', 'market_observations_enabled', 'documents_enabled'] as $key) {
             if (! is_bool(config("prediction_markets.$key"))) {
                 throw new RuntimeException('Prediction market flag '.$key.' must be boolean; got '.get_debug_type(config("prediction_markets.$key")));
             }

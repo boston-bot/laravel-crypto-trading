@@ -1,5 +1,10 @@
 # End-to-end implementation plan
 
+December 7 document-evidence increment: exact public bytes, immutable hashes and
+owned cost-study bindings, with offline review. Two native byte profiles verified;
+fee PDF unavailable (429), settlement/fee applicability remains unverified. New
+document gate defaults off. [Evidence and next gates](KALSHI-DOCUMENT-EVIDENCE.md).
+
 Deployment follow-up, December 7 at 04:02 UTC: authenticated stream source
 **`6c8cb20`**, migration `000049` batch 30, verified after encrypted backup/restore.
 All prior flags/environment preserved; new stream and prediction entry gates stay

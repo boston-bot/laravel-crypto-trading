@@ -2,6 +2,32 @@
 
 All milestones below are initially **not implemented/verified by this documentation task**. Work in order. A green checkbox requires test evidence, not only code presence. Use [the implementation plan](IMPLEMENTATION-PLAN.md) as the specification.
 
+## Kalshi document archive and conditional bindings (December 7 UTC)
+
+- [x] Fixed public document collector; exact bytes/hash/URI/time; no redirects or retries.
+- [x] Additive immutable user-scoped archive and atomic request/result bindings;
+  deduplicated versions, separate retrieval receipts, interruption and concurrent claims.
+- [x] Owned cost/snapshot/observation fingerprints, reference matches and later
+  availability; never backdate qualification or rewrite the original study.
+- [x] Default-off document gate, scoped offline integrity review, no order/entry path.
+- [x] Native two-document dry run, both hashes match reviewed byte profiles, no writes.
+- [ ] Exact fee-PDF bytes/review: fixed endpoint returned HTTP 429 again at 04:44:15 UTC.
+- [ ] Full rulebook/settlement semantics, fee applicability and real-market paper admission.
+
+PostgreSQL prediction/unit/persistence/concurrency checks: **230 / 1,269 passed**.
+SQLite prediction/unit final: **223 / 1,055 passed**. Final PostgreSQL archive/
+persistence after the review-timing guard: **17 / 111**, one SQLite-only fixture
+skip. Full serial PostgreSQL **1,169 / 7,851**, one pre-existing console allowlist
+failure (`mcp.live.decision`), two skips (existing environment + SQLite-only fixture).
+No new failure. `vendor/bin/phpunit -c phpunit.pgsql.xml --stop-on-error` was run
+against the guarded test database; no runtime database was tested.
+Composer validation/platform, Pint
+and diff checks pass. No dependency/frontend change; migration `000050` is additive,
+no backfill. [Behavior, native evidence and blocked acceptance](KALSHI-DOCUMENT-EVIDENCE.md).
+
+Commands: `vendor/bin/phpunit tests/Feature/PredictionMarkets tests/Unit/PredictionMarkets`;
+`vendor/bin/phpunit -c phpunit.pgsql.xml tests/Feature/PredictionMarkets tests/Unit/PredictionMarkets tests/Integration/PredictionDocumentPersistenceTest.php tests/Integration/KalshiStreamPersistenceTest.php tests/Integration/PredictionObservationPersistenceTest.php tests/Integration/PredictionMarketFoundationTest.php tests/Integration/PredictionPaperConcurrencyTest.php tests/Integration/KalshiMonitoringPersistenceTest.php tests/Integration/SchemaPlacementTest.php`.
+
 ## Kalshi authenticated stream capture (December 6 Central / December 7 UTC)
 
 Deployment follow-up: committed/deployed **`6c8cb20`**, verified by **2026-12-07

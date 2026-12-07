@@ -1,5 +1,10 @@
 # MacBook setup and operations guide
 
+December 7 document archive source: additive migration `000050`; new
+`PREDICTION_MARKETS_DOCUMENTS_ENABLED=false` default needs no environment edit.
+No new schedule/worker. Use the established encrypted backup/restore and owner
+migration helper; preserve existing flags. [Commands and limits](KALSHI-DOCUMENT-EVIDENCE.md).
+
 December 7, 04:02 UTC: native stream source deployed as **`6c8cb20`**, migration
 `000049` batch 30, following encrypted backup and isolated restore verification.
 All existing flags/environment preserved; new stream/research/paper gates remain
