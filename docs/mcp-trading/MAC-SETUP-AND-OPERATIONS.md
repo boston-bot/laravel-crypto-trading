@@ -1,5 +1,11 @@
 # MacBook setup and operations guide
 
+December 6 Central / December 7 UTC: Kalshi public-evidence and conditional-cost
+source deployed as **`980745e`**, migration `000048` batch 29, after a verified
+encrypted backup/restore. Research/observation/paper remain off; existing native
+Kalshi monitoring and every prior flag/environment value were preserved.
+[Actual rollout and remaining gates](DEVELOPMENT-CHECKLIST.md#kalshi-research-deployment-verified-december-6-central--december-7-utc).
+
 November 27 bounded live-entry revision: [pilot operation and strict rollback](LIVE-MARKET-ENTRY-PILOT-2026-11-27.md).
 Apply the experimental selector through the authenticated live-policy form,
 then re-enable automatic trading for its new fingerprint. Preserve the two

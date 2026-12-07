@@ -1,6 +1,12 @@
 # Contract-bound Kalshi cost studies
 
-December 6, 2026. Source implementation only; disabled and undeployed. Extends
+Deployment follow-up: committed/deployed **`980745e`**, migration `000048` batch 29,
+verified December 7 at 03:15 UTC (December 6 Central). Research/observation/paper
+remain disabled; all prior flags/environment were preserved. Verified encrypted
+backup/restore, schema/grants/immutability and readiness/privacy checks passed.
+[Actual rollout evidence](DEVELOPMENT-CHECKLIST.md#kalshi-research-deployment-verified-december-6-central--december-7-utc).
+
+December 6, 2026 initial source checkpoint, before deployment. Extends
 [public market-data observations](KALSHI-MARKET-DATA-EVIDENCE.md). It implements
 exact hypothetical fill costs and contract-change guards, not verified account
 fees, execution-grade quotes, demo execution or real-market paper eligibility.
@@ -96,8 +102,9 @@ sanitized rejection. Dry runs perform reads/calculation without writing requests
 or results. No retrospective observation or broker fill is manufactured.
 
 No additional migration or backfill is needed. This source work depends on the
-previous increment's still-undeployed migration `000048`. Only the dedicated test
-schema was migrated. Rollback disables observation reads and preserves history.
+previous increment's migration `000048`. At the initial source checkpoint only the
+dedicated test schema was migrated; the deployment follow-up above records the
+later operator migration. Rollback disables observation reads and preserves history.
 
 ## Commands and gates
 
@@ -149,8 +156,9 @@ Primary sources reviewed: [fee schedule including CPI maker exceptions](https://
 [series fee types](https://docs.kalshi.com/api-reference/market/get-series),
 [cached market detail](https://docs.kalshi.com/api-reference/market/get-market),
 and [WebSocket timestamp/clock semantics](https://docs.kalshi.com/websockets/orderbook-updates).
-No live requests to the newly added detail/event paths or operator deployment were
-performed; new-path behavior is verified with fake HTTP and official contracts.
+No live requests to the newly added detail/event paths were performed; new-path
+behavior is verified with fake HTTP and official contracts. Operator deployment
+was subsequently verified in the follow-up above; feature activation remains off.
 
 Next: authenticated timestamped stream provenance and hash-bound contract/fee
 document review. Then vintage-safe evidence/calibration can qualify real-market

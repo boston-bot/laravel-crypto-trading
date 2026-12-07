@@ -1,9 +1,14 @@
 # End-to-end implementation plan
 
+Deployment follow-up, December 6 Central / December 7 UTC: Kalshi research source
+**`980745e`**, migration `000048` batch 29, verified after encrypted backup/restore.
+Features stay disabled; quote/document/fee qualification gates remain open.
+[Actual rollout](DEVELOPMENT-CHECKLIST.md#kalshi-research-deployment-verified-december-6-central--december-7-utc).
+
 December 6 Kalshi contract-cost source increment: immutable hypothetical fill-cost
 studies reuse the public-evidence journal, bind current contract/series/event
 metadata, and retain unknown fee entitlement and quote time as blockers. No new
-migration beyond the previous pending `000048`, account policy or execution change.
+migration beyond `000048`, account policy or execution change.
 [Scope and verification](KALSHI-CONTRACT-COST-STUDIES.md).
 
 December 6 Kalshi data-qualification source increment: manual, separately gated

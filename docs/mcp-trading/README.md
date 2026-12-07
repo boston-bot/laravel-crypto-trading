@@ -1,14 +1,20 @@
 # MCP trading application: start here
 
+December 6 Central / December 7 UTC: Kalshi research increments **committed and
+deployed `980745e`**, migration `000048` batch **29**, after a verified encrypted
+backup/restore. Readiness/privacy, immutable tables/grants and unchanged prior flags
+passed. New observation/research/paper gates remain off; no execution activation.
+[Actual deployment evidence](DEVELOPMENT-CHECKLIST.md#kalshi-research-deployment-verified-december-6-central--december-7-utc).
+
 December 6 Kalshi cost-study source: exact per-fill fees/rounding and partial-fill
 accumulators, contract-change guards and frozen series/event fee evidence.
-Conditional research only; source disabled/undeployed, no paper/live entry change.
+Conditional research only; deployed with features disabled, no paper/live entry change.
 [Behavior and remaining gates](KALSHI-CONTRACT-COST-STUDIES.md).
 
 December 6 Kalshi market-data source: default-off batched CPI depth and series
 observations, immutable request/result evidence and explicit qualification blockers.
-Public adapter preflight passed; no operator deployment, paper entry or execution
-activation. [Behavior and remaining gates](KALSHI-MARKET-DATA-EVIDENCE.md).
+Public adapter preflight passed; source is deployed with its gate off, no paper entry
+or execution activation. [Behavior and remaining gates](KALSHI-MARKET-DATA-EVIDENCE.md).
 
 December 6 scheduled Kalshi deployed `62d3255`: gated five-minute read slots, bounded live/archive
 observations with handoff gaps, and encrypted versioned owner-limit proposals. No

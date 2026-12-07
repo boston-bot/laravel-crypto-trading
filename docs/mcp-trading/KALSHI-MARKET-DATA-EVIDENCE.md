@@ -1,10 +1,17 @@
 # Kalshi CPI market-data observations
 
+Deployment follow-up: **`980745e`** and migration `000048` batch 29 verified
+December 7 at 03:15 UTC (December 6 Central), following encrypted backup/restore.
+All new research gates remain off, prior flags/environment unchanged; source tables,
+grants, immutable triggers, readiness and privacy passed. No native persisted
+observation or activation was performed.
+[Actual rollout evidence](DEVELOPMENT-CHECKLIST.md#kalshi-research-deployment-verified-december-6-central--december-7-utc).
+
 The later [contract-cost source increment](KALSHI-CONTRACT-COST-STUDIES.md) reuses
 these request/result tables for conditional fee studies and contract-change checks.
 It preserves this collector's input fingerprints and all entry blockers.
 
-December 6, 2026. Source increment only; not deployed or enabled. This implements
+December 6, 2026 initial source checkpoint, before the deployment above. This implements
 the next bounded data-qualification step after scheduled account reconciliation.
 It collects depth and series evidence, but does not complete execution-grade data
 qualification, Phase D replay, account reconciliation or demo execution.

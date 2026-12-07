@@ -2,7 +2,39 @@
 
 All milestones below are initially **not implemented/verified by this documentation task**. Work in order. A green checkbox requires test evidence, not only code presence. Use [the implementation plan](IMPLEMENTATION-PLAN.md) as the specification.
 
-## Kalshi research release preparation (December 6, 2026)
+## Kalshi research deployment verified (December 6 Central / December 7 UTC)
+
+Committed and deployed **`980745e`**, verified by **2026-12-07 03:15 UTC**. Reviewed
+forward-only migration `000048` applied as **batch 29** to `postgres` /
+`"mcp_trading"` through the existing private schema-owner helper. Both new evidence
+tables are empty, readable/insertable by `mcp_trading_runtime`, and have their
+enabled immutable-history triggers. No migration remains pending; no backfill.
+
+Fresh encrypted backup **`mcp-trading-20261207T031048Z.dump.enc`**, **1,751,357,843
+bytes**, verified and reported offsite `copied`. The isolated restore drill passed
+**133 tables / 1,055,301 rows**, encrypted columns readable, scratch database dropped
+and plaintext cleaned. Offsite copy does not prove independent remote retrieval.
+
+The native deployment script completed locked dependency installation, frontend
+build, configuration refresh and FPM restart. Scheduler/loaded workers were briefly
+interrupted after checking zero queued/reserved jobs, zero submitting dispatches
+and zero active bounded Artisan children; only previously loaded agents were
+restored. No manually triggered schedule or broker mutation was a deployment test.
+Readiness returned **200**, unauthenticated Kalshi access **302**, and `/.env` **403**.
+Both new CLI help commands loaded successfully.
+
+All **52** previously captured effective feature flags and the private runtime
+environment file were verified unchanged. The new observation flag is **false**;
+research and paper flags remain **false**. Existing native Kalshi account/scheduled/
+history reads remain enabled. Configuration cache is **0600**, with no schema-owner
+connection cached. New-path live preflight, research activation and execution-grade
+qualification remain open; no paper/live order capability was activated.
+
+The completed source verification remains **183 / 1,009** targeted PostgreSQL,
+**177 / 827** SQLite, and **1,121 / 7,591** full PostgreSQL with the one pre-existing
+console allowlist failure and one skip. No application code changed for rollout.
+
+### Preparation evidence
 
 The owner requested committing and deploying the two tested research increments.
 The runtime checkout is clean at `62d3255`; its local origin is this development
@@ -38,8 +70,10 @@ only after successful verification; this preparation is not a deployment claim.
   entry gates retained; source defaults and existing runtime settings unchanged.
 - [ ] Authenticated timestamped stream capture, hash-bound document/fee applicability
   review, first-release vintages and calibration before real-market paper entries.
-- [ ] New detail/event path live preflight, operator deployment and activation;
-  account identity/cash-flow completeness and bounded demo execution remain open.
+- [x] Operator deployment/migration and unchanged disabled research gates verified
+  in `980745e`; see the deployment checkpoint above.
+- [ ] New detail/event path live preflight and activation; account identity/cash-flow
+  completeness and bounded demo execution remain open.
 
 [Behavior, commands, model assumptions and source contracts](KALSHI-CONTRACT-COST-STUDIES.md).
 Targeted PostgreSQL **183 tests / 1,009 assertions passed**; SQLite prediction/unit
@@ -78,7 +112,8 @@ all entry gates.
   placement, immutable triggers, concurrency and destructive-rollback refusal verified.
 - [x] Credential-free public adapter preflight passed: two CPI books / 90 bid levels
   and normalized series metadata at **22:58:53.012529 UTC**. No database write.
-- [ ] Runtime deployment/observation activation and persisted native operator read.
+- [x] Runtime source/migration deployed in `980745e`, with the observation gate off.
+- [ ] Observation activation and persisted native operator read.
 - [ ] Authoritative book times, exact per-market rules and applicable fee versions,
   original-release vintages and calibration; real-market paper entries stay blocked.
 - [ ] Canonical account identity/cash-flow completeness, bounded demo execution and
