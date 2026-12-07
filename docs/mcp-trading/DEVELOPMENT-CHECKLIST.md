@@ -11,6 +11,10 @@ All milestones below are initially **not implemented/verified by this documentat
 - [x] Exact observed fee costs with null for no observations; no model replay or
   entitlement inferred from empty history; no change to old fill fingerprints.
 - [x] Additive immutable `000051`, default-off gate, offline review and dry run.
+- [x] Committed/deployed `8012a6f` plus `927be35`; migration batch 32, verified
+  backup/isolated restores, unchanged 57 prior flags/environment and loaded agents.
+- [x] Native encrypted context 1/version 1, owner decision 3, current fee read and
+  stored document binding; dry run and readback with persistent gate off passed.
 - [ ] Broker fee-entitlement/replay and full governing rulebook/contract applicability.
 
 Focused PostgreSQL **282 / 1,543**, one SQLite-only fixture skip; final migration/
@@ -21,7 +25,11 @@ completed: **1,220 / 8,127**, one pre-existing console allowlist failure
 memory budget in a large JSON fixture; final run used test-process-only 256 MiB,
 with production limits unchanged. Command:
 `php -d memory_limit=256M vendor/bin/phpunit -c phpunit.pgsql.xml --stop-on-error`.
-Deployment pending. [Behavior and concrete clarification questions](KALSHI-ACCOUNT-FEE-CONTEXT.md).
+Verified **December 7, 15:44 UTC**. Native optional-field correction preserves the
+initial rejected fee-change record and uses a new UUID. Post-correction PostgreSQL
+**284 / 1,555**, one fixture skip; focused SQLite **35 / 161 pass**. Context records
+0.0001 as an assumption, no matching fills/settlements, unknown paid fees, and all
+qualification flags false. [Rollout, records and clarification questions](KALSHI-ACCOUNT-FEE-CONTEXT.md#verified-deployment-and-native-records).
 
 Commands: `vendor/bin/phpunit tests/Feature/PredictionMarkets tests/Unit/PredictionMarkets`;
 `vendor/bin/phpunit -c phpunit.pgsql.xml tests/Feature/PredictionMarkets tests/Unit/PredictionMarkets tests/Integration/KalshiFeeContextPersistenceTest.php tests/Integration/PredictionDocumentPersistenceTest.php tests/Integration/KalshiStreamPersistenceTest.php tests/Integration/PredictionObservationPersistenceTest.php tests/Integration/PredictionMarketFoundationTest.php tests/Integration/PredictionPaperConcurrencyTest.php tests/Integration/KalshiMonitoringPersistenceTest.php tests/Integration/SchemaPlacementTest.php`.

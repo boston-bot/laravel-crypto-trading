@@ -1,5 +1,11 @@
 # MCP trading application: start here
 
+December 7, **15:44 UTC**: account fee context **`8012a6f`** plus native optional-field
+correction **`927be35`** deployed; migration `000051` batch **32**. Encrypted backup/
+restore, readiness/privacy and native prepared context 1/readback passed. All 57
+prior flags/environment preserved, new gate off. Paid-fee replay and settlement
+applicability remain open. [Actual records and next work](KALSHI-ACCOUNT-FEE-CONTEXT.md#verified-deployment-and-native-records).
+
 December 7 account fee-context source: owner-confirmed direct signup, encrypted
 versioned research context bound to fresh account/fee observations. New gate off;
 no execution or policy activation. Paid-fee replay and governing contract versions

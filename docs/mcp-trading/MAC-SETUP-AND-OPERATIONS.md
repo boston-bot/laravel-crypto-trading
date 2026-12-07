@@ -1,5 +1,11 @@
 # MacBook setup and operations guide
 
+December 7, **15:44 UTC**: `8012a6f` / `927be35` deployed, additive `000051` batch
+32. Verified encrypted/offsite backups and isolated restores, readiness/privacy,
+grants/trigger/config permissions and native context 1 with encrypted/offline
+readback. All 57 prior flags/environment and loaded agents preserved; context gate
+off. No execution change. [Recorded rollout and remaining gates](KALSHI-ACCOUNT-FEE-CONTEXT.md#verified-deployment-and-native-records).
+
 December 7 account fee-context source: additive `000051`, no backfill, new
 `KALSHI_FEE_CONTEXTS_ENABLED=false`. Encrypted prepared research only, no schedule
 or policy activation. Use normal backup/restore and owner migration helper;

@@ -1,5 +1,11 @@
 # End-to-end implementation plan
 
+December 7, **15:44 UTC**: fee-context source `8012a6f` and optional-event-field fix
+`927be35` deployed, `000051` batch 32, verified encrypted backup/restores and native
+prepared-only context 1. All 57 prior flags/environment preserved; new gate off.
+Next gate is actual fee evidence and governing contract-version clarification.
+[Rollout and limits](KALSHI-ACCOUNT-FEE-CONTEXT.md#verified-deployment-and-native-records).
+
 December 7 account fee context: encrypted prepared-only owner-origin/rounding
 assumptions linked to scoped fresh native/account and public fee evidence. Additive
 `000051`, no backfill or execution change. New gate defaults off. Original filing,

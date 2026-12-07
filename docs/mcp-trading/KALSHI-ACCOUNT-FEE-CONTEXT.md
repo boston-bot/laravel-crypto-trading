@@ -132,5 +132,48 @@ assertions**, only the pre-existing console allowlist failure (`mcp.live.decisio
 two skips. The initial 128 MiB full-run process exhausted memory in a large JSON
 fixture; the final command used a **test-process-only 256 MiB limit**:
 `php -d memory_limit=256M vendor/bin/phpunit -c phpunit.pgsql.xml --stop-on-error`.
-Production PHP limits were not changed. Rollout follows in the checklist. Existing
+Production PHP limits were not changed. Existing
 dependency advisories remain separate maintenance work.
+
+## Verified deployment and native records
+
+December 7, **15:44 UTC**: source **`8012a6f`** and optional-event-field correction
+**`927be35`** committed/deployed. Additive migration `000051` is batch **32**;
+no backfill. Before the migration, encrypted/offsite backup
+`mcp-trading-20261207T153104Z.dump.enc` restored **138 tables / 1,071,187 rows**
+in isolation. Before the correction deployment, backup
+`mcp-trading-20261207T153959Z.dump.enc` restored **139 tables / 1,071,747 rows**,
+including the new, then-empty table. Encrypted columns were readable and both
+scratch databases dropped. Neither drill claims recovery of the later context.
+
+Readiness **200**, unauthenticated Kalshi MCP **302**, environment-path **403**,
+CLI help, immutable trigger/runtime grants and cached-config permissions **0600**
+passed. The owner migration connection was absent from cached configuration.
+All **57 pre-existing flags**, the environment hash and prior loaded agents were
+preserved. New context gate remains **false**, as do prediction research/entry
+gates. Existing unrelated account settings were not changed.
+
+The one-shot native attempt retained completed book/cost/binding results **5/6/7**
+and rejected fee-change result **8**. The corrected read used a distinct UUID
+`5e16220c-001a-481f-bed6-7eab2d984b8d`, retaining the successful historical binding
+`57820231-3a44-4745-8c5b-55bde66b253d` to cost result **6**. It refreshed account
+and public fee evidence as needed; no rejected request was replayed or overwritten.
+
+Prepared context **1**, version **1**, request
+`9024151e-8f56-40c1-9242-80a721e49c0e`, binds owner decision **3**. Dry run wrote
+no context; persistence/encrypted readback and offline review after the process-only
+gate closed passed. Balance precision is an owner/document-based **0.0001
+assumption**; document fee profile and current fee metadata agree, with **0 reported
+changes** in the requested one-day window. This is not a future-rate guarantee.
+Matching fills/settlements are **0/0**, fee cost is **null**, and replay status is
+`no_matching_fills`. All fee/settlement/paper/execution qualification flags remain
+false. Five new public results, including the rejected one, are retained.
+
+After the correction, broader PostgreSQL prediction/unit/persistence checks passed
+**284 tests / 1,555 assertions**, one SQLite-only fixture skip. Focused SQLite
+fee-change/context checks passed **35 / 161**. The full-suite result above predates
+this narrow correction; its known console failure remains unresolved.
+
+Next: obtain the governing CPI terms/amendment-chain clarification and retain
+properly sourced actual fill evidence when available. No fill, fee entitlement or
+settlement proof should be fabricated to close those gates.
