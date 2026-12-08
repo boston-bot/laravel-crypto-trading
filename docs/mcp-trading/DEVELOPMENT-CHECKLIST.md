@@ -2,6 +2,27 @@
 
 All milestones below are initially **not implemented/verified by this documentation task**. Work in order. A green checkbox requires test evidence, not only code presence. Use [the implementation plan](IMPLEMENTATION-PLAN.md) as the specification.
 
+## Kalshi BTC 15-minute L10 forward paper capture (December 8 UTC, source only)
+
+- [x] Pre-registered before any capture (11:02 UTC): rule `kalshi_btc15m_l10_v1`,
+  540–600 s decision window, displayed-size fills, evaluation date and pass rule.
+- [x] Default-off `KALSHI_BTC15M_PAPER_ENABLED`; four fixed public GET routes with
+  ticker validation; exact-decimal rule, fees and depth walk; append-only additive
+  migration `000053` with check constraints; `run`/`report`/`export` command;
+  offline evaluation script that returns `not_due` before the evaluation date.
+- [x] New tests: SQLite feature **9 / 51 pass**; PostgreSQL suite **138 tests, one
+  skip, zero failures** (`phpunit -c phpunit.pgsql.xml --testsuite PostgreSQL`).
+  Pint, `composer validate` and `git diff --check` pass.
+- [x] Live read-only decision check at 12:05:03 UTC on real public reads; nothing stored.
+- [ ] Commit, deploy, migrate the runtime database and enable the gate (owner go-ahead).
+- [ ] Evaluation at the later of 60 days and 1,000 settled trades.
+
+Default `phpunit` (SQLite) run: 1,388 tests with 5 errors and 8 failures, all in
+`PaperTrading` forward-trial/cohort/audit tests and unguarded integration tests;
+the same 13 fail identically on a clean HEAD worktree, so they predate this change.
+No order path, account read, credential or existing gate changed.
+[Pre-registration, implementation and live check](KALSHI-HISTORICAL-PRICE-TESTS.md#forward-capture-implementation-december-8-source-only-not-deployed).
+
 ## Phase D provisional prospective cohort (December 7 Central / December 8 UTC)
 
 - [x] Owner elects to continue using available information and append later reviews;

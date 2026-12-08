@@ -1,0 +1,461 @@
+# Kalshi historical price tests: CPI and BTC 15-minute markets
+
+Offline research over **public** Kalshi market data and public Coinbase candles.
+No credential, account read, order, paper ledger, policy, gate or runtime change.
+Scripts live in `research/kalshi/`; raw downloads go to the git-ignored
+`storage/app/private/research/kalshi/`. Research computation uses binary floats,
+as in the October crypto robustness study; nothing here feeds a signal or order.
+
+## Pre-registration (recorded 2026-12-08 03:39 UTC, before any price or outcome was scored)
+
+Data sizes were checked first (508 settled KXCPI markets, July 2021 to September
+2026; KXBTC15M settled markets with 1-minute bid/ask candles). No market price,
+outcome rate, calibration or profit figure had been computed.
+
+### Test 1: CPI market price versus the base rate
+
+**Question.** Does the Kalshi price forecast monthly CPI strikes better than the
+existing `cpi_current_vintage_frequency_v1`-style base rate? Expected: yes. If the
+market wins, the base rate has no trading value and a stronger model is needed.
+
+- **Markets.** Settled KXCPI markets with result `yes` or `no` and a parseable
+  strike (`greater` with `floor_strike`, or other strike types reported and excluded).
+- **Point-in-time base rate.** Monthly values are each event's settled
+  `expiration_value` (the single-decimal figure Kalshi settled on, i.e. the
+  initial release as published). For an event, use only earlier events that
+  settled before this event's close, at most the trailing 24 reference months;
+  require at least 12. `p = (wins + 1) / (n + 2)`, as in `CpiBaseline`.
+- **Market probability.** YES mid = (bid + ask) / 2 from the last hourly candle
+  ending at or before the horizon, at **24 hours** and **1 hour** before
+  `close_time`. Exclude (and count) quotes with a missing side, bid <= 0, ask >= 1
+  or ask <= bid.
+- **Scores.** Brier and log loss (probabilities clipped to [0.001, 0.999], clip
+  counts reported), on the common set of markets where both forecasts exist.
+- **Uncertainty.** Strikes in one month are dependent: bootstrap whole months
+  (2,000 resamples, seed 20261208) for a 95% interval on the mean
+  log-loss difference (base rate minus market).
+- **Secondary, descriptive.** Market reliability in 10 equal-width bins at each horizon.
+- **No trading rule is tested on CPI** in this round.
+
+### Test 2: BTC 15-minute "up or down" markets
+
+**Contract.** `KXBTC15M`: YES if the 60-second average of CF Benchmarks BRTI before
+close is at least the same average before open (`floor_strike`). 96 markets a day.
+
+- **Window.** Settled markets closing 2026-09-08 00:00 UTC to 2026-12-07 00:00 UTC,
+  or from the series' first settled market if later. **Development** closes before
+  2026-11-07 00:00 UTC; **holdout** on or after it. Holdout is computed once,
+  with the same code and settings.
+- **Decision times.** 10, 5 and 1 minutes before close. Market mid from the 1-minute
+  candle ending at that time, with the same quote exclusions as Test 1.
+- **Fixed model (no fitting).** Coinbase BTC-USD 1-minute candles (public). `S` =
+  close of the candle ending at the decision time; `K` = `floor_strike`;
+  `sigma` = standard deviation of the prior 60 one-minute log returns;
+  `tau` = minutes to close. Because settlement averages the last minute, variance
+  = sigma^2 x (tau - 2/3). `p = Phi(ln(S/K) / sqrt(variance))`, no drift.
+  Coinbase is a proxy for BRTI; that basis is a known limitation.
+- **Scores.** Brier and log loss for market mid, model and 0.5 at each decision time;
+  bootstrap by UTC day (2,000 resamples, same seed) for the model-minus-market
+  log-loss difference.
+- **Bias check.** Market reliability in 10 bins at each decision time, and realized
+  frequency versus price for mids <= 0.15 and >= 0.85 (favorite/longshot).
+- **One trading rule.** At 5 minutes before close: buy YES at the ask if
+  `p - ask >= 0.05`; else buy NO at `1 - bid` if `(1 - p) - (1 - bid) >= 0.05`.
+  One contract, held to settlement. Taker fee `0.07 x fee_multiplier x P x (1 - P)`
+  per contract, no per-order cent rounding (large-order approximation, as the
+  repo's carry model). Report trades, hit rate, mean net P&L per contract with a
+  day-bootstrap 95% interval, separately for development and holdout.
+- **Pass rule.** The rule counts as a candidate for further work only if its mean
+  net P&L is positive with a 95% interval above zero in **both** development and
+  holdout. Otherwise the verdict is "no edge found" and the threshold is not changed
+  after seeing results.
+
+**Known limits.** Candle closes are not guaranteed fillable: no displayed size,
+queue position or latency. Coinbase is not BRTI. One threshold and one model only,
+to limit multiple testing; any later variant is a new pre-registered round.
+
+## Test 1 results: CPI (computed 2026-12-08, after the pre-registration)
+
+`python3 -I research/kalshi/fetch.py cpi`, then `python3 -I research/kalshi/cpi_test.py`
+(output `research/kalshi/results/cpi-test-1.json`). 534 settled markets in 65 monthly
+events, June 2021 to October 2026, with no gaps. Every `greater` market's settled
+value agreed with its result (0 mismatches).
+
+| Horizon | Markets / months | Market log loss | Base-rate log loss | Coin flip | Base minus market (95% month bootstrap) |
+|---|---|---|---|---|---|
+| 24 h before close | 85 / 24 | **0.291** | 0.778 | 0.693 | +0.487 (+0.250 to +0.756) |
+| 1 h before close | 196 / 47 | **0.318** | 0.694 | 0.693 | +0.376 (+0.255 to +0.518) |
+
+Brier: market 0.085 / 0.096 against base rate 0.256 / 0.232 (coin flip 0.25).
+No probability needed clipping.
+
+**Verdict (pre-registered question).** The market is far better than the base rate
+at both horizons, and the base rate is no better than a coin flip. The base rate
+used by `CpiBaseline` and the first prospective record has no trading value.
+Any CPI strategy would need a model that beats the market price itself.
+
+Market reliability looks reasonable. At 1 hour, mids of 0.0 to 0.1 averaged 0.048
+and settled YES 4.1% of the time (n = 49); mids of 0.9 to 1.0 averaged 0.951 and
+settled YES 96.1% (n = 51). Middle bins have 6 to 14 markets each, too few to
+judge a favorite/longshot pattern.
+
+**Exclusions and caveats.**
+- 121 markets from June 2021 to November 2022 have no `strike_type` and were
+  excluded from scoring as pre-registered. Their settled values still count as
+  base-rate history.
+- Only a 26-hour candle window was downloaded, so 278 markets had no candle at or
+  before 24 h; 160 at 1 h and 50 at 24 h had a one-sided book (mostly far strikes).
+- Hourly candles appear only when something changes: the median quote age was
+  29 minutes at 24 h and 6.4 hours at 1 h. Older quotes can only make the market
+  look worse, so this does not weaken the verdict.
+
+## Test 2 results: BTC 15-minute markets (computed 2026-12-08, after the pre-registration)
+
+`python3 -I research/kalshi/fetch.py btc 2026-09-08 2026-12-07`,
+`python3 -I research/kalshi/fetch.py coinbase 2026-09-07 2026-12-07`, then
+`python3 -I research/kalshi/btc15m_test.py` (summary `research/kalshi/results/btc15m-test-2.json`;
+per-market rows stay in the private folder). 8,536 settled markets, closes
+2026-09-08 00:00 to 2026-12-06 23:45 UTC, YES rate 48.8%. Three candle files failed
+with HTTP 429 and are excluded. Coinbase covered all 131,040 minutes; at each
+market's open its close sat a median 0.16 bp from Kalshi's strike (90% within
+about 3 bp), so it is a close BRTI proxy. At 1 minute before close, 3,212 books were
+already one-sided (the outcome was all but settled) and are excluded at that time.
+
+**Does the fixed volatility model beat the market price?** No, at every decision
+time, in both periods. Log loss (lower is better; coin flip 0.693):
+
+| Before close | Period | Markets | Market | Model | Model minus market (95% day bootstrap) |
+|---|---|---|---|---|---|
+| 10 min | Development | 5,687 | **0.562** | 0.569 | +0.006 (+0.002 to +0.011) |
+| 10 min | Holdout | 2,846 | **0.564** | 0.569 | +0.005 (+0.001 to +0.010) |
+| 5 min | Development | 5,687 | **0.402** | 0.416 | +0.014 (+0.008 to +0.019) |
+| 5 min | Holdout | 2,846 | **0.388** | 0.395 | +0.006 (+0.002 to +0.010) |
+| 1 min | Development | 3,730 | **0.182** | 0.226 | +0.044 (+0.030 to +0.058) |
+| 1 min | Holdout | 1,591 | **0.195** | 0.215 | +0.020 (+0.008 to +0.032) |
+
+The market already prices in the spot price, time left and volatility, and does
+it slightly better than this model, probably through faster BRTI-like feeds and
+order flow.
+
+**The pre-registered rule (5 minutes before close, edge >= 0.05, taker fee):**
+
+| Period | Trades | Hit rate | Mean price | Mean fee | Gross / contract | Net / contract (95% day bootstrap) |
+|---|---|---|---|---|---|---|
+| Development | 1,707 | 34.7% | 0.352 | 0.011 | -0.006 | **-0.017** (-0.036 to +0.002) |
+| Holdout | 666 | 28.5% | 0.284 | 0.010 | +0.001 | **-0.009** (-0.038 to +0.019) |
+
+**Verdict: no edge found.** Where the model disagreed with the market by 5 cents
+or more, the market was right about as often as its price implied. Before fees
+the rule broke even; fees made it lose. The threshold is not changed after the fact.
+
+**Calibration and the favorite/longshot check (descriptive).** Market mids are well
+calibrated at all three times; most bins are within a few points of the realized
+rate. At 5 minutes, contracts priced at 0.15 or less averaged 0.061 and settled YES
+6.4% (development) and 0.058 versus 6.0% (holdout): no longshot bias. At
+10 minutes, long shots settled less often than priced in both periods (0.103 vs
+8.1%, n = 420; 0.098 vs 5.8%, n = 243), and favorites at 0.85 or more slightly
+more often in development (0.902 vs 92.6%) but not in holdout (0.904 vs 90.7%).
+That 10-minute pattern was not a pre-registered rule, is a few cents before the
+spread and fee, and comes from one of several comparisons. It is a lead for a new
+pre-registered round, not a finding.
+
+**Limits.** One-minute candle closes do not show size, queue position or
+sub-minute timing, so any latency edge (reacting within seconds to spot moves)
+cannot be tested with this data. Testing it would need order-book snapshots and
+second-level spot prices captured going forward.
+
+## Overall conclusion
+
+Both tests say the same thing: Kalshi prices are good forecasts. The CPI base rate
+is no better than a coin flip, and a standard volatility model does not beat the
+BTC 15-minute market. Neither test found money left on the table after fees. A
+strategy would need information or speed the market does not already have.
+
+## Round 2 pre-registration: 10-minute long-shot rule (recorded 2026-12-08 04:34 UTC, before any round-2 price was downloaded)
+
+The owner asked to test the round-1 lead. Only close times of the older markets had
+been listed (25,261 settled KXBTC15M markets, 2025-12-10 to 2026-09-07); no price,
+quote or outcome rate from that period had been read. Kalshi's series fee-change
+history for KXBTC15M is empty, so the fee multiplier is 1 for the whole period.
+
+- **Sample (out of sample for round 1).** All settled KXBTC15M markets closing
+  before 2026-09-08 00:00 UTC. Nothing from round 1's window is used to decide.
+- **Decision time.** 10 minutes before close, from the 1-minute candle ending
+  exactly then, with round 1's quote exclusions.
+- **Rule L10 (one rule, both tails).** If YES mid <= 0.15, buy NO at 1 - bid.
+  If YES mid >= 0.85, buy YES at the ask. One contract, held to settlement.
+  Taker fee 0.07 x 1 x P x (1 - P) per contract, no cent rounding.
+- **Pass rule.** Mean net P&L per contract > 0 with a 95% UTC-day bootstrap interval
+  (2,000 resamples, seed 20261208) above zero over the whole sample, **and** a
+  positive mean net in each chronological half (split at the median close time).
+  Otherwise "no edge found", and the 0.15 / 0.85 cut-offs are not changed afterwards.
+- **Descriptive only.** Each tail separately; gross P&L; the same rule on round 1's
+  window, labelled in-sample; and a maker-price sensitivity (fill at mid, no fee),
+  which is not achievable for certain and cannot pass the rule.
+- **Limits.** As in round 1: candle closes show no size or queue position.
+
+## Round 3 pre-registration: two tests (recorded 2026-12-08 04:44 UTC, before any of their prices or forecasts were downloaded)
+
+The owner asked for a more serious attempt: weather forecasts against temperature
+markets, and BTC cross-market consistency. Only series listings, contract wording,
+one sample settled event and API availability were checked. No KXBTCD price, no
+weather-market price and no forecast-versus-outcome comparison had been read.
+
+### Test 3A: BTC 15-minute versus the hourly KXBTCD ladder (model-free)
+
+**Why it can work.** A 15-minute market closing at the top of hour T and every
+KXBTCD market for hour T settle on the same number: the 60-second BRTI average
+before T. KXBTCD pays YES if that average is **above** its strike; KXBTC15M pays YES
+if it is **at least** the 15-minute strike K. For ladder strikes K_low <= K <= K_high:
+P(above K_high) <= P(15-minute YES) <= P(above K_low).
+
+- **Arbitrage A.** If KXBTCD(K_high) YES bid exceeds the 15-minute YES ask: buy
+  15-minute YES at the ask and KXBTCD(K_high) NO at 1 - bid. The pair pays at least
+   in every outcome ( if the average lands between K and K_high).
+- **Arbitrage B.** If the 15-minute YES bid exceeds KXBTCD(K_low) YES ask: buy
+  15-minute NO at 1 - bid and KXBTCD(K_low) YES at the ask. Same payoff.
+- **Opportunity.** The guaranteed profit, 1 - total cost - both taker fees, is above
+  zero at a 1-minute candle close. Ties exactly at a strike (rounded to the cent)
+  are the only uncovered case and are reported if any occur.
+- **Sample.** Every 15-minute market closing on the hour, 2026-11-07 00:00 to
+  2026-12-07 00:00 UTC (720 hours), with the nearest KXBTCD strikes on each side
+  of its K. Decision minutes: every candle close from 14 to 1 minutes before T.
+- **Report.** Hours with at least one opportunity, the first opportunity per hour
+  (to avoid counting one lasting gap 14 times), the guaranteed profit per pair,
+  and realized P&L including the bonus outcome. Day-bootstrap 95% interval.
+- **Pass rule.** Guaranteed profit is positive by construction, so the question is
+  frequency and size: at least 5% of hours have an opportunity with guaranteed
+  profit of at least 1 cent per pair after fees. Otherwise "no exploitable
+  inconsistency". Fill limits (no displayed size, latency, quotes not simultaneous
+  within the minute) mean a pass only justifies forward order-book capture.
+
+### Test 3B: weather forecasts versus daily high-temperature markets
+
+**Contract.** KXHIGHNY, KXHIGHCHI, KXHIGHMIA, KXHIGHAUS, KXHIGHDEN, KXHIGHPHIL and
+KXHIGHLAX: integer °F maximum from the NWS daily climate report (stations Central
+Park, Midway, Miami Intl, Austin-Bergstrom, Denver Intl, Philadelphia Intl, LAX).
+Six markets a day: "X or below", four 2-degree "between" buckets (both ends
+included), "Y or above". Each settled market's expiration value is the observed high.
+
+- **Dates.** Target days 2025-01-06 to 2026-12-06. **Fit** on 2025; **development**
+  2026-01-01 to 2026-06-30; **holdout** 2026-07-01 to 2026-12-06.
+- **Forecast (point in time).** Open-Meteo previous-runs archive at each station's
+  coordinates; hourly 2 m temperature from GFS (`gfs_seamless`) and ECMWF
+  (`ecmwf_ifs025`). Forecast high F = mean of the two models' maximum hourly
+  temperature over the local-standard-time calendar day; a day missing either model
+  is excluded.
+  - **Decision D1:** 16:00 local standard time the day before, using
+    `previous_day2` values (every run predates the decision).
+  - **Decision D2:** 10:00 local standard time on the day, using `previous_day1`.
+- **Probability model.** Per city and decision, bias b and spread s are the mean and
+  standard deviation of (observed high - F) over the 2025 fit days only. The high is
+  treated as normal with mean F + b and standard deviation s, with continuity
+  correction: P(T = t) = Phi((t + 0.5 - mu) / s) - Phi((t - 0.5 - mu) / s).
+  Nothing is refitted on 2026 data.
+- **Market price.** Mid from the last hourly candle ending at or before the decision,
+  with the usual quote exclusions.
+- **Scores.** Log loss and Brier, model versus market, per decision and period, on
+  the same markets; bootstrap by target date (all cities together).
+- **One rule.** For every bucket market: buy YES at the ask if p - ask >= 0.05,
+  else buy NO at 1 - bid if bid - p >= 0.05. One contract, held to settlement,
+  taker fee 0.07 x P x (1 - P) (fee multiplier 1 for every series).
+- **Pass rule.** For a decision time, mean net P&L per contract > 0 with a 95%
+  date-bootstrap interval above zero in **both** development and holdout. A pass
+  makes the rule a paper-trading candidate, not a live strategy.
+- **Limits.** Hourly candles are sparse and show no size. Open-Meteo's grid value is
+  not the station thermometer; the 2025 bias term absorbs only the average gap.
+  previous_dayN timing is approximate, chosen conservatively.
+
+## Round 2 results: 10-minute long-shot rule (computed 2026-12-08, after its pre-registration)
+
+Script: `research/kalshi/btc15m_round2.py`. Report: `research/kalshi/results/btc15m-round2-l10.json`.
+
+**Sample.** 25,261 settled KXBTC15M markets, 2025-12-10 22:00 to 2026-09-07 23:45 UTC.
+Excluded: 18 with candles that could not be downloaded, 141 with no candle ending
+exactly 10 minutes before close, 67 with a one-sided or crossed quote.
+
+**Verdict under the pre-registered rule: pass ("candidate for further work").**
+
+| Sample | Trades | Days | Hit rate | Mean price | Mean fee | Net per contract | 95% day interval |
+|---|---|---|---|---|---|---|---|
+| Whole out-of-sample period | 3,908 | 271 | 92.3% | 0.907 | 0.0058 | **+0.0108** | +0.0028 to +0.0192 |
+| First half (to 2026-04-27 10:00) | 1,938 | 138 | 92.5% | 0.911 | 0.0056 | +0.0082 | -0.0037 to +0.0194 |
+| Second half | 1,970 | 134 | 92.2% | 0.902 | 0.0061 | +0.0134 | +0.0025 to +0.0240 |
+| Tail: YES long shot, buy NO | 1,878 | 268 | 92.9% | 0.907 | 0.0058 | +0.0159 | +0.0046 to +0.0274 |
+| Tail: NO long shot, buy YES | 2,030 | 270 | 91.9% | 0.907 | 0.0058 | +0.0061 | -0.0052 to +0.0174 |
+| Round 1 window (in-sample, descriptive) | 1,312 | 89 | 92.4% | 0.904 | 0.0060 | +0.0142 | -0.0005 to +0.0286 |
+
+Maker sensitivity (fill at mid, no fee, not achievable for certain): +0.023 per contract.
+
+**What it means.** Favourites priced at 85–99 cents ten minutes before close won a
+little more often than their price implied, by enough to clear the taker fee. The
+edge is small: about 1.1 cents on a 91-cent stake, roughly 1.2% per trade, about 14
+trades a day. One contract per trade would have made about $42 over the 271 days.
+
+**Cautions before treating it as real.**
+
+- It is not steady. Net per contract by month: Dec (partial) -0.011, Jan +0.012,
+  Feb +0.012, Mar +0.004, Apr +0.022, May -0.006, Jun -0.001, Jul +0.033,
+  Aug +0.021, Sep (partial) +0.029. Three of ten months lost money.
+- The first half's interval includes zero; the rule only required a positive mean.
+- Most of the edge is in the buy-NO tail and at prices of 86–93 cents. At 94–97 cents
+  the net is about zero.
+- Candle quotes show no size. Whether a taker could fill at the quoted ask, in what
+  size, and without moving it, is untested. A cent of slippage removes the edge.
+- The 0.15 / 0.85 cut-offs came from looking at round 1. Round 2 was a fresh period,
+  but this is still one of several ideas tried in these rounds (CPI base rate, BTC
+  volatility model, 5-minute rule, L10, the two round-3 tests).
+
+**Next step if pursued.** Forward paper capture only: record the order book (best
+bid/ask and size) for every KXBTC15M market at 10 minutes before close, apply L10
+with the same fee, and fill only against displayed size. No order is placed. The
+pre-registered cut-offs stay fixed.
+
+## Round 3 results, Test 3A: BTC 15-minute versus the hourly ladder (computed 2026-12-08)
+
+Script: `research/kalshi/ladder_test.py`. Report: `research/kalshi/results/ladder-test-3a.json`.
+
+**Sample.** 711 top-of-hour KXBTC15M markets closing 2026-11-07 to 2026-12-07
+(129,872 KXBTCD ladder markets listed; 1,406 bracketing rungs downloaded, one
+failed). 702 hours evaluated: 8 had no ladder strike on one side, 1 had a missing
+candle file. Median gap between the bracketing strikes: $100. No settlement landed
+exactly on a bracketing strike.
+
+**Verdict under the pre-registered rule: no exploitable inconsistency.**
+
+- A guaranteed profit after fees appeared in 3 of 702 hours (all side A). The
+  largest was 0.40 cents per pair; none reached the 1-cent bar. Share of hours with
+  an opportunity of at least 1 cent: **0%** (pass needed 5%).
+- How far from arbitrage the pair usually sat (best margin over minutes 14 to 1, per
+  hour, after fees): median -2.5 cents, 90th percentile -0.6 cents, 99th percentile
+  -0.1 cents (descriptive, computed after the verdict).
+
+**What it means.** The 15-minute market and the hourly ladder settle on the same
+number, and Kalshi keeps them consistent to within the spread and fees. There is no
+free money between the two series at minute resolution. Sub-minute gaps cannot be
+seen in this data and would also be the ones fastest bots compete for.
+
+## Round 3 results, Test 3B: weather forecasts versus daily high markets (computed 2026-12-08)
+
+Script: `research/kalshi/weather_test.py`. Report: `research/kalshi/results/weather-test-3b.json`.
+
+**Data.** 29,398 settled bucket markets across the seven cities (2025-01-06 to
+2026-12-06); 25 candle files could not be downloaded. Archived GFS and ECMWF runs
+from Open-Meteo for each settlement station.
+
+**Fixes made before the full run, without changing any pre-registered setting.**
+The downloader's date parser failed on one relisted 2024 Chicago event
+(`HIGHCHI-2-24FEB28`, outside the window). Kalshi left the settlement value blank
+for most markets from 2025-10-31 to 2026-01-12, and two days carry text instead of a
+number (Los Angeles "70° to 71°", Miami "No"). Those days are still scored from each
+market's yes/no result. They are left out of the 2025 fit, which therefore uses
+299–308 days per city, mostly January to October. Where a value exists it matched
+the yes/no result in every market (0 mismatches).
+
+**Fit (2025, forecast error = observed − forecast, °F).** Day before: bias -3.8
+(Los Angeles) to +1.7, standard deviation 1.9 (Miami) to 4.0. Same morning: bias
+-3.0 to +2.5, standard deviation 2.0 to 3.5. The Los Angeles bias reflects the model
+grid cell sitting inland of the coastal station.
+
+**Verdict under the pre-registered rule: no edge found at either decision time.**
+
+| Decision | Period | Markets / dates | Market log loss | Model log loss | Model minus market (95% interval) | Trades | Net per contract (95% interval) |
+|---|---|---|---|---|---|---|---|
+| D1, 16:00 the day before | Development | 7,231 / 181 | 0.369 | 0.478 | +0.109 (0.097 to 0.119) | 4,584 | -0.037 (-0.047 to -0.025) |
+| D1 | Holdout | 5,888 / 159 | 0.349 | 0.475 | +0.126 (0.116 to 0.136) | 4,256 | -0.025 (-0.035 to -0.015) |
+| D2, 10:00 the same day | Development | 5,241 / 181 | 0.394 | 0.550 | +0.156 (0.141 to 0.172) | 3,786 | -0.024 (-0.035 to -0.014) |
+| D2 | Holdout | 4,307 / 159 | 0.402 | 0.567 | +0.165 (0.149 to 0.182) | 3,380 | -0.024 (-0.035 to -0.012) |
+
+Excluded: one-sided or crossed quotes (1,146 at D1, 4,717 at D2, mostly far-out
+buckets priced at zero) and 13 missing candle files per decision.
+
+**What it means.** Free archived model runs are worse forecasts than the market by a
+wide margin, and the gap is larger on the same morning: the market has seen the
+morning's observations and the newer model runs, while the previous_day1 forecast
+has not. Every period lost money after fees. A weather edge would need better
+inputs than public model output, such as the latest runs, station observations
+through the day, or a calibrated ensemble, and would still be competing with
+traders who already use them.
+
+## Overall conclusion after three rounds
+
+Seven ideas tested: CPI base rate, BTC volatility model, BTC 5-minute rule, BTC
+10-minute long-shot rule (L10), BTC 15-minute versus hourly ladder, and weather at
+two decision times. Kalshi prices beat every model we built, and the two series that
+settle on the same number stay consistent. The one exception is L10: favourites at
+85–99 cents ten minutes before close won slightly more often than priced, enough to
+clear the taker fee by about a cent, in a period it was not chosen on. That is small,
+uneven month to month, and untested against real fill sizes. It justifies forward
+paper capture with order-book depth, and nothing more.
+
+## Forward paper pre-registration: L10 with live order books (recorded 2026-12-08 11:02 UTC, before any capture)
+
+The owner approved forward paper capture of L10. No order is placed; the capture
+reads public market data only and is off unless `KALSHI_BTC15M_PAPER_ENABLED=true`.
+
+- **Rule version** `kalshi_btc15m_l10_v1`, unchanged from round 2: cut-offs 0.15 and
+  0.85 on the YES mid, buy NO when YES mid <= 0.15, buy YES when YES mid >= 0.85.
+- **Decision read.** For every KXBTC15M market, one public order-book read made 540
+  to 600 seconds before close (the scheduler runs every five minutes, so the read is
+  normally at 10:00 minus a few seconds). A market with no read in that window is
+  recorded as missed and never back-filled. YES bid = best YES bid; YES ask =
+  1 - best NO bid; mid = their average. A missing side or a crossed or locked book is
+  recorded as no quote.
+- **Primary fill.** One contract at the best displayed price for the chosen side,
+  counted only if that level shows at least one contract. Fee 0.07 x multiplier x
+  P x (1 - P), unrounded, with the multiplier read from the series at decision time
+  (fee type must be quadratic). The single-fill fee with Kalshi's cent rounding is
+  recorded alongside, descriptive only.
+- **Depth check.** For each trade, also the average price and filled quantity for 10
+  and 100 contracts, walking the displayed levels on that side.
+- **Settlement.** The market's own yes/no result once it is finalized.
+- **Evaluation date.** The later of 60 UTC days after the first capture and 1,000
+  settled trades. Running counts may be viewed earlier, but no verdict is taken and
+  nothing is changed before then.
+- **Pass rule.** Mean net per contract of the primary fill > 0 with a 95% UTC-day
+  bootstrap interval above zero (2,000 resamples, seed 20261208), **and** a positive
+  mean net per contract at 10 contracts (trades where fewer than 10 fill count only
+  what filled). A pass justifies taking a bounded live pilot to the owner as a
+  separate decision; it authorizes nothing by itself. A fail ends the L10 line.
+
+### Forward capture implementation (December 8, source only, not deployed)
+
+- **Gate.** `KALSHI_BTC15M_PAPER_ENABLED` (default false; forced false in both PHPUnit
+  configurations). When true, the scheduler runs `kalshi:btc15m-paper run` every five
+  minutes, in the background and ahead of other jobs, so the read lands at about
+  10:00 before close. No other gate, credential or account client is involved.
+- **Reads.** Four fixed public GET routes in `PublicResearchHttp`: open KXBTC15M
+  markets, the KXBTC15M series (fee type and multiplier), one market's order book, and
+  one market's detail for settlement. Tickers must match `KXBTC15M-YYMONDDHHMM-MM`;
+  no other query is accepted. No credentials, redirects or retries.
+- **Rule.** `App\Services\PredictionMarkets\KalshiBtc15mPaper`, rule version
+  `kalshi_btc15m_l10_v1`, exact decimals throughout. Each market gets at most one
+  row (unique on rule version and ticker), with status `trade`, `no_trade`,
+  `no_fill`, `no_quote`, `missed` or `unusable`, plus raw response hashes and the top
+  10 book levels on each side. A failed read records nothing, so a later run in the
+  window can still decide; after the window the market is recorded as missed.
+- **Settlement.** Trades are settled from the market's finalized result, at least
+  30 seconds after close, up to 12 per run.
+- **Storage.** Migration `2026_12_08_000053` adds `pm_btc15m_paper_decisions` and
+  `pm_btc15m_paper_settlements`. On PostgreSQL both are append-only (the existing
+  `pm_history_immutable` trigger) and check constraints reject impossible statuses,
+  sides and trade rows.
+- **Reports.** `php artisan kalshi:btc15m-paper report` gives running counts and means
+  and never a verdict. `php artisan kalshi:btc15m-paper export` writes
+  `storage/app/private/research/kalshi/forward-l10-export.json`, which
+  `python3 -I research/kalshi/forward_l10_eval.py` scores under the pass rule above;
+  before the evaluation date it reports `not_due`.
+- **Tests.** `tests/Feature/PredictionMarkets/KalshiBtc15mPaperTest.php` (fake HTTP,
+  stray requests refused): both tails, inclusive cut-offs, the middle band, one-sided,
+  crossed, thin, malformed and unreviewed-fee books, window timing, idempotency,
+  settlement, provider failure and route validation.
+  `tests/Integration/KalshiBtc15mPaperPostgresTest.php`: schema placement, exact
+  decimals, microsecond times, append-only history and check constraints.
+- **Live read-only check (2026-12-08 12:05:03 UTC, nothing stored).** The decision
+  code ran on real public reads for `KXBTC15M-26DEC080715-15` (close 12:15 UTC):
+  read 596.07 seconds before close, fee type quadratic with multiplier 1, YES bid
+  0.088 and ask 0.089 (sub-cent ticks parsed), mid 0.0885, so buy NO at 0.912 with
+  1,780.04 contracts displayed at that price. Fee per contract 0.00561792; 10 and 100
+  contracts fill entirely at 0.912; the single fill with cent rounding costs 0.008.
+  This shows the reads, parsing and arithmetic work. It is not a capture and not
+  part of the evaluation sample.

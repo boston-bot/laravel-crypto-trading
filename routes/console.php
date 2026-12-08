@@ -125,6 +125,12 @@ Artisan::command('mcp:summary {--kind=daily} {--account= : Local connection ID; 
     return $connections->isEmpty() ? 1 : 0;
 })->purpose('Deterministic daily/weekly summary with explicit performance and benchmark limitations; no AI call');
 
+// Public-data paper capture of the pre-registered KXBTC15M L10 rule. Defined first and run in the
+// background so slower foreground jobs cannot push the read past its 540-600 s decision window.
+if (config('kalshi.btc15m_paper_enabled') === true) {
+    Schedule::command('kalshi:btc15m-paper run')->everyFiveMinutes()->runInBackground()->withoutOverlapping(4);
+}
+
 if (config('mcp.monitoring_enabled')) {
     Schedule::command('mcp:monitor --once')->everyMinute()->withoutOverlapping();
     Schedule::command('mcp:summary --kind=daily')->dailyAt('00:15')->timezone('America/New_York');

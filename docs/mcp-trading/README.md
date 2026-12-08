@@ -1,5 +1,20 @@
 # MCP trading application: start here
 
+December 8 UTC historical price tests (offline research, public data only):
+the Kalshi CPI price beats the `CpiBaseline` base rate by a wide margin (base rate
+no better than a coin flip; 47 months), and a fixed volatility model does not beat
+the KXBTC15M market (8,536 markets, development and holdout). The one
+pre-registered BTC rule lost money after fees: **no edge found**. Round 2 tested
+the 10-minute long-shot rule on 25,261 older KXBTC15M markets and passed its
+pre-registered rule narrowly (+1.1 cents net per contract, 95% interval +0.3 to
++1.9 cents; three of ten months negative; fill size untested): a candidate for
+forward paper capture only. Round 3 found no gap between the 15-minute market and
+the hourly KXBTCD ladder (0 of 702 hours with a 1-cent arbitrage), and archived
+GFS/ECMWF forecasts lost to seven city high-temperature markets at both decision
+times (**no edge found**). Forward paper capture of the 10-minute rule from live
+public order books is built and pre-registered (default-off
+`KALSHI_BTC15M_PAPER_ENABLED`, source only, not deployed). No policy or order change. [Pre-registration, results and scripts](KALSHI-HISTORICAL-PRICE-TESTS.md).
+
 December 7 Central / December 8 UTC owner amendment: continue **provisional
 prospective research with available information**, retaining original assumptions
 and appending later reviews. Implemented default-off manual registration/capture/

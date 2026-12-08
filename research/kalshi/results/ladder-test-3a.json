@@ -1,0 +1,30 @@
+{
+ "fifteen_minute_markets_on_the_hour": 711,
+ "hours_evaluated": 702,
+ "exclusions": {
+  "no_bracketing_strikes": 8,
+  "candles_missing": 1
+ },
+ "ties_at_strike": 0,
+ "median_strike_gap_low_high": 100.0,
+ "hours_with_any_opportunity": 3,
+ "hours_with_opportunity_ge_1c": 0,
+ "share_hours_ge_1c": 0.0,
+ "first_opportunity": {
+  "by_side": {
+   "A": 3
+  },
+  "mean_guaranteed": 0.002911940000000003,
+  "max_guaranteed": 0.003958750000000004,
+  "mean_realized": 0.002911940000000003,
+  "realized_95ci_day_bootstrap": [
+   0.0019217500000000016,
+   0.003958750000000004
+  ],
+  "minutes_before_close": {
+   "3": 2,
+   "9": 1
+  }
+ },
+ "verdict": "no_exploitable_inconsistency"
+}

@@ -1,0 +1,272 @@
+{
+ "settled_markets": 534,
+ "events": 65,
+ "history_months": 65,
+ "settlement_value_vs_result_mismatches": 0,
+ "exclusions": {
+  "24h_no_candle": 278,
+  "1h_one_sided_or_crossed": 160,
+  "24h_one_sided_or_crossed": 50,
+  "1h_no_candle": 57,
+  "strike_type_not_greater": 121
+ },
+ "horizons": {
+  "24h": {
+   "markets": 85,
+   "months": 24,
+   "events_scored": [
+    "CPI-23DEC",
+    "CPI-23MAY",
+    "CPI-24AUG",
+    "CPI-24JUL",
+    "CPI-24JUN",
+    "KXCPI-25APR",
+    "KXCPI-25AUG",
+    "KXCPI-25DEC",
+    "KXCPI-25JUL",
+    "KXCPI-25JUN",
+    "KXCPI-25MAY",
+    "KXCPI-25NOV",
+    "KXCPI-25OCT",
+    "KXCPI-25SEP",
+    "KXCPI-26APR",
+    "KXCPI-26AUG",
+    "KXCPI-26FEB",
+    "KXCPI-26JAN",
+    "KXCPI-26JUL",
+    "KXCPI-26JUN",
+    "KXCPI-26MAR",
+    "KXCPI-26MAY",
+    "KXCPI-26OCT",
+    "KXCPI-26SEP"
+   ],
+   "market_brier": 0.08538705882352941,
+   "base_brier": 0.25603288548555514,
+   "half_brier": 0.25,
+   "market_logloss": 0.2908405590065159,
+   "base_logloss": 0.7777996030554212,
+   "half_logloss": 0.6931471805599453,
+   "logloss_diff_base_minus_market": 0.4869590440489053,
+   "diff_95ci_month_bootstrap": [
+    0.25009026952513885,
+    0.7556710539572682
+   ],
+   "clipped_market": 0,
+   "clipped_base": 0,
+   "median_spread": 0.020000000000000018,
+   "median_quote_age_s": 1740,
+   "market_reliability": [
+    {
+     "lo": 0.0,
+     "hi": 0.1,
+     "n": 15,
+     "mean_p": 0.05266666666666667,
+     "freq": 0.0
+    },
+    {
+     "lo": 0.1,
+     "hi": 0.2,
+     "n": 12,
+     "mean_p": 0.1325,
+     "freq": 0.08333333333333333
+    },
+    {
+     "lo": 0.2,
+     "hi": 0.3,
+     "n": 3,
+     "mean_p": 0.26333333333333336,
+     "freq": 0.0
+    },
+    {
+     "lo": 0.3,
+     "hi": 0.4,
+     "n": 6,
+     "mean_p": 0.3658333333333333,
+     "freq": 0.3333333333333333
+    },
+    {
+     "lo": 0.4,
+     "hi": 0.5,
+     "n": 6,
+     "mean_p": 0.46083333333333326,
+     "freq": 0.3333333333333333
+    },
+    {
+     "lo": 0.5,
+     "hi": 0.6,
+     "n": 4,
+     "mean_p": 0.55375,
+     "freq": 0.5
+    },
+    {
+     "lo": 0.6,
+     "hi": 0.7,
+     "n": 6,
+     "mean_p": 0.6308333333333334,
+     "freq": 0.8333333333333334
+    },
+    {
+     "lo": 0.7,
+     "hi": 0.8,
+     "n": 3,
+     "mean_p": 0.7333333333333334,
+     "freq": 1.0
+    },
+    {
+     "lo": 0.8,
+     "hi": 0.9,
+     "n": 7,
+     "mean_p": 0.8535714285714285,
+     "freq": 1.0
+    },
+    {
+     "lo": 0.9,
+     "hi": 1.0,
+     "n": 23,
+     "mean_p": 0.9480434782608695,
+     "freq": 0.9565217391304348
+    }
+   ]
+  },
+  "1h": {
+   "markets": 196,
+   "months": 47,
+   "events_scored": [
+    "CPI-22DEC",
+    "CPI-23APR",
+    "CPI-23AUG",
+    "CPI-23DEC",
+    "CPI-23FEB",
+    "CPI-23JAN",
+    "CPI-23JUL",
+    "CPI-23JUN",
+    "CPI-23MAR",
+    "CPI-23MAY",
+    "CPI-23NOV",
+    "CPI-23OCT",
+    "CPI-23SEP",
+    "CPI-24APR",
+    "CPI-24AUG",
+    "CPI-24FEB",
+    "CPI-24JAN",
+    "CPI-24JUL",
+    "CPI-24JUN",
+    "CPI-24MAR",
+    "CPI-24MAY",
+    "CPI-24OCT",
+    "CPI-24SEP",
+    "KXCPI-24DEC",
+    "KXCPI-24NOV",
+    "KXCPI-25APR",
+    "KXCPI-25AUG",
+    "KXCPI-25DEC",
+    "KXCPI-25FEB",
+    "KXCPI-25JAN",
+    "KXCPI-25JUL",
+    "KXCPI-25JUN",
+    "KXCPI-25MAR",
+    "KXCPI-25MAY",
+    "KXCPI-25NOV",
+    "KXCPI-25OCT",
+    "KXCPI-25SEP",
+    "KXCPI-26APR",
+    "KXCPI-26AUG",
+    "KXCPI-26FEB",
+    "KXCPI-26JAN",
+    "KXCPI-26JUL",
+    "KXCPI-26JUN",
+    "KXCPI-26MAR",
+    "KXCPI-26MAY",
+    "KXCPI-26OCT",
+    "KXCPI-26SEP"
+   ],
+   "market_brier": 0.09592538265306122,
+   "base_brier": 0.23163075987790416,
+   "half_brier": 0.25,
+   "market_logloss": 0.3177477995011802,
+   "base_logloss": 0.6937407614459787,
+   "half_logloss": 0.6931471805599453,
+   "logloss_diff_base_minus_market": 0.3759929619447986,
+   "diff_95ci_month_bootstrap": [
+    0.2546081332214245,
+    0.5183723197264103
+   ],
+   "clipped_market": 0,
+   "clipped_base": 0,
+   "median_spread": 0.030000000000000027,
+   "median_quote_age_s": 23100,
+   "market_reliability": [
+    {
+     "lo": 0.0,
+     "hi": 0.1,
+     "n": 49,
+     "mean_p": 0.0476530612244898,
+     "freq": 0.04081632653061224
+    },
+    {
+     "lo": 0.1,
+     "hi": 0.2,
+     "n": 17,
+     "mean_p": 0.14794117647058824,
+     "freq": 0.058823529411764705
+    },
+    {
+     "lo": 0.2,
+     "hi": 0.3,
+     "n": 13,
+     "mean_p": 0.23961538461538462,
+     "freq": 0.07692307692307693
+    },
+    {
+     "lo": 0.3,
+     "hi": 0.4,
+     "n": 9,
+     "mean_p": 0.34833333333333333,
+     "freq": 0.2222222222222222
+    },
+    {
+     "lo": 0.4,
+     "hi": 0.5,
+     "n": 6,
+     "mean_p": 0.44333333333333336,
+     "freq": 0.5
+    },
+    {
+     "lo": 0.5,
+     "hi": 0.6,
+     "n": 11,
+     "mean_p": 0.5336363636363637,
+     "freq": 0.2727272727272727
+    },
+    {
+     "lo": 0.6,
+     "hi": 0.7,
+     "n": 13,
+     "mean_p": 0.6530769230769231,
+     "freq": 0.7692307692307693
+    },
+    {
+     "lo": 0.7,
+     "hi": 0.8,
+     "n": 14,
+     "mean_p": 0.7489285714285714,
+     "freq": 0.8571428571428571
+    },
+    {
+     "lo": 0.8,
+     "hi": 0.9,
+     "n": 13,
+     "mean_p": 0.8503846153846154,
+     "freq": 0.7692307692307693
+    },
+    {
+     "lo": 0.9,
+     "hi": 1.0,
+     "n": 51,
+     "mean_p": 0.9508823529411764,
+     "freq": 0.9607843137254902
+    }
+   ]
+  }
+ }
+}

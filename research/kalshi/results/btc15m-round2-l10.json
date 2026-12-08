@@ -1,0 +1,135 @@
+{
+ "rule": "L10",
+ "out_of_sample": {
+  "markets": 25261,
+  "exclusions": {
+   "candles_missing": 18,
+   "no_candle_at_minute": 141,
+   "one_sided_or_crossed": 67
+  },
+  "all": {
+   "trades": 3908,
+   "days": 271,
+   "hit_rate": 0.9234902763561924,
+   "mean_price": 0.9068149948822928,
+   "mean_fee": 0.005839075811156602,
+   "mean_gross": 0.01667528147389969,
+   "mean_net": 0.01083620566274309,
+   "net_95ci_day_bootstrap": [
+    0.002834547498675144,
+    0.019151555013000518
+   ],
+   "maker_sensitivity_mean_gross_at_mid": 0.023233879222108494
+  },
+  "yes_longshot_buy_no": {
+   "trades": 1878,
+   "days": 268,
+   "hit_rate": 0.9286474973375932,
+   "mean_price": 0.9069105431309905,
+   "mean_fee": 0.005833974739084133,
+   "mean_gross": 0.021736954206602765,
+   "mean_net": 0.015902979467518636,
+   "net_95ci_day_bootstrap": [
+    0.004595844800646552,
+    0.02735612446187128
+   ],
+   "maker_sensitivity_mean_gross_at_mid": 0.028279818956336526
+  },
+  "no_longshot_buy_yes": {
+   "trades": 2030,
+   "days": 270,
+   "hit_rate": 0.9187192118226601,
+   "mean_price": 0.9067266009852216,
+   "mean_fee": 0.005843794931034483,
+   "mean_gross": 0.011992610837438418,
+   "mean_net": 0.006148815906403938,
+   "net_95ci_day_bootstrap": [
+    -0.00522229328674699,
+    0.01743327852376137
+   ],
+   "maker_sensitivity_mean_gross_at_mid": 0.018565763546798026
+  },
+  "first_close": "2025-12-10T22:00:00Z",
+  "last_close": "2026-09-07T23:45:00Z"
+ },
+ "halves": {
+  "split_at_close": "2026-04-27T10:00:00Z",
+  "first": {
+   "trades": 1938,
+   "days": 138,
+   "hit_rate": 0.9251805985552115,
+   "mean_price": 0.9114112487100103,
+   "mean_fee": 0.005568962368421053,
+   "mean_gross": 0.013769349845201237,
+   "mean_net": 0.008200387476780186,
+   "net_95ci_day_bootstrap": [
+    -0.0036533800304413993,
+    0.019440963703506908
+   ],
+   "maker_sensitivity_mean_gross_at_mid": 0.023375386996904023
+  },
+  "second": {
+   "trades": 1970,
+   "days": 134,
+   "hit_rate": 0.9218274111675127,
+   "mean_price": 0.9022934010152285,
+   "mean_fee": 0.006104801624365482,
+   "mean_gross": 0.019534010152284256,
+   "mean_net": 0.013429208527918776,
+   "net_95ci_day_bootstrap": [
+    0.0024867962968832488,
+    0.023985778217171714
+   ],
+   "maker_sensitivity_mean_gross_at_mid": 0.02309467005076142
+  }
+ },
+ "in_sample_round1_window": {
+  "markets": 8536,
+  "exclusions": {
+   "candles_missing": 3
+  },
+  "all": {
+   "trades": 1312,
+   "days": 89,
+   "hit_rate": 0.9237804878048781,
+   "mean_price": 0.903546493902439,
+   "mean_fee": 0.006032124672256098,
+   "mean_gross": 0.020233993902439018,
+   "mean_net": 0.014201869230182924,
+   "net_95ci_day_bootstrap": [
+    -0.0005259698639455818,
+    0.0286349457285276
+   ],
+   "maker_sensitivity_mean_gross_at_mid": 0.023179878048780488
+  },
+  "yes_longshot_buy_no": {
+   "trades": 663,
+   "days": 89,
+   "hit_rate": 0.9276018099547512,
+   "mean_price": 0.902001508295626,
+   "mean_fee": 0.006121444358974359,
+   "mean_gross": 0.02560030165912518,
+   "mean_net": 0.019478857300150827,
+   "net_95ci_day_bootstrap": [
+    0.0007984336671575831,
+    0.03682007697996918
+   ],
+   "maker_sensitivity_mean_gross_at_mid": 0.028608597285067875
+  },
+  "no_longshot_buy_yes": {
+   "trades": 649,
+   "days": 88,
+   "hit_rate": 0.9198767334360555,
+   "mean_price": 0.9051248073959939,
+   "mean_fee": 0.005940878212634823,
+   "mean_gross": 0.014751926040061624,
+   "mean_net": 0.008811047827426805,
+   "net_95ci_day_bootstrap": [
+    -0.011418256656534958,
+    0.027940804881141038
+   ],
+   "maker_sensitivity_mean_gross_at_mid": 0.017634052388289672
+  }
+ },
+ "verdict": "candidate_for_further_work"
+}

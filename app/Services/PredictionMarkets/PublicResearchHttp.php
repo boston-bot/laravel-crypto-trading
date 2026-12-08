@@ -35,6 +35,19 @@ final class PublicResearchHttp
                 $query['cursor'] = $cursor;
             }
         }
+        if (in_array($resource, ['kalshi_btc15m_open', 'kalshi_btc15m_series'], true)) {
+            if ($query !== []) {
+                throw new RuntimeException('Unsupported BTC 15-minute query.');
+            }
+            $query = $resource === 'kalshi_btc15m_open' ? ['series_ticker' => 'KXBTC15M', 'status' => 'open', 'limit' => 20] : [];
+        }
+        if (in_array($resource, ['kalshi_btc15m_market', 'kalshi_btc15m_book'], true)) {
+            $ticker = $query['ticker'] ?? null;
+            if (array_keys($query) !== ['ticker'] || ! is_string($ticker) || ! self::btc15mTicker($ticker)) {
+                throw new RuntimeException('Invalid BTC 15-minute ticker.');
+            }
+            $query = [];
+        }
         if (in_array($resource, ['kalshi_cpi_market', 'kalshi_cpi_event'], true)) {
             $ticker = $query['ticker'] ?? null;
             $pattern = $resource === 'kalshi_cpi_market'
@@ -53,6 +66,10 @@ final class PublicResearchHttp
             'kalshi_books' => 'https://external-api.kalshi.com/trade-api/v2/markets/orderbooks',
             'kalshi_cpi_market' => 'https://external-api.kalshi.com/trade-api/v2/markets/'.$ticker,
             'kalshi_cpi_event' => 'https://external-api.kalshi.com/trade-api/v2/events/'.$ticker,
+            'kalshi_btc15m_open' => 'https://external-api.kalshi.com/trade-api/v2/markets',
+            'kalshi_btc15m_series' => 'https://external-api.kalshi.com/trade-api/v2/series/KXBTC15M',
+            'kalshi_btc15m_market' => 'https://external-api.kalshi.com/trade-api/v2/markets/'.$ticker,
+            'kalshi_btc15m_book' => 'https://external-api.kalshi.com/trade-api/v2/markets/'.$ticker.'/orderbook',
             'bls_cpi' => 'https://api.bls.gov/publicAPI/v2/timeseries/data/CUSR0000SA0',
             default => throw new RuntimeException('Unsupported research resource.'),
         };
@@ -97,5 +114,11 @@ final class PublicResearchHttp
         }
 
         return ['payload' => $payload, 'raw_hash' => hash('sha256', $body), 'retrieved_at' => CarbonImmutable::now('UTC')->format('Y-m-d\TH:i:s.u\Z'), 'source_uri' => $url];
+    }
+
+    /** KXBTC15M-YYMONDDHHMM-MM, e.g. KXBTC15M-26DEC080615-15. */
+    public static function btc15mTicker(string $ticker): bool
+    {
+        return preg_match('/^KXBTC15M-\d{2}(?:JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)\d{6}-\d{2}$/D', $ticker) === 1;
     }
 }
