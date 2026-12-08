@@ -2,7 +2,32 @@
 
 All milestones below are initially **not implemented/verified by this documentation task**. Work in order. A green checkbox requires test evidence, not only code presence. Use [the implementation plan](IMPLEMENTATION-PLAN.md) as the specification.
 
-## Kalshi BTC 15-minute L10 forward paper capture (December 8 UTC, source only)
+## Kalshi BTC 15-minute L10 forward paper capture (December 8 UTC, deployed and capturing)
+
+Owner approved deploying both pending increments. Committed **`a69aeb7`** (branch
+`kalshi-btc15m-l10-paper`, fast-forwarded to `main`) and deployed it to the runtime
+at **14:55 UTC**. Preflight: clean runtime checkout at `927be35`, `postgres` /
+`"mcp_trading"` / `mcp_trading_runtime` / owner `admin`, no pending migration, zero
+queued or reserved jobs, zero blocking execution dispatches, no bounded Artisan
+children. Fresh encrypted backup **`mcp-trading-20261208T140524Z.dump.enc`**
+(**1,849,725,990 bytes**, offsite `copied`); isolated restore drill passed
+**139 tables / 1,110,261 rows**, encrypted columns readable, scratch dropped. (A first
+backup run was interrupted by the owner and discarded; a first drill call failed only
+because `--file` expects a path.) Scheduler launches were disabled for the switch;
+owner-helper pretend review of `000052` and `000053` matched the reviewed source; the
+deploy script applied both as **batch 33**, `/ready` **200**. Verified: four new tables
+in `"mcp_trading"` with `pm_immutable` triggers, runtime table grants, config cache
+restored to **0600** with no owner connection, all **47** prior `_ENABLED` flags
+unchanged with only `KALSHI_BTC15M_PAPER_ENABLED=true` added, `/.env` **403**,
+unauthenticated `/mcp/kalshi` **302**, `schedule:list` shows `kalshi:btc15m-paper run`
+every five minutes, scheduler restored and the live cycle resumed at 14:56. No
+dependency, frontend or order-path change; `000052`'s CPI replay gates stay false.
+
+First rows: the 15:00 market was recorded `missed` (scheduler restart at 14:55:23 was
+277 s before close, outside the 540–600 s window; never back-filled). The 15:15 market
+was read at **15:05:02.23 UTC, 597.765 s before close**: YES bid 0.69 / ask 0.70, mid
+0.695, `no_trade` / `MID_BETWEEN_CUTOFFS`. `report` shows 2 recorded, 0 unrecorded
+slots, `orders_placed` 0, `execution_authorized` false, verdict `not_taken_here`.
 
 - [x] Pre-registered before any capture (11:02 UTC): rule `kalshi_btc15m_l10_v1`,
   540–600 s decision window, displayed-size fills, evaluation date and pass rule.
@@ -14,8 +39,10 @@ All milestones below are initially **not implemented/verified by this documentat
   skip, zero failures** (`phpunit -c phpunit.pgsql.xml --testsuite PostgreSQL`).
   Pint, `composer validate` and `git diff --check` pass.
 - [x] Live read-only decision check at 12:05:03 UTC on real public reads; nothing stored.
-- [ ] Commit, deploy, migrate the runtime database and enable the gate (owner go-ahead).
-- [ ] Evaluation at the later of 60 days and 1,000 settled trades.
+- [x] Commit, deploy, migrate the runtime database and enable the gate (owner go-ahead
+  December 8; evidence above).
+- [ ] Evaluation at the later of 60 days and 1,000 settled trades (not before
+  February 6, 2027): `kalshi:btc15m-paper export`, then `forward_l10_eval.py`.
 
 Default `phpunit` (SQLite) run: 1,388 tests with 5 errors and 8 failures, all in
 `PaperTrading` forward-trial/cohort/audit tests and unguarded integration tests;

@@ -12,8 +12,10 @@ forward paper capture only. Round 3 found no gap between the 15-minute market an
 the hourly KXBTCD ladder (0 of 702 hours with a 1-cent arbitrage), and archived
 GFS/ECMWF forecasts lost to seven city high-temperature markets at both decision
 times (**no edge found**). Forward paper capture of the 10-minute rule from live
-public order books is built and pre-registered (default-off
-`KALSHI_BTC15M_PAPER_ENABLED`, source only, not deployed). No policy or order change. [Pre-registration, results and scripts](KALSHI-HISTORICAL-PRICE-TESTS.md).
+public order books is built, pre-registered, and **deployed and capturing since
+14:55 UTC December 8** in release `a69aeb7` (`KALSHI_BTC15M_PAPER_ENABLED=true` in
+the runtime only; verdict not before the pre-registered evaluation date). No policy
+or order change. [Pre-registration, results and scripts](KALSHI-HISTORICAL-PRICE-TESTS.md).
 
 December 7 Central / December 8 UTC owner amendment: continue **provisional
 prospective research with available information**, retaining original assumptions

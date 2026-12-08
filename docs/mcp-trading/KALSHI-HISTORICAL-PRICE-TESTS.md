@@ -459,3 +459,13 @@ reads public market data only and is off unless `KALSHI_BTC15M_PAPER_ENABLED=tru
   contracts fill entirely at 0.912; the single fill with cent rounding costs 0.008.
   This shows the reads, parsing and arithmetic work. It is not a capture and not
   part of the evaluation sample.
+
+### Deployment and first capture (December 8, 14:55 UTC)
+
+Release `a69aeb7` is deployed with migration `000053` (batch 33) and
+`KALSHI_BTC15M_PAPER_ENABLED=true` in the runtime only. The evaluation sample starts
+with the 15:00 UTC market, recorded `missed` because the scheduler restarted 277 s
+before its close. The first in-window read was the 15:15 market at 15:05:02.23 UTC
+(597.765 s before close): YES 0.69 / 0.70, mid 0.695, `no_trade`. The rule, window
+and evaluation date above are fixed for the whole capture; deployment and
+verification evidence is in the development checklist.
