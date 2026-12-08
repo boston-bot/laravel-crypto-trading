@@ -48,3 +48,31 @@ invoke a dispatcher as a verification step.
 Rollback is deployment of the previous committed revision. The changed broker
 contract will again block reads; rollback does not clear an incident or alter
 owner controls. Actual deployed results are appended after verification.
+
+## Observed deployment
+
+Deployed **517eb0b** December 4. The first deployment invocation could not find
+npm; the existing Herd Node v24.22.1 bin directory was added to that process's
+PATH and the normal deployment script completed. No dependencies or system
+configuration were changed. Build, database doctor, migration check (none
+pending), worker/FPM refresh and HTTP `/ready` passed.
+
+At 16:03:39 UTC read-only app discovery reported `connected`. A fresh SPY quote
+read was complete and the account sync completed at 16:03:44 UTC. Existing
+automation v10 remained ON under unchanged policy v5, no automatic reason,
+no blocking dispatch, buys unpaused, emergency stop off, valid recovery fence.
+No dispatcher was invoked manually.
+
+Paper continuation review **3** verified all **3,079** existing journal steps;
+book versions/fingerprints were identical before/after and source/policy
+`blocked_reason` is null. The independent study retains its pre-existing
+`ALLE: unsupported_corporate_action` action block in both books (accounting
+block is null). This explains its separate critical health status; this repair
+does not invent a corporate-action adjustment or remove its recorded block.
+Decision **603** records the owner's request, diagnosis, repair and verification
+separately from future investment decisions.
+
+The ordinary scheduler started cycle **1064** at 16:06:05 UTC and completed it
+at **16:08:30 UTC (10:08:30 Central)**, with **41 evaluated, zero submission
+attempts, no failure reason**. Automatic-trading health changed to OK. This
+verifies resumed ordinary operation, not a live fill or strategy performance.
