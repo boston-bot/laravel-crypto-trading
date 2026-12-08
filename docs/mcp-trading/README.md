@@ -1,5 +1,46 @@
 # MCP trading application: start here
 
+December 7 Central / December 8 UTC owner amendment: continue **provisional
+prospective research with available information**, retaining original assumptions
+and appending later reviews. Implemented default-off manual registration/capture/
+retrospective records using existing immutable journals; first native observation
+saved with fresh BLS evidence and an explicitly stale stored quote. No current cost
+estimate, paper admission, order or persistent activation. External qualification
+remains open and no longer blocks this observational cohort.
+[Policy, native records and operation](PREDICTION-PROSPECTIVE-RESEARCH.md).
+
+December 7 Central / December 8 UTC qualification check: BLS **403**, fee PDF
+**429**; current CPI terms re-fetched **200** with the same retained hash. The
+sampled market still has differing shutdown language. Fresh stored monitoring
+contains no fills/settlements in its supported scope; owner has no provider
+confirmation yet. No qualification, rollout or permission change.
+[Exact evidence, blockers and ready-to-send questions](PHASE-D-QUALIFICATION-2026-12-08.md).
+
+December 7 Phase D v3 source: immutable grouped uncertainty and prespecified
+forecast stress reports after frozen development/holdout results. Related release
+contracts share one group; missing evidence abstains; execution-cost stresses stay
+unavailable. No new migration, gate or deployment; no model/paper promotion.
+[Method, fixture findings and verification](PREDICTION-ROBUSTNESS.md).
+
+December 7 Phase D scoring v2: deterministic decimal log loss, a frozen
+calibration-split histogram fit, and same-event validation/holdout comparisons.
+Default-off fixture research; old results retained. Larger synthetic fixture fits
+but scores slightly worse after calibration. No new migration or deployment;
+real-data qualification and paper admission remain open.
+[Method, fixture results and verification](PREDICTION-FORECAST-CALIBRATION.md).
+
+December 7 Phase D CPI source: default-off official archive candidate collection,
+exact-byte retention and strict headline parsing with actual retrieval times.
+No new migration or deployment. Native BLS read returns **403**; original release
+and historical availability remain unqualified, with no replay/entry promotion.
+[Source review, behavior and verification](PREDICTION-CPI-RELEASE-ARCHIVE.md).
+
+December 7 Phase D source: default-off synthetic CPI release-vintage replay,
+frozen manifests, chronological development/holdout scoring and descriptive Brier/
+reliability reports. Additive `000052`, not deployed. Phase D remains partial;
+actual fees/settlement and real-market paper qualification remain open.
+[Behavior, fixture results and remaining gates](PREDICTION-MARKETS-PHASE-D.md).
+
 December 7, **15:44 UTC**: account fee context **`8012a6f`** plus native optional-field
 correction **`927be35`** deployed; migration `000051` batch **32**. Encrypted backup/
 restore, readiness/privacy and native prepared context 1/readback passed. All 57

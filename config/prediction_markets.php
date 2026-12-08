@@ -3,6 +3,9 @@
 return [
     'enabled' => env('PREDICTION_MARKETS_ENABLED', false),
     'paper_enabled' => env('PREDICTION_MARKETS_PAPER_ENABLED', false),
+    'historical_replay_enabled' => env('PREDICTION_MARKETS_HISTORICAL_REPLAY_ENABLED', false),
+    'prospective_research_enabled' => env('PREDICTION_MARKETS_PROSPECTIVE_RESEARCH_ENABLED', false),
+    'cpi_release_archives_enabled' => env('PREDICTION_MARKETS_CPI_RELEASE_ARCHIVES_ENABLED', false),
     'market_observations_enabled' => env('PREDICTION_MARKETS_OBSERVATIONS_ENABLED', false),
     'documents_enabled' => env('PREDICTION_MARKETS_DOCUMENTS_ENABLED', false),
     'fee_changes_enabled' => env('PREDICTION_MARKETS_FEE_CHANGES_ENABLED', false),

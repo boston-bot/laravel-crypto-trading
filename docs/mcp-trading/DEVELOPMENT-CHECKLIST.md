@@ -2,6 +2,169 @@
 
 All milestones below are initially **not implemented/verified by this documentation task**. Work in order. A green checkbox requires test evidence, not only code presence. Use [the implementation plan](IMPLEMENTATION-PLAN.md) as the specification.
 
+## Phase D provisional prospective cohort (December 7 Central / December 8 UTC)
+
+- [x] Owner elects to continue using available information and append later reviews;
+  encrypted connection-scoped choice **4**, exact source timestamp unknown.
+- [x] Default-off manual study registration freezes method and cost assumptions;
+  actual-time forecast/abstention captures retain source packets and fingerprints.
+- [x] Encrypted retrospective reviews bind original capture and preserve its bytes;
+  stale/missing inputs stay explicit, qualifications false, no orders or P&L.
+- [x] First native study/capture saved, **02:57:36 / 02:57:37 UTC**. Fresh BLS read;
+  public market refresh rejected, stored quote stale, economics null. No runtime
+  deployment, migration, scheduler or persistent gate change; all gates remain off.
+- [x] SQLite focused **14 / 59** and PostgreSQL concurrent persistence **1 / 31** pass.
+- [ ] Actual outcome collection, separately versioned retrospective comparison and
+  scoring of the prospective cohort when evidence arrives; no invented labels.
+
+Full guarded PostgreSQL suite **1,377 tests / 9,059 assertions, two skips, no
+failures** passes (256 MiB limit; 131 MiB observed). Composer validation, focused
+Pint and diff checks pass. The earlier console failure is clear. No frontend assets
+changed. No new migration; earlier replay `000052` is still source/test only. Next: actual-time cohort observations and later
+appended reviews, continuing without waiting for external qualification.
+[Owner policy, commands, exact native records](PREDICTION-PROSPECTIVE-RESEARCH.md).
+
+## Phase D external qualification recheck (December 7 Central / December 8 UTC)
+
+- [x] Fresh public checks: BLS archive **403**, fee PDF **429**, CPI terms **200**
+  matching retained SHA-256, sampled market **200** with differing shutdown text.
+- [x] Verified-runtime read-only inspection and payload integrity: existing run
+  **318**, completed **00:15:10 UTC**, contains zero fills/settlements within its
+  explicitly incomplete historical scope. No broker request or runtime write.
+- [x] Owner confirms no provider clarification yet; exact questions prepared,
+  not sent. Current normalization's missing liquidity/carry evidence recorded.
+- [ ] Original-release provenance/availability, governing amendment/rulebook and
+  account-fee clarification, sufficient actual fills for fee replay. Gates stay open.
+
+Focused guarded PostgreSQL **36 tests / 194 assertions pass**, fake clients;
+Composer validation and inspection-script syntax pass. Documentation/evidence
+only; prior full **1,362 / 8,969, two skips** remains unchanged, not rerun. No new
+migration, deployment, flags, credentials, policy, order or public message.
+[Evidence and exact external inputs needed](PHASE-D-QUALIFICATION-2026-12-08.md).
+
+## Phase D grouped uncertainty and stress reporting (December 7, source only)
+
+- [x] Paired release-month groups, equal within-group contract weights, decimal
+  differences, 256 deterministic draws and one-/three-month calendar blocks;
+  sparse bounds null, dependence/coverage/effective sample unknown.
+- [x] Fixed post-fit source delay/outage and +/-10pp bias scenarios retain labels
+  and calibration, with all-event coverage and same-event baseline deltas.
+- [x] Fee/spread/depth/execution-latency stresses remain explicitly unavailable;
+  no invented economics, model selection or acceptance from synthetic results.
+- [x] V3 registration pins plan/method; explicit `robustness` needs both saved
+  phases, source bindings, fresh authorization/gates and an immutable third row.
+  Dry-run, restart, old-history review and three-worker convergence pass.
+- [ ] Qualified original-release history/availability, real uncertainty and
+  independence validation, and actual fee/settlement/execution economics.
+
+Focused PostgreSQL **418 / 2,118**, one SQLite-only fixture skip; SQLite
+prediction/unit **412 / 2,009 pass**. Composer validation/platform, Pint and
+whitespace pass. Full PostgreSQL **1,362 tests / 8,969 assertions, two skips,
+zero failures/errors**, using
+`php -d memory_limit=256M vendor/bin/phpunit -c phpunit.pgsql.xml --stop-on-error`
+against the guarded test database. A sandbox socket denial was resolved by the approved dedicated
+test-database rerun. No new migration/backfill, runtime deployment/gate, provider/
+model, account/policy or order change; earlier pending `000052` stays separate.
+[Methodology, fixture findings, commands and next gates](PREDICTION-ROBUSTNESS.md).
+
+## Phase D log loss and frozen calibration (December 7, source only)
+
+- [x] Decimal natural-log loss with versioned numerical-only clipping, explicit
+  clipping counts, independent 80-place reference vectors and null empty scores.
+- [x] Fixed histogram fitted only on calibration examples/labels known before
+  validation, exact smoothing, sparse-bin/sample abstention and retained exclusions.
+- [x] Frozen artifact/source hash, training provenance, separate raw/calibrated
+  forecasts and matched-event validation/holdout metrics with full coverage.
+- [x] V2 manifests freeze methodology; original small fixture retained, larger
+  invented fixture exercises a fit. Calibration is slightly worse on both held-out
+  partitions, with no retuning or acceptance. No trade/P&L conclusion.
+- [x] Persisted-development artifact reused at holdout, v1 completed history
+  preserved, cross-manifest/fixture changes rejected; three-worker fit convergence.
+- [ ] Qualified real history/availability and accepted calibration/independence.
+  Next independent work: event-grouped uncertainty and prespecified stress studies.
+
+Focused PostgreSQL **399 tests / 1,900 assertions**, one SQLite-only fixture skip;
+SQLite prediction/unit **393 / 1,793 pass**. Composer validation/platform, targeted
+Pint and whitespace pass. Full PostgreSQL **1,343 tests / 8,751 assertions, two
+skips, zero failures/errors**, using
+`php -d memory_limit=256M vendor/bin/phpunit -c phpunit.pgsql.xml --stop-on-error`
+against the guarded test database. No deprecations remain. No new migration/backfill, runtime deployment/flag,
+account/policy, provider/model, paper or live order change. Pending `000052` stays
+separate. [Methodology, fixture findings and commands](PREDICTION-FORECAST-CALIBRATION.md).
+
+## Phase D official CPI release source (December 7, source only)
+
+- [x] Official BLS archive/revision/copyright review; bounded fixed-route manual
+  collector and strict exact-value/date/weekday/Eastern-time headline parser.
+- [x] Existing immutable document/read journals retain exact bytes, fresh receipt
+  times, original claims/rejections and content versions; atomic packet publish,
+  scoping, interruption/deduplication and three-process concurrency checks pass.
+- [x] Source-declared embargo separated from actual retrieval availability;
+  historical availability stays null, vintage stays candidate, all replay/paper/
+  execution qualification stays false. New default-off archive gate, CLI/dry run.
+- [ ] Successful native exact-byte acquisition and parsing: direct BLS request
+  returned **403 at 19:57:39 UTC**, December 7. Research-browser content is not a
+  substitute native archive. Original bytes/corrections and historical delivery
+  remain unqualified; no candidate is admitted into the fixture replay dataset.
+
+Focused PostgreSQL **363 / 1,705**, one SQLite-only fixture skip; new SQLite
+unit/feature **52 / 196 pass**; broader SQLite prediction/unit **357 / 1,601 pass**.
+Full PostgreSQL **1,307 tests / 8,556 assertions, two skips, zero failures/errors**,
+using `php -d memory_limit=256M vendor/bin/phpunit -c phpunit.pgsql.xml --stop-on-error`
+against the guarded test database. Composer validation/platform, targeted Pint and
+whitespace pass. No new migration/backfill, runtime deployment/configuration,
+broker/model call, policy or order change. Previous pending `000052` is separate.
+[Source review, exact native blocker, commands and next work](PREDICTION-CPI-RELEASE-ARCHIVE.md).
+
+## Phase D historical evaluation foundation (December 7, source only)
+
+- [x] Bounded synthetic initial/revision archive, availability cutoffs, exact
+  values, target/revision exclusion and chronological event-grouped splits.
+- [x] Shared CPI baseline frequency arithmetic, fixed initial-release methodology,
+  missing/latest/insufficient-evidence abstention, deterministic frozen replay.
+- [x] Actual-time operator-scoped manifest registration with exact archive bytes,
+  source/method/PHP/lockfile hashes; separate development/holdout actions, dry runs,
+  offline integrity review and one result per phase. New gate defaults off.
+- [x] Additive immutable `000052` with no backfill; PostgreSQL schema/trigger/
+  forward-only and three-process concurrency checks pass. No runtime migration.
+- [x] Exact Brier/reliability, matched-cohort 0.5 benchmark, explicit unknown
+  independent count/empty scores, and synthetic delayed/missing/revision stress cases.
+- [ ] Verified original-release archive and authoritative availability, historical
+  rules/outcomes, executable quotes/depth, actual fees and settlement applicability.
+- [ ] Fitted chronological calibration, sufficient independent events, log loss,
+  grouped uncertainty and broader sensitivity studies. Phase D stays partial.
+
+Focused PostgreSQL **308 tests / 1,456 assertions**, one SQLite-only fixture skip;
+SQLite prediction/unit **305 / 1,405 pass**. Composer validation and targeted Pint
+pass. Full PostgreSQL **1,254 tests / 8,334 assertions, two skips, zero failures
+or errors** with `php -d memory_limit=256M vendor/bin/phpunit -c phpunit.pgsql.xml --stop-on-error`.
+Composer platform and whitespace checks pass. A sandboxed PostgreSQL attempt could not access the socket; the approved
+rerun passed against the guarded test database. No dependency/frontend change,
+provider/model call, deployment, runtime flag, policy, paper or live order change.
+[Behavior, fixture results, operation and limitations](PREDICTION-MARKETS-PHASE-D.md).
+
+## Console regression repair (December 7, source only)
+
+- [x] Reproduced the existing console failure: the decision-history form exposed
+  `mcp.live.decision`, omitted from the test's explicit reviewed-action allowlist.
+  Reviewed the existing authenticated, account-scoped, throttled POST handler and
+  CSRF/confirmation tests; added that route to the allowlist and required it to
+  remain reachable. The test still rejects unreviewed forms and missing CSRF tokens.
+- [x] Focused console/decision-history checks pass on PostgreSQL and SQLite:
+  **9 tests / 251 assertions** on each; Composer validation, targeted Pint pass.
+- [x] Full PostgreSQL regression: **1,222 tests / 8,215 assertions, two skips,
+  zero failures/errors**, using
+  `php -d memory_limit=256M vendor/bin/phpunit -c phpunit.pgsql.xml --stop-on-error`
+  against the guarded test database. The first sandboxed attempt could not access
+  the PostgreSQL socket; the approved rerun passed. Whitespace checks pass.
+
+No application behavior, migration, dependency, runtime gate or deployment change.
+Actual paid-fee replay remains blocked by absent matching fills and missing retained
+liquidity/accumulator evidence; governing CPI terms/amendment applicability remains
+unresolved. Neither is fixed by changing tests. Next independent work is Phase D
+vintage-safe evidence/fixture replay; real-market paper admission remains blocked.
+[Source evidence and outstanding clarification questions](KALSHI-ACCOUNT-FEE-CONTEXT.md).
+
 ## Prepared account fee context (December 7)
 
 - [x] Owner direct-account confirmation recorded in encrypted decision history (#3),

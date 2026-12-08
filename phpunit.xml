@@ -21,6 +21,9 @@
         </include>
     </source>
     <php>
+        <env name="PREDICTION_MARKETS_PROSPECTIVE_RESEARCH_ENABLED" value="(false)" force="true"/>
+        <env name="PREDICTION_MARKETS_CPI_RELEASE_ARCHIVES_ENABLED" value="(false)" force="true"/>
+        <env name="PREDICTION_MARKETS_HISTORICAL_REPLAY_ENABLED" value="(false)" force="true"/>
         <env name="KALSHI_SCHEDULED_READS_ENABLED" value="(false)" force="true"/>
         <env name="KALSHI_HISTORY_READS_ENABLED" value="(false)" force="true"/>
         <env name="KALSHI_ACCOUNT_READS_ENABLED" value="(false)" force="true"/>

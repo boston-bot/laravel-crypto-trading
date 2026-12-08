@@ -1,5 +1,47 @@
 # End-to-end implementation plan
 
+December 7 Central / December 8 UTC owner amendment: continue **provisional
+prospective research with available information**, retaining original assumptions
+and appending later reviews. Implemented default-off manual registration/capture/
+retrospective records using existing immutable journals; first native observation
+saved with fresh BLS evidence and an explicitly stale stored quote. No current cost
+estimate, paper admission, order or persistent activation. External qualification
+remains open and no longer blocks this observational cohort.
+[Policy, native records and operation](PREDICTION-PROSPECTIVE-RESEARCH.md).
+
+December 7 Central / December 8 UTC: real-data qualification rechecked read-only.
+BLS archive 403 and fee-PDF 429 persist; current CPI PDF bytes match retained
+evidence, but governing applicability conflicts remain. Stored run 318 has no
+fills/settlements in its supported scope, and provider clarification is absent.
+External evidence is the next gate; no code or runtime activation in this review.
+[Findings and required inputs](PHASE-D-QUALIFICATION-2026-12-08.md).
+
+December 7 Phase D robustness source: v3 freezes calendar-block uncertainty and
+four forecast stresses at registration, reusing saved calibration and baseline
+results. A manual third immutable result records assumptions, coverage, paired
+intervals and unavailable execution stresses. No new migration or rollout;
+qualified real history/economics remain open. [Behavior and findings](PREDICTION-ROBUSTNESS.md).
+
+December 7 Phase D scoring/calibration source: replay v2 adds decimal natural-log
+loss and a fixed histogram fitted only before validation from available calibration
+labels. Explicit holdout reuses the persisted artifact; reports compare matched
+cohorts and retain missing coverage. No new migration, gate or deployment; real
+qualification stays open. [Behavior, results and limits](PREDICTION-FORECAST-CALIBRATION.md).
+
+December 7 Phase D archive source: bounded official BLS release reads, immutable
+exact-byte candidates and strict headline/source-time extraction. Separate
+default-off gate; no new migration or runtime deployment. Native access is blocked
+by 403, so original release and historical availability qualification remain open;
+candidate records cannot enter replay or paper orders.
+[Source evidence, operation and next work](PREDICTION-CPI-RELEASE-ARCHIVE.md).
+
+December 7 Phase D source foundation: synthetic initial-release archive, frozen
+operator-scoped experiments, chronological replay and exact Brier/reliability
+scoring against a fixed 0.5 benchmark. Default-off manual fixture path, additive
+`000052`, not deployed; no account/entry change. Phase D remains partial pending
+qualified historical evidence and broader validation.
+[Implementation, fixture results and next gates](PREDICTION-MARKETS-PHASE-D.md).
+
 December 7, **15:44 UTC**: fee-context source `8012a6f` and optional-event-field fix
 `927be35` deployed, `000051` batch 32, verified encrypted backup/restores and native
 prepared-only context 1. All 57 prior flags/environment preserved; new gate off.

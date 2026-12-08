@@ -1,5 +1,14 @@
 # Prediction market research — Phase A
 
+December 7 Central / December 8 UTC owner amendment: continue **provisional
+prospective research with available information**, retaining original assumptions
+and appending later reviews. Implemented default-off manual registration/capture/
+retrospective records using existing immutable journals; first native observation
+saved with fresh BLS evidence and an explicitly stale stored quote. No current cost
+estimate, paper admission, order or persistent activation. External qualification
+remains open and no longer blocks this observational cohort.
+[Policy, native records and operation](PREDICTION-PROSPECTIVE-RESEARCH.md).
+
 December 6, 2026. Source implementation only; not deployed or enabled.
 The owner supplied [the original specification](../../PREDICTION_MARKET_ENGINE.md).
 Repository instructions govern implementation. This page records the Phase A
@@ -140,6 +149,13 @@ history triggers and is the authoritative persistence target.
 - [x] C fixture-only accounting: see [Phase C](PREDICTION-MARKETS-PHASE-C.md);
   no real-market simulated entries or official provider settlement enabled.
 - [ ] D: point-in-time replay, calibration, benchmarks and experiment manifests.
+  [Phase D foundation](PREDICTION-MARKETS-PHASE-D.md) now implements synthetic
+  release-vintage replay, frozen manifests and descriptive scoring only; qualified
+  real history and calibration acceptance remain open.
+  [V2 scoring/calibration](PREDICTION-FORECAST-CALIBRATION.md) adds numerical log
+  loss and frozen synthetic calibration; it does not close those real-data gates.
+  [V3 robustness](PREDICTION-ROBUSTNESS.md) adds grouped uncertainty/stress mechanics
+  while retaining those qualification limits.
 - [ ] E: review actual research evidence, operational acceptance and handoff.
 
 Specification adjustments: four foundation tables rather than prematurely creating
