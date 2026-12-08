@@ -22,7 +22,7 @@ final class LivePolicies
     public const CONTRACT = 'live_execution_policy_v2';
 
     public const FIELDS = ['sleeve_capital', 'max_order_notional', 'risk_per_trade_pct', 'max_position_pct', 'max_open_positions',
-        'daily_loss_pause_pct', 'max_orders_per_session', 'order_type', 'allow_fractional', 'slippage_bps', 'limit_offset_bps', 'quote_max_age_seconds', 'require_broker_approval'];
+        'daily_loss_pause_pct', 'max_orders_per_session', 'order_type', 'allow_fractional', 'slippage_bps', 'limit_offset_bps', 'quote_max_age_seconds', 'require_broker_approval', 'market_entry_mode'];
 
     public static function current(string $scope): ?ExecutionPolicy
     {
@@ -38,14 +38,18 @@ final class LivePolicies
 
     public function apply(McpConnection $connection, int $actor, int $base, string $request, array $input): ExecutionPolicy
     {
-        abort_unless(count($input) === count(self::FIELDS) && array_diff(self::FIELDS, array_keys($input)) === [], 422, 'Every live setting must be supplied explicitly.');
+        // Existing policies/forms without the new selector retain strict behavior and their original payload/fingerprint.
+        abort_unless(array_diff(array_diff(self::FIELDS, ['market_entry_mode']), array_keys($input)) === [] &&
+            array_diff(array_keys($input), self::FIELDS) === [], 422, 'Every live setting must be supplied explicitly.');
         $money = ['required', 'string', 'regex:/^\d{1,9}(?:\.\d{1,2})?$/D'];
         $rate = ['required', 'string', 'regex:/^\d{1,3}(?:\.\d{1,8})?$/D'];
         $payload = Validator::make($input + ['request' => $request, 'base' => $base], ['sleeve_capital' => $money, 'max_order_notional' => $money,
             'risk_per_trade_pct' => $rate, 'max_position_pct' => $rate, 'daily_loss_pause_pct' => $rate, 'slippage_bps' => $rate, 'limit_offset_bps' => $rate,
-            'max_open_positions' => ['required', 'integer', 'min:1', 'max:8'], 'max_orders_per_session' => ['required', 'integer', 'min:1', 'max:20'],
+            'max_open_positions' => ['required', 'integer', 'min:1', 'max:12'], 'max_orders_per_session' => ['required', 'integer', 'min:1', 'max:20'],
             'quote_max_age_seconds' => ['required', 'integer', 'min:1', 'max:60'], 'order_type' => ['required', 'in:market,limit'],
-            'allow_fractional' => ['present'], 'require_broker_approval' => ['present'], 'request' => ['required', 'uuid'], 'base' => ['integer', 'min:0']])->validate();
+            'allow_fractional' => ['present'], 'require_broker_approval' => ['present'],
+            'market_entry_mode' => ['sometimes', 'required', 'in:'.MarketEntryPolicy::STRICT.','.MarketEntryPolicy::PILOT],
+            'request' => ['required', 'uuid'], 'base' => ['integer', 'min:0']])->validate();
         unset($payload['request'], $payload['base']);
         abort_unless(is_bool($payload['allow_fractional']), 422, 'Fractional shares must be true or false.');
         // The owner's expectation of Robinhood's own approval setting; a broker setting that differs denies every claim.

@@ -17,6 +17,7 @@ use App\Services\Execution\ExecutionControls;
 use App\Services\Execution\ExecutionJournal;
 use App\Services\Monitoring\AccountScope;
 use App\Services\Monitoring\MarketCalendar;
+use App\Services\PaperTrading\Experiments\ForwardPaperTrials;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -27,10 +28,15 @@ final class OperationsHealth
 
     public function __construct(private DiskSpace $disk, private MarketCalendar $calendar, private NtfyNotifier $ntfy, private HeartbeatPing $heartbeat, private CryptoMarketData $cryptoData) {}
 
+    private function queues(): array
+    {
+        return self::QUEUES + (config('strategy_experiments.forward_paper_enabled') ? ['forward-paper' => 'mcp_forward_paper'] : []);
+    }
+
     /** Queues one probe per queue unless one is still waiting; a probe left unprocessed means its worker is down. */
     public function probeQueues(): void
     {
-        foreach (self::QUEUES as $queue => $connection) {
+        foreach ($this->queues() as $queue => $connection) {
             DB::transaction(function () use ($queue, $connection): void {
                 // Create the lock target before claiming, including the first tick on a new installation.
                 ComponentStatus::firstOrCreate(['component' => 'probe:'.$queue], ['status' => 'idle', 'detail' => [], 'observed_at' => now()]);
@@ -55,7 +61,7 @@ final class OperationsHealth
         $tick = ComponentStatus::where('component', 'scheduler')->first();
         $checks['scheduler'] = ['status' => $tick && $tick->observed_at->gt(now()->subMinutes($t['scheduler_stale_minutes'])) ? 'ok' : 'critical',
             'detail' => ['last_tick' => $tick?->observed_at->toIso8601String()]];
-        foreach (self::QUEUES as $queue => $connection) {
+        foreach ($this->queues() as $queue => $connection) {
             $sent = ComponentStatus::where('component', 'probe:'.$queue)->first();
             $done = ComponentStatus::where('component', 'queue:'.$queue)->first();
             $stalled = $sent && ($sent->detail['probe_id'] ?? null) !== null && ($done?->detail['probe_id'] ?? null) !== $sent->detail['probe_id'] && $sent->observed_at->lt(now()->subMinutes($t['queue_stall_minutes']));
@@ -68,6 +74,9 @@ final class OperationsHealth
         $checks['failed_jobs'] = ['status' => $failed > 0 ? 'warning' : 'ok', 'detail' => ['last_24h' => $failed]];
         $checks['data_age'] = $this->dataAge();
         $checks['automatic_trading'] = $this->automaticHealth();
+        if (config('strategy_experiments.forward_paper_enabled')) {
+            $checks['forward_paper'] = app(ForwardPaperTrials::class)->health();
+        }
         $checks['crypto_data'] = $this->cryptoData->health();
         $checks['crypto_paper'] = $this->cryptoPaper();
         $free = $this->disk->freeBytes(storage_path());

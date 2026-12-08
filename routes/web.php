@@ -11,6 +11,8 @@ use App\Http\Controllers\OperationsSetupController;
 use App\Http\Controllers\OperatorActionController;
 use App\Http\Controllers\PaperDashboardController;
 use App\Http\Controllers\PaperExecutionController;
+use App\Http\Controllers\PredictionMarketController;
+use App\Http\Controllers\PredictionPaperController;
 use App\Http\Controllers\ReadinessController;
 use App\Http\Controllers\ResearchController;
 use App\Http\Middleware\FinancialAccess;
@@ -39,6 +41,9 @@ Route::prefix('mcp/robinhood')->middleware([McpResponsePrivacy::class, 'auth', F
 });
 
 Route::prefix('mcp')->middleware([McpResponsePrivacy::class, 'auth', FinancialAccess::class.':operate-finances'])->group(function (): void {
+    Route::get('/prediction-paper/{account}', PredictionPaperController::class)->whereNumber('account')->name('mcp.prediction-paper');
+    Route::get('/kalshi', \App\Http\Controllers\KalshiMonitoringController::class)->name('mcp.kalshi');
+    Route::get('/prediction-markets', PredictionMarketController::class)->name('mcp.prediction-markets');
     Route::get('/paper', PaperDashboardController::class)->name('mcp.paper');
     Route::get('/paper/crypto', CryptoPaperDashboardController::class)->name('mcp.paper.crypto');
     Route::get('/experiments', [ExperimentController::class, 'index'])->name('mcp.experiments.index');
@@ -56,6 +61,7 @@ Route::prefix('mcp')->middleware([McpResponsePrivacy::class, 'auth', FinancialAc
     Route::post('/control/versions/{version}/restore', [ControlCenterController::class, 'restore'])->whereNumber('version')->middleware('throttle:10,1')->name('mcp.control.restore');
     Route::post('/control/versions/{version}/apply-paper', [ControlCenterController::class, 'apply'])->whereNumber('version')->middleware('throttle:10,1')->name('mcp.control.apply');
     Route::post('/control/live/policy', [LiveExecutionController::class, 'policy'])->middleware('throttle:10,1')->name('mcp.live.policy');
+    Route::post('/control/live/decision', [LiveExecutionController::class, 'decision'])->middleware('throttle:30,1')->name('mcp.live.decision');
     Route::post('/control/live/automatic/start', [LiveExecutionController::class, 'startAutomatic'])->middleware('throttle:10,1')->name('mcp.live.automatic.start');
     // A stop must remain available even after the start endpoint's throttle has been exhausted.
     Route::post('/control/live/automatic/stop', [LiveExecutionController::class, 'stopAutomatic'])->name('mcp.live.automatic.stop');

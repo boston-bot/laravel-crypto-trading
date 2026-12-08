@@ -42,6 +42,9 @@ final class AutomaticTrading
         if (! $state?->enabled || ($expectedId !== null && $state->id !== $expectedId)) {
             return 'automatic_trading_off_or_changed';
         }
+        if ($c->status === 'schema_changed') {
+            return 'broker_api_contract_changed';
+        }
         if ($c->status !== 'connected' || $c->account_role !== 'agentic_monitoring' || $state->mcp_connection_id !== $c->id || $state->auth_generation !== $c->auth_generation ||
             $state->policy_fingerprint !== LivePolicies::current($scope)?->fingerprint) {
             return 'automatic_authorization_or_policy_changed';

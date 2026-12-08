@@ -1,0 +1,70 @@
+[
+  {
+    "origin": "synthetic_fixture",
+    "scenario": "synthetic_cpi_1",
+    "source_at": "2026-12-06T18:00:01Z",
+    "retrieved_at": "2026-12-06T18:00:01Z",
+    "yes": {
+      "bids": [
+        [
+          "0.53",
+          "100"
+        ]
+      ],
+      "asks": [
+        [
+          "0.54",
+          "1"
+        ]
+      ]
+    },
+    "no": {
+      "bids": [
+        [
+          "0.05",
+          "100"
+        ]
+      ],
+      "asks": [
+        [
+          "0.10",
+          "1"
+        ]
+      ]
+    }
+  },
+  {
+    "origin": "synthetic_fixture",
+    "scenario": "synthetic_cpi_1",
+    "source_at": "2026-12-06T18:00:02Z",
+    "retrieved_at": "2026-12-06T18:00:02Z",
+    "yes": {
+      "bids": [
+        [
+          "0.53",
+          "100"
+        ]
+      ],
+      "asks": [
+        [
+          "0.55",
+          "1"
+        ]
+      ]
+    },
+    "no": {
+      "bids": [
+        [
+          "0.05",
+          "100"
+        ]
+      ],
+      "asks": [
+        [
+          "0.10",
+          "1"
+        ]
+      ]
+    }
+  }
+]

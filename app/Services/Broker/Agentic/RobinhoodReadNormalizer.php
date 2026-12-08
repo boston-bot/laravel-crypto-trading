@@ -176,6 +176,9 @@ final class RobinhoodReadNormalizer
             throw new ReadFailure(ReadError::Incomplete);
         }
         $quote = $row['quote'];
+        if (! is_string($row['symbol'] ?? null) || $row['symbol'] !== ($quote['symbol'] ?? null)) {
+            throw new ReadFailure(ReadError::Malformed);
+        }
 
         return ['symbol' => $quote['symbol'] ?? null, 'bid' => $quote['bid_price'] ?? null,
             'ask' => $quote['ask_price'] ?? null, 'last' => $quote['last_trade_price'] ?? null,

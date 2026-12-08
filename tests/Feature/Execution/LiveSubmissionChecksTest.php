@@ -19,6 +19,7 @@ use App\Services\Execution\LivePolicies;
 use App\Services\Execution\SubmissionChecks;
 use App\Services\Monitoring\AccountScope;
 use App\Services\Monitoring\IncidentRecorder;
+use App\Services\PaperTrading\PortfolioEntryLimits;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
@@ -82,9 +83,10 @@ class LiveSubmissionChecksTest extends TestCase
         [$c, , $policy] = $this->ready();
         $policies = app(LivePolicies::class);
         foreach ([['risk_per_trade_pct' => '1.1'], ['max_position_pct' => '21'], ['max_position_pct' => '0'], ['daily_loss_pause_pct' => '11'],
-            ['max_open_positions' => 9], ['max_orders_per_session' => 0], ['quote_max_age_seconds' => 61], ['sleeve_capital' => 1000],
+            ['max_open_positions' => 13], ['max_orders_per_session' => 0], ['quote_max_age_seconds' => 61], ['sleeve_capital' => 1000],
             ['sleeve_capital' => '1e3'], ['max_order_notional' => '1000.01'], ['order_type' => 'limit'], ['slippage_bps' => '4.99'],
-            ['allow_fractional' => 'yes'], ['order_type' => 'stop', 'allow_fractional' => false], ['require_broker_approval' => '1']] as $patch) {
+            ['allow_fractional' => 'yes'], ['order_type' => 'stop', 'allow_fractional' => false], ['require_broker_approval' => '1'],
+            ['market_entry_mode' => 'unfiltered'], ['market_entry_mode' => null]] as $patch) {
             $this->refused(fn () => $policies->apply($c, $c->user_id, 1, (string) Str::uuid(), $patch + self::POLICY));
         }
         $this->refused(fn () => $policies->apply($c, $c->user_id, 1, (string) Str::uuid(), array_diff_key(self::POLICY, ['max_order_notional' => 1])));
@@ -101,6 +103,16 @@ class LiveSubmissionChecksTest extends TestCase
         $this->assertFalse(config('mcp.brokerage_writes_enabled'));
         $this->expectException(\LogicException::class);
         $limit->update(['version' => 9]);
+    }
+
+    public function test_owner_can_apply_twelve_positions_but_a_thirteenth_holding_is_blocked(): void
+    {
+        [$c] = $this->ready();
+        $policy = app(LivePolicies::class)->apply($c, $c->user_id, 1, (string) Str::uuid(), ['max_open_positions' => 12] + self::POLICY);
+        $this->assertSame(12, $policy->payload['max_open_positions']);
+        $this->assertNull(PortfolioEntryLimits::reason('1000', '1000', 11, $policy->payload));
+        $this->assertSame('maximum_open_positions', PortfolioEntryLimits::reason('1000', '1000', 12, $policy->payload));
+        $this->assertSame('daily_loss_pause', PortfolioEntryLimits::reason('980', '1000', 11, $policy->payload));
     }
 
     public function test_owner_controls_and_policy_changes_deny_a_previously_admissible_intent(): void

@@ -248,22 +248,35 @@ class LiveExecutionBoundaryTest extends TestCase
         $this->assertSame('open', Incident::where('mcp_connection_id', $c->id)->where('incident_key', BrokerOutcomes::MISMATCH)->value('state'));
     }
 
-    public function test_session_order_cap_counts_every_claim_on_the_account(): void
+    #[\PHPUnit\Framework\Attributes\DataProvider('sessionOrderCaps')]
+    public function test_session_order_cap_counts_every_claim_on_the_account(int $cap): void
     {
         $this->broker = new LiveBrokerGateway;
-        [$c, $signal] = F::seed($this->broker, ['max_orders_per_session' => 1]);
+        [$c, $signal] = F::seed($this->broker, ['max_orders_per_session' => $cap]);
         $this->fixture = $c->id;
         config(['mcp.brokerage_writes_enabled' => true]);
         $journal = app(ExecutionJournal::class);
-        $intent = F::stage($c, $signal);
-        $next = F::stage($c, F::signal($c, 'BUY'));
-        $token = $journal->claim($c, $c->user_id, $intent->id);
-        $this->assertTrue($journal->beforeSend($c, $c->user_id, $intent->id, $token));
-        $journal->accepted($c, $c->user_id, $intent->id, $token, 'rh-cap');
-        $this->report($c, [LiveBrokerGateway::order('rh-cap', 'cancelled', '1')]);
-        $this->assertSame('broker_cancelled', $this->dispatchStatus($intent));
+        $orders = [];
+        for ($i = 0; $i < $cap; $i++) {
+            SignalExecutionFixture::quote($c);
+            $intent = F::stage($c, $i === 0 ? $signal : F::signal($c, 'BUY'));
+            if ($i === $cap - 1) {
+                $next = F::stage($c, F::signal($c, 'BUY'));
+            }
+            $token = $journal->claim($c, $c->user_id, $intent->id);
+            $this->assertTrue($journal->beforeSend($c, $c->user_id, $intent->id, $token));
+            $journal->accepted($c, $c->user_id, $intent->id, $token, 'rh-cap-'.$i);
+            $orders[] = LiveBrokerGateway::order('rh-cap-'.$i, 'cancelled', '1');
+            $this->report($c, $orders);
+            $this->assertSame('broker_cancelled', $this->dispatchStatus($intent));
+        }
         SignalExecutionFixture::quote($c);
         $this->refused(fn () => $journal->claim($c, $c->user_id, $next->id), 409, 'live_session_order_limit');
+    }
+
+    public static function sessionOrderCaps(): array
+    {
+        return ['single order' => [1], 'owner four-order limit' => [4]];
     }
 
     public function test_ref_id_proves_the_app_order_after_a_lost_response_without_an_owner_link(): void

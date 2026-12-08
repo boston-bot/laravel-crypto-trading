@@ -189,6 +189,15 @@ if (config('mcp.live_automation_enabled')) {
     Schedule::command('mcp:live-cycle --once')->cron('1-59/5 * * * *')->runInBackground()->withoutOverlapping(10);
 }
 
+// Independent local-only paired observations. No collection, signal replay for gaps, portfolio or broker order.
+if (config('strategy_experiments.forward_signals_enabled')) {
+    Schedule::command('mcp:forward-signals record --scheduled')->everyMinute()->withoutOverlapping(5);
+}
+
+if (config('strategy_experiments.forward_paper_enabled')) {
+    Schedule::command('mcp:forward-paper tick --scheduled')->everyMinute()->runInBackground()->withoutOverlapping(5);
+}
+
 Artisan::command('mcp:symbol-warmup {--once} {--account= : Local operator connection ID}', function (): int {
     if (! $this->option('once') || ($this->option('account') !== null && ! ctype_digit($this->option('account')))) {
         $this->error('Use --once and an optional numeric --account.');
@@ -335,6 +344,11 @@ if (config('crypto.spread_study_enabled')) {
 }
 if (config('crypto.fee_refresh_enabled')) {
     Schedule::command('mcp:crypto-fees --scheduled')->hourlyAt(7)->withoutOverlapping(10);
+}
+
+// Outbound GET-only Kalshi reads; independent of every legacy/live strategy gate.
+if (config('kalshi.account_reads_enabled') === true && config('kalshi.scheduled_reads_enabled') === true) {
+    Schedule::command('kalshi:reconcile --once')->everyFiveMinutes()->runInBackground()->withoutOverlapping(2);
 }
 
 if (! config('mcp.legacy_schedules_enabled')) {

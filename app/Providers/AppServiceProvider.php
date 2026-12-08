@@ -8,6 +8,8 @@ use App\Services\Broker\Agentic\BrokerGateway;
 use App\Services\Broker\Agentic\RobinhoodGateway;
 use App\Services\Execution\ExecutionGateway;
 use App\Services\Execution\RobinhoodExecutionGateway;
+use App\Services\Kalshi\AmpKalshiStreamClient;
+use App\Services\Kalshi\KalshiStreamClient;
 use App\Services\Monitoring\AccountScope;
 use App\Services\PaperTrading\DecisionInputs;
 use App\Services\PaperTrading\StoredDecisionInputs;
@@ -38,6 +40,7 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(MarketDataProvider::class, BrokerMarketData::class);
         $this->app->bind(ResearchModel::class, OpenAiResearchModel::class);
         $this->app->bind(DecisionInputs::class, StoredDecisionInputs::class);
+        $this->app->bind(KalshiStreamClient::class, AmpKalshiStreamClient::class);
     }
 
     /**

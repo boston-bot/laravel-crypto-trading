@@ -1,6 +1,169 @@
 # MCP trading application: start here
 
-October 29 M6 submission receipts **deployed `5f1dcf8`**, migration `000038` batch 22, readiness healthy: a validated, correlated placement response can prove its returned broker order ID despite a different reference. Both keys/terms are retained encrypted; history-only matching stays strict and ambiguous submissions are never replayed. Historical PSX intent #3 still needs the requested owner link; future live receipts remain unobserved. [Behavior, tests and rollout](M6-SUBMISSION-RECEIPTS.md).
+December 7 Central / December 8 UTC owner amendment: continue **provisional
+prospective research with available information**, retaining original assumptions
+and appending later reviews. Implemented default-off manual registration/capture/
+retrospective records using existing immutable journals; first native observation
+saved with fresh BLS evidence and an explicitly stale stored quote. No current cost
+estimate, paper admission, order or persistent activation. External qualification
+remains open and no longer blocks this observational cohort.
+[Policy, native records and operation](PREDICTION-PROSPECTIVE-RESEARCH.md).
+
+December 7 Central / December 8 UTC qualification check: BLS **403**, fee PDF
+**429**; current CPI terms re-fetched **200** with the same retained hash. The
+sampled market still has differing shutdown language. Fresh stored monitoring
+contains no fills/settlements in its supported scope; owner has no provider
+confirmation yet. No qualification, rollout or permission change.
+[Exact evidence, blockers and ready-to-send questions](PHASE-D-QUALIFICATION-2026-12-08.md).
+
+December 7 Phase D v3 source: immutable grouped uncertainty and prespecified
+forecast stress reports after frozen development/holdout results. Related release
+contracts share one group; missing evidence abstains; execution-cost stresses stay
+unavailable. No new migration, gate or deployment; no model/paper promotion.
+[Method, fixture findings and verification](PREDICTION-ROBUSTNESS.md).
+
+December 7 Phase D scoring v2: deterministic decimal log loss, a frozen
+calibration-split histogram fit, and same-event validation/holdout comparisons.
+Default-off fixture research; old results retained. Larger synthetic fixture fits
+but scores slightly worse after calibration. No new migration or deployment;
+real-data qualification and paper admission remain open.
+[Method, fixture results and verification](PREDICTION-FORECAST-CALIBRATION.md).
+
+December 7 Phase D CPI source: default-off official archive candidate collection,
+exact-byte retention and strict headline parsing with actual retrieval times.
+No new migration or deployment. Native BLS read returns **403**; original release
+and historical availability remain unqualified, with no replay/entry promotion.
+[Source review, behavior and verification](PREDICTION-CPI-RELEASE-ARCHIVE.md).
+
+December 7 Phase D source: default-off synthetic CPI release-vintage replay,
+frozen manifests, chronological development/holdout scoring and descriptive Brier/
+reliability reports. Additive `000052`, not deployed. Phase D remains partial;
+actual fees/settlement and real-market paper qualification remain open.
+[Behavior, fixture results and remaining gates](PREDICTION-MARKETS-PHASE-D.md).
+
+December 7, **15:44 UTC**: account fee context **`8012a6f`** plus native optional-field
+correction **`927be35`** deployed; migration `000051` batch **32**. Encrypted backup/
+restore, readiness/privacy and native prepared context 1/readback passed. All 57
+prior flags/environment preserved, new gate off. Paid-fee replay and settlement
+applicability remain open. [Actual records and next work](KALSHI-ACCOUNT-FEE-CONTEXT.md#verified-deployment-and-native-records).
+
+December 7 account fee-context source: owner-confirmed direct signup, encrypted
+versioned research context bound to fresh account/fee observations. New gate off;
+no execution or policy activation. Paid-fee replay and governing contract versions
+remain unverified. [Evidence and clarification questions](KALSHI-ACCOUNT-FEE-CONTEXT.md).
+
+December 7, **14:19 UTC**: local document import/binding committed/deployed
+**`c9aeec6`**, verified after backup/restore, no migration. Seven files imported;
+fresh CPI sample matches reviewed hashes, contract reference and conditional fee
+profile. Settlement reference alignment remains open. All 56 prior flags/environment
+preserved, new gate off. [Actual rollout and records](KALSHI-LOCAL-DOCUMENTS.md).
+
+December 7 local-document source: owner-supplied PDF/CSV import, immutable hashes
+and stored cost-study bindings. Seven-file native dry run passed; new gate defaults
+off. Rulebook reference alignment and full fee/settlement qualification remain open.
+[Behavior and evidence](KALSHI-LOCAL-DOCUMENTS.md).
+
+December 7, **13:02 UTC**: fee-change studies committed/deployed **`cb84b3b`**,
+verified after encrypted backup/restore, with no migration. Readiness/privacy pass;
+55 prior flags and environment preserved, new gate off. Fresh 13:07 document reads
+still returned 429; full fee/settlement qualification remains open.
+[Actual rollout and next work](KALSHI-FEE-CHANGE-EVIDENCE.md).
+
+December 7 fee-change source: bounded public series/event change evidence and
+current metadata drift bound to a conditional cost study. Native feed sample
+passed; fee PDF and rulebook index still rate-limited. New gate defaults off;
+full settlement/fee qualification remains open. [Evidence](KALSHI-FEE-CHANGE-EVIDENCE.md).
+
+December 7, **04:56 UTC**: document archive committed/deployed **`88a3ba3`**,
+migration `000050` batch **31**, after encrypted backup/restore verification.
+Readiness/privacy pass; all 54 prior flags/environment preserved. New gate stays
+off; fee-PDF 429 and full settlement/fee qualification remain unresolved.
+[Actual rollout and next work](KALSHI-DOCUMENT-EVIDENCE.md).
+
+December 7 document-evidence source: immutable exact-byte archive and conditional
+study bindings. Native two-source dry run passed; fee PDF returns HTTP 429, so full
+fee/settlement qualification remains blocked. New gate defaults off.
+[Behavior and evidence](KALSHI-DOCUMENT-EVIDENCE.md).
+
+December 7, **04:02 UTC**: authenticated stream collector **committed/deployed
+`6c8cb20`**, migration `000049` batch **30**, after verified encrypted backup/restore.
+Readiness/privacy, encrypted tables/grants/triggers and 53 preserved prior flags
+passed. The new stream gate and prediction research/observation/paper gates remain
+off; no execution activation. [Actual rollout and source evidence](KALSHI-STREAM-EVIDENCE.md).
+
+December 6 Central / December 7 UTC: authenticated CPI stream source adds bounded
+native snapshots/deltas, encrypted evidence and distinct publication/event/receipt
+times. Two-book authenticated candidate preflight passed; quote time and trading
+eligibility remain unknown/false. New stream gate defaults off.
+[Behavior and verification](KALSHI-STREAM-EVIDENCE.md).
+
+December 6 Central / December 7 UTC: Kalshi research increments **committed and
+deployed `980745e`**, migration `000048` batch **29**, after a verified encrypted
+backup/restore. Readiness/privacy, immutable tables/grants and unchanged prior flags
+passed. New observation/research/paper gates remain off; no execution activation.
+[Actual deployment evidence](DEVELOPMENT-CHECKLIST.md#kalshi-research-deployment-verified-december-6-central--december-7-utc).
+
+December 6 Kalshi cost-study source: exact per-fill fees/rounding and partial-fill
+accumulators, contract-change guards and frozen series/event fee evidence.
+Conditional research only; deployed with features disabled, no paper/live entry change.
+[Behavior and remaining gates](KALSHI-CONTRACT-COST-STUDIES.md).
+
+December 6 Kalshi market-data source: default-off batched CPI depth and series
+observations, immutable request/result evidence and explicit qualification blockers.
+Public adapter preflight passed; source is deployed with its gate off, no paper entry
+or execution activation. [Behavior and remaining gates](KALSHI-MARKET-DATA-EVIDENCE.md).
+
+December 6 scheduled Kalshi deployed `62d3255`: gated five-minute read slots, bounded live/archive
+observations with handoff gaps, and encrypted versioned owner-limit proposals. No
+order path or execution activation. Native scheduled run and prepared policy v1
+verified. [Behavior and rollout](KALSHI-SCHEDULED-RECONCILIATION.md).
+
+December 6 Kalshi monitoring: persistent encrypted native bindings, staged read-only
+portfolio collection, immutable fill evidence and private decision history, deployed
+as `ace8158` with native binding/read verified. Sync is currently explicit/manual. Coverage
+is primary/event-exchange-0 recent data, with explicit archived-history gaps. No
+Kalshi order path or scheduled trading. [Behavior and rollout](KALSHI-MONITORING.md).
+
+December 6 Kalshi onboarding: two owner-authorized MCP connections confirmed;
+MCP tools are not exposed in this chat. The native Laravel balance preflight passed
+with the owner-provided Ed25519 key. The later monitoring increment binds the existing operator and collects scoped
+recent portfolio observations; archived/full-account reconciliation remains pending.
+Automated Kalshi trading is disabled.
+[Connection steps and explicit limits](KALSHI-CONNECTION-SETUP.md).
+
+December 6 prediction-paper source: fixture-only Phase C accounting, separate $100
+experiments, reservations, later-book fills, exits, versioned settlement and
+immutable reconciliation. Default off; real-market entries remain blocked.
+[Acceptance ledger, tests and recovery](PREDICTION-MARKETS-PHASE-C.md).
+
+December 6 prediction-market research: Phase B source adds verified public CPI
+reads, immutable evidence, descriptive baselines/abstention and research benchmarks.
+Default off; no paper or live orders. [Behavior, verification and remaining gates](PREDICTION-MARKETS-PHASE-B.md).
+[Phase A foundation](PREDICTION-MARKETS.md).
+
+December 4 quote integration repair: review the newly required outer quote
+symbol, retain exact identity/freshness checks and provide a narrowly pinned
+continuation for the independent paper study. No migration or policy change.
+[Behavior, verification and rollout](QUOTE-CONTRACT-REPAIR-2026-12-04.md).
+
+November 27 owner-approved bounded live-entry revision: explicit strong-pullback
+exception below SPY's 200-day average at half planned risk, enforced again at
+submission; strict rollback and preserved independent paper study.
+[Behavior, tests and rollout](LIVE-MARKET-ENTRY-PILOT-2026-11-27.md).
+
+November 27 independent forward-paper portfolios: paired, separately accounted
+baseline/candidate books, frozen owner policy, realistic bounded simulated fills,
+exits/actions, gap-aware coverage and deterministic journal replay. Default-off,
+with no live rule/order change. [Behavior, commands and verification](FORWARD-PAPER-TRIAL-2026-11-27.md).
+
+November 27 prospective research increment: registered paired signal evidence
+freezes the owner policy and captures baseline/candidate outcomes only from
+post-registration live evaluations. No fills, independent portfolios or
+performance acceptance are implied. [Behavior, operator commands and limits](FORWARD-SIGNAL-COHORT-2026-11-27.md).
+
+November 5 decision tracing: append-only encrypted owner choices, retrospective outage reviews, per-signal automatic submission denials and position-specific selling suspensions. Notes cannot change execution; explicit holds are enforced through the final send boundary and do not carry into later positions. [Behavior and verification](DECISION-TRACING.md).
+
+October 29 M6 submission receipts **deployed `5f1dcf8`**, migration `000038` batch 22, readiness healthy: a validated, correlated placement response can prove its returned broker order ID despite a different reference. Both keys/terms are retained encrypted; history-only matching stays strict and ambiguous submissions are never replayed. Authenticated PSX recovery verified filled exactly once, managed exit context, zero blocking dispatches and no external-order pause. Future live receipts remain unobserved. [Behavior, tests and rollout](M6-SUBMISSION-RECEIPTS.md).
 
 October 28 M6 reconciliation repair **deployed as `1532adf`** (also included in runtime descendant `1a6c864`): persistent dashboard/health reporting, explicit owner-link recovery, immediate reconciliation from fresh stored history, and safe failure categories. Authenticated CRWD link verified filled exactly once; zero blocking dispatches, managed exit context and automatic health `ok`. Different references still require explicit ownership proof. No migration or policy change. [Incident, tests and rollout](M6-ORDER-RECONCILIATION-REPAIR.md).
 

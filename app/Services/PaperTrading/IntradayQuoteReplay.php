@@ -6,6 +6,7 @@ namespace App\Services\PaperTrading;
 
 use App\Services\Broker\Agentic\RobinhoodOrderContract;
 use App\Services\MarketData\Alpaca\HistoricalQuotes;
+use App\Services\PaperTrading\Experiments\RegimeRelativeStrength;
 use App\Support\Mcp\Decimal;
 use Brick\Math\RoundingMode;
 use Carbon\CarbonImmutable;
@@ -21,6 +22,7 @@ trait IntradayQuoteReplay
     /** Internal session step; only runQuoteSessions supplies prior state after validating the whole window. */
     private function runQuoteSession(array $data, array $p, array $settings, string $initial, ?array $state = null, ?int $sessionIndex = null): array
     {
+        RegimeRelativeStrength::validate($p);
         if (! ($data['complete'] ?? false)) {
             throw new \InvalidArgumentException('Incomplete historical acquisition.');
         }
@@ -146,7 +148,8 @@ trait IntradayQuoteReplay
                         $value = $this->intradayEquity($cash, $positions, $quotes);
                         [$available, $capacity] = $this->intradayCapacity($cash, $value, $positions, $quotes, $orders, $settings, $id);
                         $stop = Decimal::from($order['limit'])->minus(Decimal::from($order['atr'])->multipliedBy(Decimal::from($p['initial_stop_atr'])));
-                        $sized = $value ? $this->sizer->calculate($value, $available, Decimal::from($order['limit']), $stop, $settings, $capacity, $scale) : ['quantity' => '0'];
+                        $sizingSettings = RegimeRelativeStrength::sizingSettings($profiles[$symbol], $p, $settings);
+                        $sized = $value ? $this->sizer->calculate($value, $available, Decimal::from($order['limit']), $stop, $sizingSettings, $capacity, $scale) : ['quantity' => '0'];
                         $check = app(EligibilityRules::class)->thresholds($q, $facts[$symbol], RuleEligibilityPolicies::DEFAULTS);
                         $signal = $this->rules->entry($profiles[$symbol], $q['ask'], $p);
                         if ($value === null || ($sessionIndex === null ? $this->intradayLossPaused($value, $initial, $settings) : ($lossPaused || $openingEquity === null)) || $signal['status'] !== 'signal' ||
@@ -227,7 +230,7 @@ trait IntradayQuoteReplay
                         $reason = 'reentry_cooldown';
                     } elseif (($profile['status'] ?? null) !== 'complete') {
                         $reason = 'profile_unavailable';
-                    } elseif (SignalRules::marketFilterBlocks($profile, $p)) {
+                    } elseif (RegimeRelativeStrength::admission($profile, $p)['blocked']) {
                         $reason = 'market_filter_off';
                     } else {
                         $checks = app(EligibilityRules::class)->thresholds($q, $facts[$symbol], RuleEligibilityPolicies::DEFAULTS);
@@ -271,7 +274,8 @@ trait IntradayQuoteReplay
                             } else {
                                 [$available, $cap] = $this->intradayCapacity($cash, $value, $positions, $quotes, $orders, $settings);
                                 $stop = $bound->minus(Decimal::from($profile['indicators']['atr'])->multipliedBy(Decimal::from($p['initial_stop_atr'])));
-                                $sizing = $this->sizer->calculate($value, $available, $bound, $stop, $settings, $cap, $scale);
+                                $sizingSettings = RegimeRelativeStrength::sizingSettings($profile, $p, $settings);
+                                $sizing = $this->sizer->calculate($value, $available, $bound, $stop, $sizingSettings, $cap, $scale);
                                 $quantity = $sizing['quantity'];
                                 if (Decimal::from($quantity)->compareTo($zero) === 0) {
                                     $reason = $sizing['reason'] ?? ($market ? 'fractional_size_zero' : 'whole_share_size_zero');
@@ -283,6 +287,9 @@ trait IntradayQuoteReplay
                             $orders[$id] = ['type' => $market ? 'market' : 'limit', 'id' => $id, 'symbol' => $symbol, 'side' => $side, 'quantity' => $quantity, 'filled_quantity' => '0', 'limit' => (string) $bound,
                                 'accepted_at' => $at->toISOString(), 'atr' => $buy ? $profile['indicators']['atr'] : $positions[$symbol]['entry_atr'], 'reason' => $reason, 'status' => 'open',
                                 'reserved_cash' => $buy ? (string) $this->intradayReserve(Decimal::from($quantity), (string) $bound, $settings) : '0'];
+                            if ($buy && RegimeRelativeStrength::enabled($p)) {
+                                $orders[$id]['research_admission'] = RegimeRelativeStrength::admission($profile, $p);
+                            }
                             $pending[$symbol] = $id;
                             if (! $buy) {
                                 $positions[$symbol]['latched_exit_signal_id'] ??= $id;
@@ -338,6 +345,11 @@ trait IntradayQuoteReplay
         if ($market) {
             $result['limitations'][] = 'symbol_fractional_eligibility_assumed';
             $result['limitations'][] = 'market_fills_on_sampled_submission_quote_slippage_assumed';
+        }
+        if (RegimeRelativeStrength::enabled($p)) {
+            $result['research_protocol'] = ['id' => 'REGIME-RS-001', 'version' => RegimeRelativeStrength::VERSION,
+                'evaluation_role' => 'exploratory_mechanics_only', 'forward_cohort' => false,
+                'excess_return_fraction' => '0.10', 'weak_market_risk_multiplier' => '0.5'];
         }
 
         return ['result' => $result, 'opening_equity' => $openingEquity, 'daily_loss_paused' => $lossPaused || ($sessionIndex !== null && $openingEquity === null),

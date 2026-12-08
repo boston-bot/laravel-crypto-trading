@@ -4,11 +4,12 @@
     $controls = $live['controls'];
     $labels = ['sleeve_capital' => 'Live sleeve capital (USD)', 'max_order_notional' => 'Maximum order value (USD)',
         'risk_per_trade_pct' => 'Risk per trade (%) · maximum 1', 'max_position_pct' => 'Maximum position (% of sleeve) · maximum 20',
-        'max_open_positions' => 'Maximum open positions · 1–8', 'daily_loss_pause_pct' => 'Daily loss pause (%) · maximum 10',
+        'max_open_positions' => 'Maximum open positions · 1–12', 'daily_loss_pause_pct' => 'Daily loss pause (%) · maximum 10',
         'max_orders_per_session' => 'Maximum orders per session · 1–20', 'slippage_bps' => 'Adverse slippage (basis points) · market minimum 5',
         'limit_offset_bps' => 'Limit offset (basis points)', 'quote_max_age_seconds' => 'Maximum quote age (seconds) · 1–60'];
     $saved = $policy?->payload ?? [];
 @endphp
+@include('mcp.dashboard.decision-history')
 <x-panel title="Live execution boundary" subtitle="Owner policy, controls and broker-confirmed outcomes. Separate from paper trading." icon="shield">
     @if($controls['emergency_disabled'])
         <x-callout tone="bad" title="Emergency disable engaged">Every live claim is denied, buys and sells. A claimed order not yet sent is withdrawn.</x-callout>
@@ -60,6 +61,12 @@
                 <label class="field">{{ $label }}<input name="live[{{ $field }}]" required inputmode="decimal" value="{{ old('live.'.$field, $saved[$field] ?? '') }}"></label>
             @endforeach
             @php $type = old('live.order_type', $saved['order_type'] ?? 'market'); @endphp
+            @php $entryMode = old('live.market_entry_mode', $saved['market_entry_mode'] ?? App\Services\Execution\MarketEntryPolicy::STRICT); @endphp
+            <label class="field">Market entry policy<select name="live[market_entry_mode]" required>
+                <option value="{{ App\Services\Execution\MarketEntryPolicy::STRICT }}" @selected($entryMode === App\Services\Execution\MarketEntryPolicy::STRICT)>Strict: no new buys below SPY's 200-day average</option>
+                <option value="{{ App\Services\Execution\MarketEntryPolicy::PILOT }}" @selected($entryMode === App\Services\Execution\MarketEntryPolicy::PILOT)>Experimental: strong-stock pullbacks at half risk in weak markets</option>
+            </select></label>
+            <p class="note">The experimental policy requires the stock's existing uptrend and a six-month return at least 10 percentage points above SPY. Weak-market entries use half the saved risk budget. All other limits and exits still apply. Select Strict in a new policy version to roll back.</p>
             <label class="field">Order type<select name="live[order_type]">
                 <option value="market" @selected($type === 'market')>Market (entry quote checked against the profile maximum; fill price can vary)</option>
                 <option value="limit" @selected($type === 'limit')>Limit (whole shares)</option>

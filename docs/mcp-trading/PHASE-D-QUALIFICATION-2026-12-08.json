@@ -1,0 +1,67 @@
+{
+  "version": "phase_d_external_qualification_review_v1",
+  "scope": "read_only_public_source_recheck",
+  "time_semantics": "review time is a local verification checkpoint; HTTP Date is a server/cache header, not source publication or historical availability",
+  "receipts": [
+    {
+      "resource": "bls_archive",
+      "source_uri": "https://www.bls.gov/news.release/archives/cpi_02122025.htm",
+      "http_status": 403,
+      "response_http_date": "Tue, 08 Dec 2026 00:08:31 GMT",
+      "content_type": "text/html",
+      "byte_count": 1325,
+      "sha256": "a8dd3850e95e0e62e718464e6df5dd06606b926996bfff7104e477635fac7c26",
+      "source_content_received": false,
+      "historical_availability_verified": false,
+      "governing_applicability_verified": false,
+      "body_classification": "access_denial_or_challenge_not_source_evidence"
+    },
+    {
+      "resource": "fee_schedule",
+      "source_uri": "https://kalshi.com/docs/kalshi-fee-schedule.pdf",
+      "http_status": 429,
+      "response_http_date": "Tue, 08 Dec 2026 00:08:47 GMT",
+      "content_type": "text/html; charset=utf-8",
+      "byte_count": 25143,
+      "sha256": "636e0a200c3a242a9ae2d411d424e7819dc7fa93fc3292d686e830d448f30294",
+      "source_content_received": false,
+      "historical_availability_verified": false,
+      "governing_applicability_verified": false,
+      "body_classification": "access_denial_or_challenge_not_source_evidence"
+    },
+    {
+      "resource": "cpi_contract_terms",
+      "source_uri": "https://assets.kalshi.com/contract_terms/CPI.pdf",
+      "http_status": 200,
+      "response_http_date": "Mon, 07 Dec 2026 16:55:47 GMT",
+      "content_type": "application/pdf",
+      "byte_count": 41838,
+      "sha256": "2cdb3a94c1419e18d0652c47133dd82284a2c153366a7603c03ac0370daf57e6",
+      "source_content_received": true,
+      "historical_availability_verified": false,
+      "governing_applicability_verified": false
+    },
+    {
+      "resource": "sampled_cpi_market",
+      "source_uri": "https://external-api.kalshi.com/trade-api/v2/markets/KXCPI-26DEC-T0.0",
+      "http_status": 200,
+      "response_http_date": "Tue, 08 Dec 2026 00:17:35 GMT",
+      "content_type": "application/json",
+      "byte_count": 1801,
+      "sha256": "170bb54f4f8b6087402146fec6822bddc02dc0df91c1d28b83450420858d79bf",
+      "source_content_received": true,
+      "historical_availability_verified": false,
+      "governing_applicability_verified": false,
+      "body_base64": "eyJtYXJrZXQiOnsiY2FuX2Nsb3NlX2Vhcmx5Ijp0cnVlLCJjbG9zZV90aW1lIjoiMjAyNy0wMS0xM1QxMzoyOTowMFoiLCJjcmVhdGVkX3RpbWUiOiIyMDI2LTA5LTE3VDE1OjA1OjQzLjE2MzcwOFoiLCJldmVudF90aWNrZXIiOiJLWENQSS0yNkRFQyIsImV4Y2hhbmdlX2luZGV4IjowLCJleHBlY3RlZF9leHBpcmF0aW9uX3RpbWUiOiIyMDI3LTAxLTEzVDE0OjU2OjAwWiIsImV4cGlyYXRpb25fdmFsdWUiOiIiLCJmbG9vcl9zdHJpa2UiOjAsImxhc3RfcHJpY2VfZG9sbGFycyI6IjAuMzYwMCIsImxhdGVzdF9leHBpcmF0aW9uX3RpbWUiOiIyMDI3LTA0LTE0VDE0OjU2OjAwWiIsIm1hcmtldF90eXBlIjoiYmluYXJ5Iiwibm9fYXNrX2RvbGxhcnMiOiIwLjY0MDAiLCJub19iaWRfZG9sbGFycyI6IjAuNjIwMCIsIm5vX3N1Yl90aXRsZSI6IkFib3ZlIDAuMCUiLCJub3Rpb25hbF92YWx1ZV9kb2xsYXJzIjoiMS4wMDAwIiwib2NjdXJyZW5jZV9kYXRldGltZSI6IjIwMjctMDEtMTNUMTQ6NTY6MDBaIiwib3Blbl9pbnRlcmVzdF9mcCI6IjM2NTM3LjUwIiwib3Blbl90aW1lIjoiMjAyNi0wOS0xN1QxNTozMDowMFoiLCJwcmV2aW91c19wcmljZV9kb2xsYXJzIjoiMC41NDAwIiwicHJldmlvdXNfeWVzX2Fza19kb2xsYXJzIjoiMC41MzAwIiwicHJldmlvdXNfeWVzX2JpZF9kb2xsYXJzIjoiMC41MjAwIiwicHJpY2VfbGV2ZWxfc3RydWN0dXJlIjoibGluZWFyX2NlbnQiLCJwcmljZV9yYW5nZXMiOlt7ImVuZCI6IjEuMDAwMCIsInN0YXJ0IjoiMC4wMDAwIiwic3RlcCI6IjAuMDEwMCJ9XSwicmVzdWx0IjoiIiwicnVsZXNfcHJpbWFyeSI6IklmIHRoZSBDb25zdW1lciBQcmljZSBJbmRleCAoQ1BJKSBpbmNyZWFzZXMgYnkgbW9yZSB0aGFuIDAuMCUgaW4gRGVjZW1iZXIgMjAyNiwgYXMgcmVwb3J0ZWQgdG8gb25lIGRlY2ltYWwgcGxhY2UsIHRoZW4gdGhlIG1hcmtldCByZXNvbHZlcyB0byBZZXMuIiwicnVsZXNfc2Vjb25kYXJ5IjoiUGxlYXNlIG5vdGU6IHRoZSBFeHBpcmF0aW9uIFZhbHVlIGlzIHRoZSBzaW5nbGUtZGVjaW1hbCB2YWx1ZSBwdWJsaXNoZWQgYXQgdGhlIFNvdXJjZSBBZ2VuY3kuIEluIHRoZSBjYXNlIG9mIGEgZGVsYXkgaW4gZGF0YSBjYXVzZWQgYnkgYSBmZWRlcmFsIGdvdmVybm1lbnQgc2h1dGRvd24gaW1wYWN0aW5nIHRoZSByZWxpYWJpbGl0eSBvZiB0aGUgU291cmNlIEFnZW5jeSwgdGhlIG1hcmtldOKAmXMgbGF0ZXN0IEV4cGlyYXRpb24gRGF0ZSB3aWxsIGJlIGV4dGVuZGVkIHRvIHRoZSBzb29uZXIgb2YgdGhlIHJlbGVhc2Ugb2YgdGhlIFVuZGVybHlpbmcgb3Igc2l4IG1vbnRocyBhZnRlciB0aGUgZW5kIG9mIHRoZSBnb3Zlcm5tZW50IHNodXRkb3duLiIsInNldHRsZW1lbnRfYm91bmRzX3R5cGUiOiJkZWZhdWx0Iiwic2V0dGxlbWVudF90aW1lcl9zZWNvbmRzIjozMDAsInN0YXR1cyI6ImFjdGl2ZSIsInN0cmlrZV90eXBlIjoiZ3JlYXRlciIsInN1YnRpdGxlIjoiMC4wJSIsInRpY2tlciI6IktYQ1BJLTI2REVDLVQwLjAiLCJ0aXRsZSI6IldpbGwgQ1BJIHJpc2UgbW9yZSB0aGFuIDAuMCUgaW4gRGVjZW1iZXIgMjAyNj8iLCJ1cGRhdGVkX3RpbWUiOiIyMDI2LTExLTMwVDIzOjIyOjAyLjkwMTIzMloiLCJ2b2x1bWVfMjRoX2ZwIjoiMTEyNi45OSIsInZvbHVtZV9mcCI6IjYwNzk5LjkyIiwieWVzX2Fza19kb2xsYXJzIjoiMC4zODAwIiwieWVzX2Fza19zaXplX2ZwIjoiMTA2NjEuMDEiLCJ5ZXNfYmlkX2RvbGxhcnMiOiIwLjM2MDAiLCJ5ZXNfYmlkX3NpemVfZnAiOiI0MC4wMCIsInllc19zdWJfdGl0bGUiOiJBYm92ZSAwLjAlIn19Cg=="
+    }
+  ],
+  "contract_bytes_match_retained_sha256": "2cdb3a94c1419e18d0652c47133dd82284a2c153366a7603c03ac0370daf57e6",
+  "qualification": "blocked_external_evidence",
+  "historical_replay_qualified": false,
+  "fee_applicability_verified": false,
+  "settlement_semantics_verified": false,
+  "eligible_for_paper": false,
+  "execution_authorized": false,
+  "verification_checkpoint_at": "2026-12-08T00:19:58Z",
+  "review_recorded_at": "2026-12-08T00:22:49.591059Z"
+}

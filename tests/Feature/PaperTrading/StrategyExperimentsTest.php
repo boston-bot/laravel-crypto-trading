@@ -87,6 +87,27 @@ class StrategyExperimentsTest extends TestCase
         $runner->start($c, $c->user_id, $row->request_id, F::spec(['hypothesis' => 'Changed question.']));
     }
 
+    public function test_registered_regime_candidate_runs_on_the_frozen_dataset_without_forward_orders(): void
+    {
+        F::sources();
+        $spec = F::spec(['variants' => [['id' => 'baseline', 'equity' => '500'],
+            ['id' => 'regime_rs', 'equity' => '500', 'parameters' => ['entry_variant' => 'regime_rs_001']]]]);
+        [, $p, $row] = $this->start($spec);
+        $sources = $row->definition['source_hashes'];
+        $this->assertArrayHasKey('app/Services/PaperTrading/Experiments/RegimeRelativeStrength.php', $sources);
+        $this->drain();
+        $row->refresh();
+        $this->assertSame('complete', $row->status, $row->reason ?? '');
+        $this->assertTrue($row->report['comparisons']['regime_rs']['same_dataset']);
+        $this->assertSame('passed', $row->report['variants']['regime_rs']['verification']['status']);
+        $this->assertFalse($row->report['variants']['regime_rs']['research_protocol']['forward_cohort']);
+        $step = Step::where('experiment_id', $row->id)->where('completed_key', 'variant:regime_rs')->sole();
+        $this->assertSame('REGIME-RS-001', $step->payload['result']['research_protocol']['id']);
+        $this->assertFalse($step->payload['result']['research_protocol']['forward_cohort']);
+        $this->assertSame(0, SimulationOrder::count());
+        $this->assertSame($p->cash, $p->fresh()->cash);
+    }
+
     public function test_experiments_freeze_the_applied_fractional_market_policy_without_creating_forward_orders(): void
     {
         [$c, $p] = SignalExecutionFixture::seed();

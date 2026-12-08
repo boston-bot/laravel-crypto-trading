@@ -1,5 +1,5 @@
 {
-    "provenance": "Structural schemas (names, types, required fields) of the reviewed Robinhood agentic write tools as stored by the app catalog on 2026-10-26T02:00Z. No descriptions, identifiers or account data.",
+    "provenance": "Reviewed structural Robinhood agentic write schemas; placement approval optional direction/legs fields updated November 27. No descriptions, identifiers or account data.",
     "tools": {
         "review_equity_order": {
             "name": "review_equity_order",
@@ -480,6 +480,64 @@
                                             "side": {
                                                 "type": "string"
                                             },
+                                            "direction": {
+                                                "type": "string"
+                                            },
+                                            "legs": {
+                                                "type": [
+                                                    "null",
+                                                    "array"
+                                                ],
+                                                "items": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "side": {
+                                                            "type": "string"
+                                                        },
+                                                        "position_effect": {
+                                                            "type": "string"
+                                                        },
+                                                        "ratio_quantity": {
+                                                            "type": "integer",
+                                                            "minimum": 0,
+                                                            "maximum": 4294967295
+                                                        },
+                                                        "strike_price": {
+                                                            "type": [
+                                                                "null",
+                                                                "object"
+                                                            ],
+                                                            "properties": {
+                                                                "amount": {
+                                                                    "type": "string"
+                                                                },
+                                                                "currency_code": {
+                                                                    "type": "string"
+                                                                }
+                                                            },
+                                                            "required": [
+                                                                "amount"
+                                                            ],
+                                                            "additionalProperties": false
+                                                        },
+                                                        "expiration_date": {
+                                                            "type": "string"
+                                                        },
+                                                        "option_type": {
+                                                            "type": "string"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "side",
+                                                        "position_effect",
+                                                        "ratio_quantity",
+                                                        "strike_price",
+                                                        "expiration_date",
+                                                        "option_type"
+                                                    ],
+                                                    "additionalProperties": false
+                                                }
+                                            },
                                             "order_type": {
                                                 "type": "string"
                                             },
@@ -765,6 +823,64 @@
                                             },
                                             "side": {
                                                 "type": "string"
+                                            },
+                                            "direction": {
+                                                "type": "string"
+                                            },
+                                            "legs": {
+                                                "type": [
+                                                    "null",
+                                                    "array"
+                                                ],
+                                                "items": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "side": {
+                                                            "type": "string"
+                                                        },
+                                                        "position_effect": {
+                                                            "type": "string"
+                                                        },
+                                                        "ratio_quantity": {
+                                                            "type": "integer",
+                                                            "minimum": 0,
+                                                            "maximum": 4294967295
+                                                        },
+                                                        "strike_price": {
+                                                            "type": [
+                                                                "null",
+                                                                "object"
+                                                            ],
+                                                            "properties": {
+                                                                "amount": {
+                                                                    "type": "string"
+                                                                },
+                                                                "currency_code": {
+                                                                    "type": "string"
+                                                                }
+                                                            },
+                                                            "required": [
+                                                                "amount"
+                                                            ],
+                                                            "additionalProperties": false
+                                                        },
+                                                        "expiration_date": {
+                                                            "type": "string"
+                                                        },
+                                                        "option_type": {
+                                                            "type": "string"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "side",
+                                                        "position_effect",
+                                                        "ratio_quantity",
+                                                        "strike_price",
+                                                        "expiration_date",
+                                                        "option_type"
+                                                    ],
+                                                    "additionalProperties": false
+                                                }
                                             },
                                             "order_type": {
                                                 "type": "string"

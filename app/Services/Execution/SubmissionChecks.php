@@ -85,6 +85,9 @@ class SubmissionChecks
         if ($controls['emergency_disabled']) {
             return $deny('execution_emergency_disabled');
         }
+        if ($signal->side === 'SELL' && app(DecisionHistory::class)->sellingHeld($c, $signal->symbol)) {
+            return $deny('owner_suspended_position_selling');
+        }
         if (Incident::where('scope', $scope)->whereIn('incident_key', [BrokerOutcomes::MISMATCH, BrokerOutcomes::MISSING])->where('state', '!=', 'resolved')->exists()) {
             return $deny('execution_reconciliation_review_required');
         }
@@ -204,7 +207,7 @@ class SubmissionChecks
             return $deny('symbol_ineligible_or_unknown', $evidence + ['eligibility' => $eligibility['checks'] ?? $eligibility['reason'] ?? null]);
         }
         $profile = app(SymbolProfiles::class)->latest($c, $signal->symbol, $now);
-        if (! $profile || $profile->id !== $signal->profile_id || $profile->status !== 'complete' || ($profile->payload['market']['filter'] ?? null) !== 'on' ||
+        if (! $profile || $profile->id !== $signal->profile_id || $profile->status !== 'complete' ||
             ! isset($profile->payload['levels']['max_entry'])) {
             return $deny('entry_profile_changed_or_blocked', $evidence);
         }
@@ -212,10 +215,30 @@ class SubmissionChecks
         if ($earnings['status'] !== 'pass') {
             return $deny('entry_earnings_blocked_or_unknown', $evidence);
         }
+        $admission = MarketEntryPolicy::assess($profile->payload, $earnings, $s);
+        $evidence['market_entry'] = $admission;
+        if ($admission['blocked']) {
+            return $deny('entry_profile_changed_or_blocked', $evidence);
+        }
+        if ($admission['mode'] === MarketEntryPolicy::PILOT) {
+            $originalAdmission = $signal->payload['evidence']['report']['market_entry'] ?? [];
+            if (! app(StrategySignals::class)->liveEntryProfileCurrent($c, $profile, $now) ||
+                $signal->position_source !== 'live' || $cycle->position_source !== 'live' ||
+                ($originalAdmission['policy_id'] ?? null) !== $policy->id || ($originalAdmission['policy_fingerprint'] ?? null) !== $policy->fingerprint ||
+                array_intersect_key($originalAdmission, $admission) !== $admission ||
+                ($signal->payload['parameters'] ?? null) !== SignalParameters::current() ||
+                $signal->input_fingerprint !== hash('sha256', json_encode($signal->payload['evidence'], JSON_THROW_ON_ERROR))) {
+                return $deny('live_entry_policy_evidence_changed', $evidence);
+            }
+        }
         $parameters = $signal->payload['parameters']['values'] ?? null;
         $atr = $signal->payload['result']['facts']['entry_atr'] ?? null;
         if (! is_array($parameters) || ! is_string($atr) || ! isset($parameters['initial_stop_atr'])) {
             return $deny('signal_risk_inputs_missing', $evidence);
+        }
+        if ($admission['mode'] === MarketEntryPolicy::PILOT &&
+            Decimal::from($atr)->compareTo(Decimal::from($profile->payload['indicators']['atr'])) !== 0) {
+            return $deny('signal_risk_inputs_changed', $evidence);
         }
         if (app(SignalRules::class)->entry($profile->payload, $quote['ask'], $parameters)['status'] !== 'signal') {
             return $deny('entry_trigger_no_longer_valid', $evidence);
@@ -249,8 +272,9 @@ class SubmissionChecks
         $remaining = $sleeve->minus(Decimal::from($obs['equity_exposure']));
         $cap = Decimal::from($s['max_order_notional']);
         $cap = $remaining->compareTo($cap) < 0 ? $remaining : $cap;
+        $riskSettings = array_replace($s, ['risk_per_trade_pct' => $admission['effective_risk_per_trade_pct']]);
         $size = app(RiskSizer::class)->calculate($equity->compareTo($sleeve) < 0 ? $equity : $sleeve, Decimal::from($obs['buying_power']),
-            $bound, $stop, $s, $cap, $scale);
+            $bound, $stop, $riskSettings, $cap, $scale);
         if (Decimal::from($size['quantity'])->compareTo(Decimal::from('0')) <= 0) {
             return $deny('live_'.($size['reason'] ?? 'size_zero'), $evidence + ['sizing' => $size]);
         }

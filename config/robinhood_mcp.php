@@ -72,7 +72,8 @@ return [
         // Market-wide (all names when no filter), up to 31 days, one row per company-quarter. Not account-scoped.
         'earnings_calendar' => [
             'tool' => 'get_earnings_calendar', 'reviewed_read_only' => true,
-            'fingerprint' => 'b0e03b8395d0b0c8818e9085edffe8816254b752e005466e9d161967b3fa443b',
+            // November 27 review: optional end_date/symbols inputs; response unchanged. Keep market-wide reads.
+            'fingerprint' => '9e2902b7a081d23cfacecb1d775387b8bdcb6173008c2528a879661672ca76a0',
             'arguments' => ['days' => 31], 'filters' => ['start_date' => 'start_date'], 'required_filter' => 'start_date',
             'records' => 'data.results', 'pagination' => ['kind' => 'single'], 'normalizer' => 'robinhood_v1',
             'coverage' => 'market_wide_earnings_calendar_all_names_31_days',
@@ -105,14 +106,14 @@ return [
         ],
         'positions' => [
             'tool' => 'get_equity_positions', 'reviewed_read_only' => true,
-            'fingerprint' => 'a272ab4650e5ee04f76dc5fceb66ac922a39cb3c501a7ce6cb67b54780e81a94',
+            'fingerprint' => '7b3381a2d92853002df21fc02997bf410e003831bb2e2ae7857e2de57eade48c',
             'account_argument' => 'account_number', 'records' => 'data.positions',
             'pagination' => ['kind' => 'cursor', 'argument' => 'cursor', 'next' => 'data.next', 'missing_is_terminal' => true, 'empty_is_terminal' => true, 'broker_cursor' => true],
             'normalizer' => 'robinhood_v1', 'coverage' => 'equities',
         ],
         'orders' => [
             'tool' => 'get_equity_orders', 'reviewed_read_only' => true,
-            'fingerprint' => 'fec6180ea517e0f6003252c95d5a1903147e504299024b94b1ae307f3361a194',
+            'fingerprint' => 'f977b06ac06907e3eea1d978c7086ecb642ce9078468ac0d79c1a13b954ffbfa',
             'account_argument' => 'account_number', 'records' => 'data.orders',
             'filters' => ['order_id' => 'order_id', 'symbol' => 'symbol'],
             'pagination' => ['kind' => 'cursor', 'argument' => 'cursor', 'next' => 'data.next', 'missing_is_terminal' => true, 'empty_is_terminal' => true, 'broker_cursor' => true],
@@ -127,7 +128,8 @@ return [
         ],
         'quotes' => [
             'tool' => 'get_equity_quotes', 'reviewed_read_only' => true,
-            'fingerprint' => 'ae164ba8c6d2b1bfd9902cb292cd67f8f1ddbae6095daff4fedce7f5e1dc4bf1',
+            // December 4 app-owned catalog review: required result symbol; quote fields/units unchanged.
+            'fingerprint' => '15dbc30bf161ed361a3db4dda797e2e0ac08226e15ca8217b3faaf4eb24faf5d',
             'filters' => ['symbol' => 'symbols'], 'array_filters' => ['symbol'], 'required_filter' => 'symbol',
             'records' => 'data.results', 'pagination' => ['kind' => 'single'],
             'normalizer' => 'robinhood_v1', 'exact_symbol' => true, 'coverage' => 'equity_quotes',

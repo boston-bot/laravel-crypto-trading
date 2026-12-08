@@ -81,6 +81,13 @@ final class ExperimentDefinition
             $seen[$key] = true;
         }
         unset($variant);
+        $registered = array_filter($spec['variants'], fn ($variant) => isset($variant['parameters']['entry_variant']));
+        if ($registered !== []) {
+            $baseline = array_values(array_filter($spec['variants'], fn ($variant) => $variant['id'] === $spec['baseline']))[0];
+            $candidate = array_values($registered)[0];
+            abort_unless(count($spec['variants']) === 2 && count($registered) === 1 && $baseline['parameters'] === [] &&
+                $candidate['equity'] === $baseline['equity'], 422, 'REGIME-RS-001 requires one unchanged baseline and one same-capital candidate.');
+        }
         sort($spec['symbols']);
 
         return $spec;

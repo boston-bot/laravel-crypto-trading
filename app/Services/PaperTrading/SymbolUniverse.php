@@ -8,6 +8,7 @@ use App\Models\Monitoring\Snapshot;
 use App\Models\PaperTrading\Portfolio;
 use App\Models\PaperTrading\SimulationPosition;
 use App\Services\Monitoring\AccountScope;
+use App\Services\PaperTrading\Experiments\ForwardPaperTrials;
 use App\Support\Mcp\Decimal;
 use Carbon\CarbonImmutable;
 
@@ -54,6 +55,6 @@ final class SymbolUniverse
                 ->filter(fn ($p) => Decimal::from($p->quantity)->compareTo(Decimal::from('0')) !== 0)->pluck('symbol')->all()];
         }
 
-        return array_values(array_unique($held));
+        return array_values(array_unique([...$held, ...ForwardPaperTrials::holdings($connection)]));
     }
 }

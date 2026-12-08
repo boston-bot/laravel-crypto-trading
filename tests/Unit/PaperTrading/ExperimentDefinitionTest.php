@@ -64,4 +64,35 @@ class ExperimentDefinitionTest extends TestCase
         $this->expectException(HttpException::class);
         app(ExperimentDefinition::class)->validate($spec);
     }
+
+    public function test_registered_entry_variant_is_frozen_as_a_single_fixed_hypothesis(): void
+    {
+        $this->travelTo(CarbonImmutable::parse('2026-11-27T18:00:00Z'));
+        $spec = F::spec();
+        $spec['variants'][1] = ['id' => 'regime_rs', 'equity' => $spec['variants'][0]['equity'], 'parameters' => ['entry_variant' => 'regime_rs_001']];
+        $this->assertSame($spec['variants'][1]['parameters'], app(ExperimentDefinition::class)->validate($spec)['variants'][1]['parameters']);
+        $spec['variants'][1]['parameters']['market_filter_required'] = false;
+        $this->expectException(HttpException::class);
+        app(ExperimentDefinition::class)->validate($spec);
+    }
+
+    public function test_registered_hypothesis_rejects_capital_confounds_and_a_changed_baseline(): void
+    {
+        $this->travelTo(CarbonImmutable::parse('2026-11-27T18:00:00Z'));
+        foreach (['capital', 'baseline', 'extra_variant'] as $case) {
+            $spec = F::spec(['variants' => [['id' => 'baseline', 'equity' => '500'],
+                ['id' => 'regime_rs', 'equity' => '500', 'parameters' => ['entry_variant' => 'regime_rs_001']]]]);
+            match ($case) {
+                'capital' => $spec['variants'][1]['equity'] = '10000',
+                'baseline' => $spec['variants'][0]['parameters'] = ['market_filter_required' => false],
+                'extra_variant' => $spec['variants'][] = ['id' => 'capital', 'equity' => '10000'],
+            };
+            try {
+                app(ExperimentDefinition::class)->validate($spec);
+                $this->fail('Confounded comparison accepted: '.$case);
+            } catch (HttpException $e) {
+                $this->assertStringContainsString('same-capital', $e->getMessage());
+            }
+        }
+    }
 }

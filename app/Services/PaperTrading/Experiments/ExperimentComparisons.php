@@ -33,7 +33,8 @@ final class ExperimentComparisons
             'orders' => count($result['orders']), 'fills' => count($result['fills']), 'open_positions' => count($result['open_positions']),
             'fees' => (string) $fees, 'execution' => $result['execution'] ?? null, 'stats' => $result['stats'], 'coverage' => $result['coverage'], 'playbooks' => $playbooks,
             'event_reasons' => array_count_values(array_column($result['events'], 'reason')), 'verification' => $verification,
-            'assessment' => $result['trades'] === [] ? 'no_closed_trades_inconclusive' : 'exploratory_only_no_edge_claim', 'limitations' => $result['limitations']];
+            'assessment' => $result['trades'] === [] ? 'no_closed_trades_inconclusive' : 'exploratory_only_no_edge_claim', 'limitations' => $result['limitations']]
+            + (isset($result['research_protocol']) ? ['research_protocol' => $result['research_protocol']] : []);
     }
 
     public function build(array $definition, array $sessions, array $variants, string $datasetHash): array

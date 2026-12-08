@@ -1,5 +1,12 @@
 # Strategy experiments and findings
 
+November 27 existing-data test: current-live-v4 independent-book replay of the
+17 CRM/MSFT October sessions produced identical +0.09471704% results, two buys
+and zero closed trades in each book; SPY was on throughout. Retrospective source
+audit verified 356 November 27 market-filter waits: candidate produced 44 entry
+observations across five names, with no counterfactual fills/outcomes. No live
+promotion established. [Results and Monday recommendation](REGIME-RS-EXISTING-DATA-2026-11-27.md).
+
 This is the comparison register for the deterministic breakout/pullback rules. The strategy definitions and starting parameters are in the [M5 design](M5-DESIGN.md); each result pins the actual versions used. Operational success, affordability and strategy profitability are separate questions. No experiment applies settings, activates paper trading or authorizes brokerage orders.
 
 Durable execution now lives in the [experiment runner](M5-EXPERIMENT-RUNNER-EVIDENCE.md). Each submitted specification and its hypotheses, versions, attempts, input hashes, verified metrics and comparisons are recorded automatically in PostgreSQL; `mcp:experiment report` retrieves them without LLM calculations. This document remains the human interpretation register. Runner tests use synthetic inputs and are not additional strategy-performance evidence.
@@ -26,6 +33,13 @@ Report quote coverage, reasons for blocked entries, order/fill/closed-trade coun
 | QUOTE-004C | Correct the opening-data limitation with data-only quotes 30 seconds after each open, preserving all B frames, dates, symbols, policy and rule parameters. Explicitly registered after B, before the 34 additional GETs; no holdout claim | [Protocol](M5-QUOTE-004C-PROTOCOL-2026-10-25.json), [result and fills](M5-QUOTE-004C-2026-10-25.md) | **Mechanics demonstrated; strategy inconclusive:** 17/17 opening baselines, 2,682/2,720 admitted quotes, two buys (CRM/MSFT), zero sells/closed trades, two open positions. Final equity $502.01052279389 (+0.4021%), observed drawdown 1.2742%, realized net $0. Independent accounting and repeated replay passed. Lower return than B follows additional exposure on corrected inputs, not a strategy comparison. No settings applied. |
 
 ## What remains unknown
+
+November 27: **REGIME-RS-001**, a preregistered weak-market pullback exception,
+now has source-only quote-replay mechanics support with a fixed ten-percentage-
+point 126-session SPY excess-return threshold and half risk. No real-data trial
+or forward cohort has run. The historical runner's earnings/universe/policy
+limitations prevent treating it as the proposed forward experiment.
+[Protocol, implementation and verification](RESEARCH-PIPELINE-REVIEW-2026-11-27.md#regime-rs-001-mechanics-implementation).
 
 We have not established which playbook has a repeatable edge, selected better stop parameters, reconstructed historical watchlist/earnings/account eligibility, or passed controlled forward-paper acceptance. Historical research can find defects and reject weak hypotheses sooner. The regular-session collection/latency checks still need actual runtime observations.
 
