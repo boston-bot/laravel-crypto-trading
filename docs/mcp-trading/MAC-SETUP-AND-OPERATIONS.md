@@ -1,5 +1,58 @@
 # MacBook setup and operations guide
 
+December 7, **15:44 UTC**: `8012a6f` / `927be35` deployed, additive `000051` batch
+32. Verified encrypted/offsite backups and isolated restores, readiness/privacy,
+grants/trigger/config permissions and native context 1 with encrypted/offline
+readback. All 57 prior flags/environment and loaded agents preserved; context gate
+off. No execution change. [Recorded rollout and remaining gates](KALSHI-ACCOUNT-FEE-CONTEXT.md#verified-deployment-and-native-records).
+
+December 7 account fee-context source: additive `000051`, no backfill, new
+`KALSHI_FEE_CONTEXTS_ENABLED=false`. Encrypted prepared research only, no schedule
+or policy activation. Use normal backup/restore and owner migration helper;
+preserve prior flags/environment. [Commands and limits](KALSHI-ACCOUNT-FEE-CONTEXT.md).
+
+December 7, 14:19 UTC: local document import/binding deployed **`c9aeec6`**, no
+migration, after verified encrypted backup/restore. Seven-file authorized import
+and fresh CPI conditional binding/readback passed using process-only gates. All
+56 previous flags/environment preserved; persistent research/new import gates
+remain off. [Actual rollout and source trust](KALSHI-LOCAL-DOCUMENTS.md#verified-deployment-and-native-records).
+
+December 7 local-document source: no migration or new service; default-off
+`PREDICTION_MARKETS_DOCUMENT_IMPORTS_ENABLED`. Explicit local imports reuse immutable
+research tables. Keep native HTTP versus owner-supplied acquisition distinct;
+rollback closes the gate and preserves history. [Commands](KALSHI-LOCAL-DOCUMENTS.md).
+
+December 7, 13:02 UTC: fee-change studies deployed **`cb84b3b`**, no migration,
+after verified encrypted backup/offsite and isolated restore. Readiness/privacy
+passed, 55 existing flags/environment unchanged, new gate off. Existing services
+restored; no new schedule. [Actual rollout](KALSHI-FEE-CHANGE-EVIDENCE.md#verified-rollout).
+
+December 7 fee-change source: default-off `PREDICTION_MARKETS_FEE_CHANGES_ENABLED`,
+no migration, new schedule or worker. Existing immutable research tables are reused;
+no runtime environment edit is needed. [Commands and boundaries](KALSHI-FEE-CHANGE-EVIDENCE.md).
+
+December 7, 04:56 UTC: document archive deployed **`88a3ba3`**, migration `000050`
+batch **31**, after verified encrypted backup/offsite copy and isolated restore.
+Readiness/privacy passed; 54 prior flags and runtime environment unchanged. New
+document gate stays off; no new schedule. [Actual rollout](KALSHI-DOCUMENT-EVIDENCE.md#verified-deployment).
+
+December 7 document archive source: additive migration `000050`; new
+`PREDICTION_MARKETS_DOCUMENTS_ENABLED=false` default needs no environment edit.
+No new schedule/worker. Use the established encrypted backup/restore and owner
+migration helper; preserve existing flags. [Commands and limits](KALSHI-DOCUMENT-EVIDENCE.md).
+
+December 7, 04:02 UTC: native stream source deployed as **`6c8cb20`**, migration
+`000049` batch 30, following encrypted backup and isolated restore verification.
+All existing flags/environment preserved; new stream/research/paper gates remain
+off. The manual collector adds no service or schedule.
+[Actual rollout and read boundaries](KALSHI-STREAM-EVIDENCE.md).
+
+December 6 Central / December 7 UTC: Kalshi public-evidence and conditional-cost
+source deployed as **`980745e`**, migration `000048` batch 29, after a verified
+encrypted backup/restore. Research/observation/paper remain off; existing native
+Kalshi monitoring and every prior flag/environment value were preserved.
+[Actual rollout and remaining gates](DEVELOPMENT-CHECKLIST.md#kalshi-research-deployment-verified-december-6-central--december-7-utc).
+
 November 27 bounded live-entry revision: [pilot operation and strict rollback](LIVE-MARKET-ENTRY-PILOT-2026-11-27.md).
 Apply the experimental selector through the authenticated live-policy form,
 then re-enable automatic trading for its new fingerprint. Preserve the two

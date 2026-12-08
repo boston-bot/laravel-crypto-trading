@@ -1,5 +1,119 @@
 # End-to-end implementation plan
 
+December 7 Central / December 8 UTC owner amendment: continue **provisional
+prospective research with available information**, retaining original assumptions
+and appending later reviews. Implemented default-off manual registration/capture/
+retrospective records using existing immutable journals; first native observation
+saved with fresh BLS evidence and an explicitly stale stored quote. No current cost
+estimate, paper admission, order or persistent activation. External qualification
+remains open and no longer blocks this observational cohort.
+[Policy, native records and operation](PREDICTION-PROSPECTIVE-RESEARCH.md).
+
+December 7 Central / December 8 UTC: real-data qualification rechecked read-only.
+BLS archive 403 and fee-PDF 429 persist; current CPI PDF bytes match retained
+evidence, but governing applicability conflicts remain. Stored run 318 has no
+fills/settlements in its supported scope, and provider clarification is absent.
+External evidence is the next gate; no code or runtime activation in this review.
+[Findings and required inputs](PHASE-D-QUALIFICATION-2026-12-08.md).
+
+December 7 Phase D robustness source: v3 freezes calendar-block uncertainty and
+four forecast stresses at registration, reusing saved calibration and baseline
+results. A manual third immutable result records assumptions, coverage, paired
+intervals and unavailable execution stresses. No new migration or rollout;
+qualified real history/economics remain open. [Behavior and findings](PREDICTION-ROBUSTNESS.md).
+
+December 7 Phase D scoring/calibration source: replay v2 adds decimal natural-log
+loss and a fixed histogram fitted only before validation from available calibration
+labels. Explicit holdout reuses the persisted artifact; reports compare matched
+cohorts and retain missing coverage. No new migration, gate or deployment; real
+qualification stays open. [Behavior, results and limits](PREDICTION-FORECAST-CALIBRATION.md).
+
+December 7 Phase D archive source: bounded official BLS release reads, immutable
+exact-byte candidates and strict headline/source-time extraction. Separate
+default-off gate; no new migration or runtime deployment. Native access is blocked
+by 403, so original release and historical availability qualification remain open;
+candidate records cannot enter replay or paper orders.
+[Source evidence, operation and next work](PREDICTION-CPI-RELEASE-ARCHIVE.md).
+
+December 7 Phase D source foundation: synthetic initial-release archive, frozen
+operator-scoped experiments, chronological replay and exact Brier/reliability
+scoring against a fixed 0.5 benchmark. Default-off manual fixture path, additive
+`000052`, not deployed; no account/entry change. Phase D remains partial pending
+qualified historical evidence and broader validation.
+[Implementation, fixture results and next gates](PREDICTION-MARKETS-PHASE-D.md).
+
+December 7, **15:44 UTC**: fee-context source `8012a6f` and optional-event-field fix
+`927be35` deployed, `000051` batch 32, verified encrypted backup/restores and native
+prepared-only context 1. All 57 prior flags/environment preserved; new gate off.
+Next gate is actual fee evidence and governing contract-version clarification.
+[Rollout and limits](KALSHI-ACCOUNT-FEE-CONTEXT.md#verified-deployment-and-native-records).
+
+December 7 account fee context: encrypted prepared-only owner-origin/rounding
+assumptions linked to scoped fresh native/account and public fee evidence. Additive
+`000051`, no backfill or execution change. New gate defaults off. Original filing,
+market secondary text and amended terms require applicability confirmation.
+[Scope and remaining gates](KALSHI-ACCOUNT-FEE-CONTEXT.md).
+
+December 7, 14:19 UTC: local document source **`c9aeec6`** deployed after verified
+backup/restore/readiness, no migration. Native seven-file import and fresh CPI
+conditional binding passed; settlement/fee applicability stays unqualified. All
+56 prior flags/environment preserved, new gate off. [Actual records](KALSHI-LOCAL-DOCUMENTS.md).
+
+December 7 local-document increment: bounded owner-supplied PDF/CSV import,
+immutable provenance and independent stored CPI cost-study bindings. No migration,
+backfill or entry/execution change. Local files remove the download dependency;
+governing-version/cross-reference applicability remains explicit and unverified.
+[Evidence and remaining gates](KALSHI-LOCAL-DOCUMENTS.md).
+
+December 7, 13:02 UTC: fee-change source **`cb84b3b`** committed/deployed after
+verified backup/restore/readiness, no migration. All 55 prior flags/environment
+preserved, new gate off. Fee PDF and rulebook still return 429 on fresh 13:07 reads;
+settlement/fee applicability stays open. [Actual rollout](KALSHI-FEE-CHANGE-EVIDENCE.md).
+
+December 7 fee-change increment: bounded public feeds, exact metadata comparison
+and immutable owned cost-study binding. No migration or entry/execution change.
+Native feeds reachable; exact fee-PDF/current-rulebook acceptance still blocked
+by native 429 responses. [Evidence and remaining gates](KALSHI-FEE-CHANGE-EVIDENCE.md).
+
+Deployment verified December 7, 04:56 UTC: document archive **`88a3ba3`**, migration
+`000050` batch31, backup/restore/readiness passed. All existing flags/environment
+preserved, new document gate off. Exact fee PDF remains unavailable (429); full
+settlement/fee qualification stays open. [Actual evidence](KALSHI-DOCUMENT-EVIDENCE.md).
+
+December 7 document-evidence increment: exact public bytes, immutable hashes and
+owned cost-study bindings, with offline review. Two native byte profiles verified;
+fee PDF unavailable (429), settlement/fee applicability remains unverified. New
+document gate defaults off. [Evidence and next gates](KALSHI-DOCUMENT-EVIDENCE.md).
+
+Deployment follow-up, December 7 at 04:02 UTC: authenticated stream source
+**`6c8cb20`**, migration `000049` batch 30, verified after encrypted backup/restore.
+All prior flags/environment preserved; new stream and prediction entry gates stay
+off. [Actual rollout](KALSHI-STREAM-EVIDENCE.md).
+
+December 7 authenticated-stream increment: a bounded manual native CPI subscription
+uses the existing app-owned key, encrypts sequence/clock/raw-source evidence and
+preserves publication versus event versus receipt time. Migration `000049` is
+additive; native preflight passed, but stream/research/paper remain disabled and
+quote source time/contract/fee/vintage/calibration qualification is incomplete.
+[Scope and verification](KALSHI-STREAM-EVIDENCE.md).
+
+Deployment follow-up, December 6 Central / December 7 UTC: Kalshi research source
+**`980745e`**, migration `000048` batch 29, verified after encrypted backup/restore.
+Features stay disabled; quote/document/fee qualification gates remain open.
+[Actual rollout](DEVELOPMENT-CHECKLIST.md#kalshi-research-deployment-verified-december-6-central--december-7-utc).
+
+December 6 Kalshi contract-cost source increment: immutable hypothetical fill-cost
+studies reuse the public-evidence journal, bind current contract/series/event
+metadata, and retain unknown fee entitlement and quote time as blockers. No new
+migration beyond `000048`, account policy or execution change.
+[Scope and verification](KALSHI-CONTRACT-COST-STUDIES.md).
+
+December 6 Kalshi data-qualification source increment: manual, separately gated
+public CPI batched depth/series observations with immutable request/results.
+No account policy, scheduler, real-market paper entry, demo or live execution change.
+Authoritative book times, per-market rule/fee binding and vintage/calibration gates
+remain open. [Scope and evidence](KALSHI-MARKET-DATA-EVIDENCE.md).
+
 November 27 owner-approved amendment: versioned bounded live-entry pilot for
 otherwise eligible strong-stock pullbacks while SPY's filter is off, at half
 planned risk. Strict remains the default/rollback; final submission rechecks

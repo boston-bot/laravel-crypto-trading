@@ -34,6 +34,12 @@
         @endforeach
         <a href="{{ route('mcp.paper') }}" class="nav-item" @if($active === 'paper') aria-current="page" @endif><x-icon name="wallet" /><span>Paper Trading</span></a>
         <a href="{{ route('mcp.paper.crypto') }}" class="nav-item" @if($active === 'crypto-paper') aria-current="page" @endif><x-icon name="spark" /><span>Crypto Paper</span></a>
+        @if(config('kalshi.account_reads_enabled') === true)
+        <a href="{{ route('mcp.kalshi') }}" class="nav-item" @if($active === 'kalshi') aria-current="page" @endif><x-icon name="research" /><span>Kalshi</span></a>
+        @endif
+        @if(config('prediction_markets.enabled') === true)
+        <a href="{{ route('mcp.prediction-markets') }}" class="nav-item" @if($active === 'prediction-markets') aria-current="page" @endif><x-icon name="research" /><span>Prediction Markets</span></a>
+        @endif
         <p class="nav-label">Strategy research</p>
         <a href="{{ route('mcp.experiments.index') }}" class="nav-item" @if($active === 'experiments') aria-current="page" @endif><x-icon name="performance" /><span>Experiments</span></a>
         <p class="nav-label">Brokerage</p>

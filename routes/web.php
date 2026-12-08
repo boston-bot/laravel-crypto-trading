@@ -11,6 +11,8 @@ use App\Http\Controllers\OperationsSetupController;
 use App\Http\Controllers\OperatorActionController;
 use App\Http\Controllers\PaperDashboardController;
 use App\Http\Controllers\PaperExecutionController;
+use App\Http\Controllers\PredictionMarketController;
+use App\Http\Controllers\PredictionPaperController;
 use App\Http\Controllers\ReadinessController;
 use App\Http\Controllers\ResearchController;
 use App\Http\Middleware\FinancialAccess;
@@ -39,6 +41,9 @@ Route::prefix('mcp/robinhood')->middleware([McpResponsePrivacy::class, 'auth', F
 });
 
 Route::prefix('mcp')->middleware([McpResponsePrivacy::class, 'auth', FinancialAccess::class.':operate-finances'])->group(function (): void {
+    Route::get('/prediction-paper/{account}', PredictionPaperController::class)->whereNumber('account')->name('mcp.prediction-paper');
+    Route::get('/kalshi', \App\Http\Controllers\KalshiMonitoringController::class)->name('mcp.kalshi');
+    Route::get('/prediction-markets', PredictionMarketController::class)->name('mcp.prediction-markets');
     Route::get('/paper', PaperDashboardController::class)->name('mcp.paper');
     Route::get('/paper/crypto', CryptoPaperDashboardController::class)->name('mcp.paper.crypto');
     Route::get('/experiments', [ExperimentController::class, 'index'])->name('mcp.experiments.index');

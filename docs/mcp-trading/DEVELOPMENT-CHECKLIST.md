@@ -2,6 +2,825 @@
 
 All milestones below are initially **not implemented/verified by this documentation task**. Work in order. A green checkbox requires test evidence, not only code presence. Use [the implementation plan](IMPLEMENTATION-PLAN.md) as the specification.
 
+## Phase D provisional prospective cohort (December 7 Central / December 8 UTC)
+
+- [x] Owner elects to continue using available information and append later reviews;
+  encrypted connection-scoped choice **4**, exact source timestamp unknown.
+- [x] Default-off manual study registration freezes method and cost assumptions;
+  actual-time forecast/abstention captures retain source packets and fingerprints.
+- [x] Encrypted retrospective reviews bind original capture and preserve its bytes;
+  stale/missing inputs stay explicit, qualifications false, no orders or P&L.
+- [x] First native study/capture saved, **02:57:36 / 02:57:37 UTC**. Fresh BLS read;
+  public market refresh rejected, stored quote stale, economics null. No runtime
+  deployment, migration, scheduler or persistent gate change; all gates remain off.
+- [x] SQLite focused **14 / 59** and PostgreSQL concurrent persistence **1 / 31** pass.
+- [ ] Actual outcome collection, separately versioned retrospective comparison and
+  scoring of the prospective cohort when evidence arrives; no invented labels.
+
+Full guarded PostgreSQL suite **1,377 tests / 9,059 assertions, two skips, no
+failures** passes (256 MiB limit; 131 MiB observed). Composer validation, focused
+Pint and diff checks pass. The earlier console failure is clear. No frontend assets
+changed. No new migration; earlier replay `000052` is still source/test only. Next: actual-time cohort observations and later
+appended reviews, continuing without waiting for external qualification.
+[Owner policy, commands, exact native records](PREDICTION-PROSPECTIVE-RESEARCH.md).
+
+## Phase D external qualification recheck (December 7 Central / December 8 UTC)
+
+- [x] Fresh public checks: BLS archive **403**, fee PDF **429**, CPI terms **200**
+  matching retained SHA-256, sampled market **200** with differing shutdown text.
+- [x] Verified-runtime read-only inspection and payload integrity: existing run
+  **318**, completed **00:15:10 UTC**, contains zero fills/settlements within its
+  explicitly incomplete historical scope. No broker request or runtime write.
+- [x] Owner confirms no provider clarification yet; exact questions prepared,
+  not sent. Current normalization's missing liquidity/carry evidence recorded.
+- [ ] Original-release provenance/availability, governing amendment/rulebook and
+  account-fee clarification, sufficient actual fills for fee replay. Gates stay open.
+
+Focused guarded PostgreSQL **36 tests / 194 assertions pass**, fake clients;
+Composer validation and inspection-script syntax pass. Documentation/evidence
+only; prior full **1,362 / 8,969, two skips** remains unchanged, not rerun. No new
+migration, deployment, flags, credentials, policy, order or public message.
+[Evidence and exact external inputs needed](PHASE-D-QUALIFICATION-2026-12-08.md).
+
+## Phase D grouped uncertainty and stress reporting (December 7, source only)
+
+- [x] Paired release-month groups, equal within-group contract weights, decimal
+  differences, 256 deterministic draws and one-/three-month calendar blocks;
+  sparse bounds null, dependence/coverage/effective sample unknown.
+- [x] Fixed post-fit source delay/outage and +/-10pp bias scenarios retain labels
+  and calibration, with all-event coverage and same-event baseline deltas.
+- [x] Fee/spread/depth/execution-latency stresses remain explicitly unavailable;
+  no invented economics, model selection or acceptance from synthetic results.
+- [x] V3 registration pins plan/method; explicit `robustness` needs both saved
+  phases, source bindings, fresh authorization/gates and an immutable third row.
+  Dry-run, restart, old-history review and three-worker convergence pass.
+- [ ] Qualified original-release history/availability, real uncertainty and
+  independence validation, and actual fee/settlement/execution economics.
+
+Focused PostgreSQL **418 / 2,118**, one SQLite-only fixture skip; SQLite
+prediction/unit **412 / 2,009 pass**. Composer validation/platform, Pint and
+whitespace pass. Full PostgreSQL **1,362 tests / 8,969 assertions, two skips,
+zero failures/errors**, using
+`php -d memory_limit=256M vendor/bin/phpunit -c phpunit.pgsql.xml --stop-on-error`
+against the guarded test database. A sandbox socket denial was resolved by the approved dedicated
+test-database rerun. No new migration/backfill, runtime deployment/gate, provider/
+model, account/policy or order change; earlier pending `000052` stays separate.
+[Methodology, fixture findings, commands and next gates](PREDICTION-ROBUSTNESS.md).
+
+## Phase D log loss and frozen calibration (December 7, source only)
+
+- [x] Decimal natural-log loss with versioned numerical-only clipping, explicit
+  clipping counts, independent 80-place reference vectors and null empty scores.
+- [x] Fixed histogram fitted only on calibration examples/labels known before
+  validation, exact smoothing, sparse-bin/sample abstention and retained exclusions.
+- [x] Frozen artifact/source hash, training provenance, separate raw/calibrated
+  forecasts and matched-event validation/holdout metrics with full coverage.
+- [x] V2 manifests freeze methodology; original small fixture retained, larger
+  invented fixture exercises a fit. Calibration is slightly worse on both held-out
+  partitions, with no retuning or acceptance. No trade/P&L conclusion.
+- [x] Persisted-development artifact reused at holdout, v1 completed history
+  preserved, cross-manifest/fixture changes rejected; three-worker fit convergence.
+- [ ] Qualified real history/availability and accepted calibration/independence.
+  Next independent work: event-grouped uncertainty and prespecified stress studies.
+
+Focused PostgreSQL **399 tests / 1,900 assertions**, one SQLite-only fixture skip;
+SQLite prediction/unit **393 / 1,793 pass**. Composer validation/platform, targeted
+Pint and whitespace pass. Full PostgreSQL **1,343 tests / 8,751 assertions, two
+skips, zero failures/errors**, using
+`php -d memory_limit=256M vendor/bin/phpunit -c phpunit.pgsql.xml --stop-on-error`
+against the guarded test database. No deprecations remain. No new migration/backfill, runtime deployment/flag,
+account/policy, provider/model, paper or live order change. Pending `000052` stays
+separate. [Methodology, fixture findings and commands](PREDICTION-FORECAST-CALIBRATION.md).
+
+## Phase D official CPI release source (December 7, source only)
+
+- [x] Official BLS archive/revision/copyright review; bounded fixed-route manual
+  collector and strict exact-value/date/weekday/Eastern-time headline parser.
+- [x] Existing immutable document/read journals retain exact bytes, fresh receipt
+  times, original claims/rejections and content versions; atomic packet publish,
+  scoping, interruption/deduplication and three-process concurrency checks pass.
+- [x] Source-declared embargo separated from actual retrieval availability;
+  historical availability stays null, vintage stays candidate, all replay/paper/
+  execution qualification stays false. New default-off archive gate, CLI/dry run.
+- [ ] Successful native exact-byte acquisition and parsing: direct BLS request
+  returned **403 at 19:57:39 UTC**, December 7. Research-browser content is not a
+  substitute native archive. Original bytes/corrections and historical delivery
+  remain unqualified; no candidate is admitted into the fixture replay dataset.
+
+Focused PostgreSQL **363 / 1,705**, one SQLite-only fixture skip; new SQLite
+unit/feature **52 / 196 pass**; broader SQLite prediction/unit **357 / 1,601 pass**.
+Full PostgreSQL **1,307 tests / 8,556 assertions, two skips, zero failures/errors**,
+using `php -d memory_limit=256M vendor/bin/phpunit -c phpunit.pgsql.xml --stop-on-error`
+against the guarded test database. Composer validation/platform, targeted Pint and
+whitespace pass. No new migration/backfill, runtime deployment/configuration,
+broker/model call, policy or order change. Previous pending `000052` is separate.
+[Source review, exact native blocker, commands and next work](PREDICTION-CPI-RELEASE-ARCHIVE.md).
+
+## Phase D historical evaluation foundation (December 7, source only)
+
+- [x] Bounded synthetic initial/revision archive, availability cutoffs, exact
+  values, target/revision exclusion and chronological event-grouped splits.
+- [x] Shared CPI baseline frequency arithmetic, fixed initial-release methodology,
+  missing/latest/insufficient-evidence abstention, deterministic frozen replay.
+- [x] Actual-time operator-scoped manifest registration with exact archive bytes,
+  source/method/PHP/lockfile hashes; separate development/holdout actions, dry runs,
+  offline integrity review and one result per phase. New gate defaults off.
+- [x] Additive immutable `000052` with no backfill; PostgreSQL schema/trigger/
+  forward-only and three-process concurrency checks pass. No runtime migration.
+- [x] Exact Brier/reliability, matched-cohort 0.5 benchmark, explicit unknown
+  independent count/empty scores, and synthetic delayed/missing/revision stress cases.
+- [ ] Verified original-release archive and authoritative availability, historical
+  rules/outcomes, executable quotes/depth, actual fees and settlement applicability.
+- [ ] Fitted chronological calibration, sufficient independent events, log loss,
+  grouped uncertainty and broader sensitivity studies. Phase D stays partial.
+
+Focused PostgreSQL **308 tests / 1,456 assertions**, one SQLite-only fixture skip;
+SQLite prediction/unit **305 / 1,405 pass**. Composer validation and targeted Pint
+pass. Full PostgreSQL **1,254 tests / 8,334 assertions, two skips, zero failures
+or errors** with `php -d memory_limit=256M vendor/bin/phpunit -c phpunit.pgsql.xml --stop-on-error`.
+Composer platform and whitespace checks pass. A sandboxed PostgreSQL attempt could not access the socket; the approved
+rerun passed against the guarded test database. No dependency/frontend change,
+provider/model call, deployment, runtime flag, policy, paper or live order change.
+[Behavior, fixture results, operation and limitations](PREDICTION-MARKETS-PHASE-D.md).
+
+## Console regression repair (December 7, source only)
+
+- [x] Reproduced the existing console failure: the decision-history form exposed
+  `mcp.live.decision`, omitted from the test's explicit reviewed-action allowlist.
+  Reviewed the existing authenticated, account-scoped, throttled POST handler and
+  CSRF/confirmation tests; added that route to the allowlist and required it to
+  remain reachable. The test still rejects unreviewed forms and missing CSRF tokens.
+- [x] Focused console/decision-history checks pass on PostgreSQL and SQLite:
+  **9 tests / 251 assertions** on each; Composer validation, targeted Pint pass.
+- [x] Full PostgreSQL regression: **1,222 tests / 8,215 assertions, two skips,
+  zero failures/errors**, using
+  `php -d memory_limit=256M vendor/bin/phpunit -c phpunit.pgsql.xml --stop-on-error`
+  against the guarded test database. The first sandboxed attempt could not access
+  the PostgreSQL socket; the approved rerun passed. Whitespace checks pass.
+
+No application behavior, migration, dependency, runtime gate or deployment change.
+Actual paid-fee replay remains blocked by absent matching fills and missing retained
+liquidity/accumulator evidence; governing CPI terms/amendment applicability remains
+unresolved. Neither is fixed by changing tests. Next independent work is Phase D
+vintage-safe evidence/fixture replay; real-market paper admission remains blocked.
+[Source evidence and outstanding clarification questions](KALSHI-ACCOUNT-FEE-CONTEXT.md).
+
+## Prepared account fee context (December 7)
+
+- [x] Owner direct-account confirmation recorded in encrypted decision history (#3),
+  with unknown signup/source times left null and no policy/execution effect.
+- [x] Versioned encrypted research context, owned source binding and 300-second
+  freshness, latest-run/production checks, request/base conflicts and concurrency.
+- [x] Exact observed fee costs with null for no observations; no model replay or
+  entitlement inferred from empty history; no change to old fill fingerprints.
+- [x] Additive immutable `000051`, default-off gate, offline review and dry run.
+- [x] Committed/deployed `8012a6f` plus `927be35`; migration batch 32, verified
+  backup/isolated restores, unchanged 57 prior flags/environment and loaded agents.
+- [x] Native encrypted context 1/version 1, owner decision 3, current fee read and
+  stored document binding; dry run and readback with persistent gate off passed.
+- [ ] Broker fee-entitlement/replay and full governing rulebook/contract applicability.
+
+Focused PostgreSQL **282 / 1,543**, one SQLite-only fixture skip; final migration/
+concurrency **1 / 16 pass**; SQLite **272 / 1,293 pass**. Composer validation/platform,
+Pint/diff pass. No dependency/frontend-source change or backfill. Full regression
+completed: **1,220 / 8,127**, one pre-existing console allowlist failure
+(`mcp.live.decision`), two skips. The initial full process exceeded its 128 MiB
+memory budget in a large JSON fixture; final run used test-process-only 256 MiB,
+with production limits unchanged. Command:
+`php -d memory_limit=256M vendor/bin/phpunit -c phpunit.pgsql.xml --stop-on-error`.
+Verified **December 7, 15:44 UTC**. Native optional-field correction preserves the
+initial rejected fee-change record and uses a new UUID. Post-correction PostgreSQL
+**284 / 1,555**, one fixture skip; focused SQLite **35 / 161 pass**. Context records
+0.0001 as an assumption, no matching fills/settlements, unknown paid fees, and all
+qualification flags false. [Rollout, records and clarification questions](KALSHI-ACCOUNT-FEE-CONTEXT.md#verified-deployment-and-native-records).
+
+Commands: `vendor/bin/phpunit tests/Feature/PredictionMarkets tests/Unit/PredictionMarkets`;
+`vendor/bin/phpunit -c phpunit.pgsql.xml tests/Feature/PredictionMarkets tests/Unit/PredictionMarkets tests/Integration/KalshiFeeContextPersistenceTest.php tests/Integration/PredictionDocumentPersistenceTest.php tests/Integration/KalshiStreamPersistenceTest.php tests/Integration/PredictionObservationPersistenceTest.php tests/Integration/PredictionMarketFoundationTest.php tests/Integration/PredictionPaperConcurrencyTest.php tests/Integration/KalshiMonitoringPersistenceTest.php tests/Integration/SchemaPlacementTest.php`.
+
+## Local Kalshi document import and binding (December 7)
+
+Deployed **`c9aeec6`**, verified **14:19 UTC**, no migration. Encrypted backup/
+offsite and isolated **138-table / 1,066,778-row** restore passed; readiness/privacy/
+help/grants/cache checks pass. All **56 existing flags** and environment/migration
+state unchanged, new gate off. Authorized one-shot native import retained seven
+files; fresh 20-market discovery and sampled `KXCPI-26DEC-T0.0` binding pass core
+hashes, contract reference and conditional CPI fee-profile checks. Two target
+indexes lack that ticker; rulebook alignment still requires confirmation. Four
+research results and stored bytes verified with gates off. [Actual records](KALSHI-LOCAL-DOCUMENTS.md#verified-deployment-and-native-records).
+
+- [x] Explicit bounded PDF/CSV imports, fixed source claims, exact bytes/hash/local
+  acquisition; reject HTML challenge pages, symlinks, malformed and oversized files.
+- [x] Immutable scoped atomic archive, distinct receipts/deduplication, interrupted
+  claims, concurrent workers without HTTP, revocation and offline integrity review.
+- [x] Owned stored import/cost/snapshot/observation binding; conditional CPI fee
+  profile and literal rulebook-reference mismatch; no automatic semantic approval.
+- [x] Supplemental exact-ticker coverage, with absent/empty/multiple rows explicit.
+- [x] Native seven-file dry run, all reviewed hashes match, no HTTP/database writes.
+- [x] Native persisted seven-file import/readback and fresh conditional CPI binding,
+  with all permanent settings unchanged and qualification flags false.
+- [ ] Governing rulebook/contract applicability, current/account fees, vintage/
+  calibration and full real-market paper qualification.
+
+Focused PostgreSQL **271 / 1,491**, one SQLite-only fixture skip; SQLite **262 /
+1,255 passed**. Composer validation/platform, Pint/diff pass. No migration, backfill,
+dependency or frontend-source change. Final full PostgreSQL **1,209 / 8,073**, only
+the pre-existing console allowlist failure (`mcp.live.decision`), two skips. The
+oversized test fixture initially exhausted the full suite's memory budget; a sparse
+fixture fixes the test allocation and the final full run completes with no new
+failure. Final focused local import/persistence after that change: **15 / 96 pass**.
+Full command: `vendor/bin/phpunit -c phpunit.pgsql.xml --stop-on-error`.
+Deployment/native persisted evidence follows.
+[Behavior and import evidence](KALSHI-LOCAL-DOCUMENTS.md).
+
+Verification commands: `vendor/bin/phpunit tests/Feature/PredictionMarkets tests/Unit/PredictionMarkets`;
+`vendor/bin/phpunit -c phpunit.pgsql.xml tests/Feature/PredictionMarkets tests/Unit/PredictionMarkets tests/Integration/PredictionDocumentPersistenceTest.php tests/Integration/KalshiStreamPersistenceTest.php tests/Integration/PredictionObservationPersistenceTest.php tests/Integration/PredictionMarketFoundationTest.php tests/Integration/PredictionPaperConcurrencyTest.php tests/Integration/KalshiMonitoringPersistenceTest.php tests/Integration/SchemaPlacementTest.php`.
+
+## Kalshi fee-change evidence (December 7 UTC)
+
+Committed/deployed **`cb84b3b`**, verified **13:02 UTC**, no migration/backfill.
+Encrypted backup/offsite and isolated **138-table / 1,065,431-row** restore passed.
+Readiness/privacy/help/cache/grant/trigger checks passed; all **55 previous flags**,
+environment hash, migration count and research-row counts unchanged. New gate off;
+no new schedule or execution activation. Fresh document reads at **13:07 UTC**
+still returned 429. [Actual rollout and remaining blockers](KALSHI-FEE-CHANGE-EVIDENCE.md).
+
+- [x] Fixed public KXCPI series/event change routes, strict scope and bounded pages.
+- [x] Owned immutable cost/snapshot/observation binding; exact current fee drift,
+  explicit future changes/override clears and independently retained retrieval times.
+- [x] Rejection without partial evidence, interruption/concurrency/revocation guards,
+  scoped offline integrity review, new default-off gate and no order path.
+- [x] Native two-feed sample at 05:03:09 UTC, empty rows/terminal cursor, no writes.
+- [ ] Fee-PDF bytes and current rulebook: native sources still return 429.
+- [ ] Full settlement/fee applicability, vintage/calibration and real-market paper admission.
+
+Focused PostgreSQL **254 / 1,391**, one SQLite-only fixture skip; SQLite **246 /
+1,168 passed**. Composer validation/platform, Pint and whitespace pass. No migration,
+backfill, dependency or frontend-source change. Full serial PostgreSQL **1,192 /
+7,973**, only the pre-existing console allowlist failure (`mcp.live.decision`), two
+skips (existing environment + SQLite-only fixture). No new failure. Command:
+`vendor/bin/phpunit -c phpunit.pgsql.xml --stop-on-error`, guarded test database only.
+[Behavior, current sources and precise blockers](KALSHI-FEE-CHANGE-EVIDENCE.md).
+
+Commands: `vendor/bin/phpunit tests/Feature/PredictionMarkets tests/Unit/PredictionMarkets`;
+`vendor/bin/phpunit -c phpunit.pgsql.xml tests/Feature/PredictionMarkets tests/Unit/PredictionMarkets tests/Integration/PredictionDocumentPersistenceTest.php tests/Integration/KalshiStreamPersistenceTest.php tests/Integration/PredictionObservationPersistenceTest.php tests/Integration/PredictionMarketFoundationTest.php tests/Integration/PredictionPaperConcurrencyTest.php tests/Integration/KalshiMonitoringPersistenceTest.php tests/Integration/SchemaPlacementTest.php`.
+
+## Kalshi document archive and conditional bindings (December 7 UTC)
+
+Committed/deployed **`88a3ba3`**, verified by **04:56 UTC**; migration `000050`
+batch **31**. Encrypted backup/offsite copy and isolated **137-table / 1,057,016-row**
+restore passed. Readiness/privacy/CLI/grants/immutability/cache checks passed;
+all **54 existing flags** and `.env` hash unchanged. New document gate and existing
+prediction/stream gates off, no new schedule or trade. [Actual rollout](KALSHI-DOCUMENT-EVIDENCE.md#verified-deployment).
+
+- [x] Fixed public document collector; exact bytes/hash/URI/time; no redirects or retries.
+- [x] Additive immutable user-scoped archive and atomic request/result bindings;
+  deduplicated versions, separate retrieval receipts, interruption and concurrent claims.
+- [x] Owned cost/snapshot/observation fingerprints, reference matches and later
+  availability; never backdate qualification or rewrite the original study.
+- [x] Default-off document gate, scoped offline integrity review, no order/entry path.
+- [x] Native two-document dry run, both hashes match reviewed byte profiles, no writes.
+- [ ] Exact fee-PDF bytes/review: fixed endpoint returned HTTP 429 again at 04:44:15 UTC.
+- [ ] Full rulebook/settlement semantics, fee applicability and real-market paper admission.
+
+PostgreSQL prediction/unit/persistence/concurrency checks: **230 / 1,269 passed**.
+SQLite prediction/unit final: **223 / 1,055 passed**. Final PostgreSQL archive/
+persistence after the review-timing guard: **17 / 111**, one SQLite-only fixture
+skip. Full serial PostgreSQL **1,169 / 7,851**, one pre-existing console allowlist
+failure (`mcp.live.decision`), two skips (existing environment + SQLite-only fixture).
+No new failure. `vendor/bin/phpunit -c phpunit.pgsql.xml --stop-on-error` was run
+against the guarded test database; no runtime database was tested.
+Composer validation/platform, Pint
+and diff checks pass. No dependency/frontend change; migration `000050` is additive,
+no backfill. [Behavior, native evidence and blocked acceptance](KALSHI-DOCUMENT-EVIDENCE.md).
+
+Commands: `vendor/bin/phpunit tests/Feature/PredictionMarkets tests/Unit/PredictionMarkets`;
+`vendor/bin/phpunit -c phpunit.pgsql.xml tests/Feature/PredictionMarkets tests/Unit/PredictionMarkets tests/Integration/PredictionDocumentPersistenceTest.php tests/Integration/KalshiStreamPersistenceTest.php tests/Integration/PredictionObservationPersistenceTest.php tests/Integration/PredictionMarketFoundationTest.php tests/Integration/PredictionPaperConcurrencyTest.php tests/Integration/KalshiMonitoringPersistenceTest.php tests/Integration/SchemaPlacementTest.php`.
+
+## Kalshi authenticated stream capture (December 6 Central / December 7 UTC)
+
+Deployment follow-up: committed/deployed **`6c8cb20`**, verified by **2026-12-07
+04:02 UTC**. Migration `000049` applied as **batch 30** through the reviewed owner
+helper to `postgres` / `"mcp_trading"`. Both new encrypted evidence tables are empty,
+have enabled immutable triggers and runtime SELECT/INSERT grants; no pending
+migrations or backfill. Config cache is **0600**, with no owner connection cached.
+
+Encrypted backup **`mcp-trading-20261207T035643Z.dump.enc`**, **1,751,607,303 bytes**,
+verified and offsite `copied`. Isolated restore passed **135 tables / 1,056,046
+rows**, encrypted columns readable, scratch database dropped and zero remaining
+restore plaintext files. Independent remote retrieval is not established by copying.
+The maintenance window waited for one queued job and two bounded children to finish,
+then observed zero jobs/submitting dispatches/children before checkout. Locked
+dependency install, frontend build, config refresh and service restart completed.
+Readiness **200**, unauthenticated Kalshi access **302**, `/.env` **403** and new CLI
+help passed; only previously loaded agents were restored.
+
+All **53** previous effective feature flags and the private runtime environment file
+were verified unchanged. The **new native stream flag is false**; research,
+observations and paper remain false. Existing native monitoring continues under
+its prior settings. No persisted operator capture, new schedule, broker mutation,
+permission/policy change or entry activation was used as a deployment test. The
+two-book native preflight below was a separate, explicit in-memory candidate read.
+
+- [x] Explicit default-off manual native CPI subscription, fixed WSS/signing/channel
+  surface, shared native credentials, maintained locked client and bounded session.
+- [x] Contiguous subscription sequence, per-market clocks/UUIDs, snapshots/replacement,
+  exact deltas/depth, poisoning on gaps/reset and no retry/reconnect or guessed quotes.
+- [x] Separate server publication/delta/local receipt times. Observed 48 ms clock
+  skew is preserved with a bounded 0–250 ms transport allowance, never quote freshness.
+- [x] Encrypted immutable request/results, fresh owner/binding publication checks,
+  one persisted connection claim under concurrency, interruption/no-replay and offline
+  retained review after read flags/disconnection, with fixed counts-only CLI output.
+- [x] Live authenticated candidate preflight: two CPI books / three messages /
+  2,254 bytes at **03:40:31 UTC**, with no database writes or persistent flag change.
+- [x] Owner-helper pretend review of `000049` passed against verified `postgres` /
+  `"mcp_trading"`; 53 prior runtime flags captured privately before deployment.
+- [x] Exact committed release deployment and unchanged disabled stream gate verified.
+- [ ] Persisted operator capture/activation under separately configured read gates.
+- [ ] Hash-bound contract/fee review, original release vintages and calibration;
+  real-market paper/live eligibility stays blocked.
+
+[Scope, time semantics, commands and limits](KALSHI-STREAM-EVIDENCE.md).
+Final targeted PostgreSQL: **214 tests / 1,158 assertions passed**. SQLite prediction/
+unit tests: **207 / 956 passed**. Includes three concurrent private-capture workers,
+immutable triggers, encrypted annotations, schema placement and all prior prediction
+accounting/monitoring tests. Final full serial PostgreSQL: **1,152 tests / 7,740
+assertions, one pre-existing console allowlist failure and one skip**. The unchanged
+failure still omits `mcp.live.decision`; no shared console route/form was changed.
+Initial zero-tolerance native preflights were rejected for small clock skew; no
+timestamps were rewritten. An initial large-string stress fixture hit the shared
+JSON decoder limit before the wire-byte test; the fixture now uses many small fields
+to test the intended aggregate bound. The superseded broad run stopped on that
+fixture error; final verification uses the corrected fixture and clock tests.
+
+Locked client **amphp/websocket-client 2.0.2** adds 19 packages total, with **zero
+existing version changes**. Composer audit reports **34 advisories across eight
+pre-existing packages**, none for new dependencies; audit is not a pass and security
+remediation is separate. Composer validation/platform, Pint and diff checks passed.
+No frontend edit or build requirement in source; no scheduler or order surface.
+Migration `000049` adds two forward-only encrypted evidence tables, with no backfill.
+
+Commands:
+
+- `vendor/bin/phpunit -c phpunit.pgsql.xml tests/Feature/PredictionMarkets tests/Unit/PredictionMarkets tests/Integration/KalshiStreamPersistenceTest.php tests/Integration/PredictionObservationPersistenceTest.php tests/Integration/PredictionMarketFoundationTest.php tests/Integration/PredictionPaperConcurrencyTest.php tests/Integration/KalshiMonitoringPersistenceTest.php tests/Integration/SchemaPlacementTest.php`
+- `vendor/bin/phpunit tests/Feature/PredictionMarkets tests/Unit/PredictionMarkets`
+- `vendor/bin/phpunit -c phpunit.pgsql.xml --stop-on-error`
+- `composer validate --no-check-publish`, `composer check-platform-reqs`,
+  `composer audit --locked --format=json`, `vendor/bin/pint --dirty --test`,
+  `git diff --check`.
+
+## Kalshi research deployment verified (December 6 Central / December 7 UTC)
+
+Committed and deployed **`980745e`**, verified by **2026-12-07 03:15 UTC**. Reviewed
+forward-only migration `000048` applied as **batch 29** to `postgres` /
+`"mcp_trading"` through the existing private schema-owner helper. Both new evidence
+tables are empty, readable/insertable by `mcp_trading_runtime`, and have their
+enabled immutable-history triggers. No migration remains pending; no backfill.
+
+Fresh encrypted backup **`mcp-trading-20261207T031048Z.dump.enc`**, **1,751,357,843
+bytes**, verified and reported offsite `copied`. The isolated restore drill passed
+**133 tables / 1,055,301 rows**, encrypted columns readable, scratch database dropped
+and plaintext cleaned. Offsite copy does not prove independent remote retrieval.
+
+The native deployment script completed locked dependency installation, frontend
+build, configuration refresh and FPM restart. Scheduler/loaded workers were briefly
+interrupted after checking zero queued/reserved jobs, zero submitting dispatches
+and zero active bounded Artisan children; only previously loaded agents were
+restored. No manually triggered schedule or broker mutation was a deployment test.
+Readiness returned **200**, unauthenticated Kalshi access **302**, and `/.env` **403**.
+Both new CLI help commands loaded successfully.
+
+All **52** previously captured effective feature flags and the private runtime
+environment file were verified unchanged. The new observation flag is **false**;
+research and paper flags remain **false**. Existing native Kalshi account/scheduled/
+history reads remain enabled. Configuration cache is **0600**, with no schema-owner
+connection cached. New-path live preflight, research activation and execution-grade
+qualification remain open; no paper/live order capability was activated.
+
+The completed source verification remains **183 / 1,009** targeted PostgreSQL,
+**177 / 827** SQLite, and **1,121 / 7,591** full PostgreSQL with the one pre-existing
+console allowlist failure and one skip. No application code changed for rollout.
+
+### Preparation evidence
+
+The owner requested committing and deploying the two tested research increments.
+The runtime checkout is clean at `62d3255`; its local origin is this development
+repository. Read-only preflight verified database `postgres`, quoted schema
+`"mcp_trading"`, restricted role `mcp_trading_runtime` and owner `admin`. The owner
+helper's selected-path pretend review of `000048` passed: two additive evidence
+tables, foreign/unique constraints and immutable triggers, with no backfill.
+All 52 existing effective feature flags were captured privately for comparison.
+Research/paper are off; existing native Kalshi monitoring/scheduled/history reads
+are on. Release will preserve those values and keep the new observation gate off.
+
+Release procedure: commit the reviewed files, fresh encrypted backup and isolated
+restore drill, drain existing work during a brief scheduler/worker maintenance
+interruption, deploy the exact commit through the existing script with the private
+owner migration helper, then verify schema/grants/immutability, private cache,
+unchanged environment/flags, readiness and endpoint privacy before restoring only
+previously loaded services. No research activation, account policy or trading
+permission change is included. Actual commit/backup/deployment evidence follows
+only after successful verification; this preparation is not a deployment claim.
+
+## Kalshi contract-bound cost studies — source increment (December 6, 2026)
+
+- [x] Exact versioned hypothetical single-order fill fees: microdollar ceiling,
+  explicit balance precision, negative cash-flow floor, partial-fill carry/rebates
+  and mixed maker/taker liquidity, with independent worked examples.
+- [x] Owned observation/snapshot binding, bounded current market/event/series GETs,
+  contract/rule/document-reference change detection and paired event fee overrides.
+- [x] Flat/unknown fee models, changed/closed contracts and unknown fee entitlement
+  cannot become zero costs, actual fills, forecast outputs or entry eligibility.
+- [x] Shared immutable read journal preserves depth request fingerprints, claim
+  concurrency, interruption/no-replay behavior and publication authorization.
+- [x] New CLI with explicit hypothetical fill inputs, conditional totals and all
+  entry gates retained; source defaults and existing runtime settings unchanged.
+- [ ] Authenticated timestamped stream capture, hash-bound document/fee applicability
+  review, first-release vintages and calibration before real-market paper entries.
+- [x] Operator deployment/migration and unchanged disabled research gates verified
+  in `980745e`; see the deployment checkpoint above.
+- [ ] New detail/event path live preflight and activation; account identity/cash-flow
+  completeness and bounded demo execution remain open.
+
+[Behavior, commands, model assumptions and source contracts](KALSHI-CONTRACT-COST-STUDIES.md).
+Targeted PostgreSQL **183 tests / 1,009 assertions passed**; SQLite prediction/unit
+tests **177 tests / 827 assertions passed**. Includes original depth concurrency and
+three concurrent cost workers with exactly one three-GET sequence, immutable results,
+schema placement and rollback/redeployment checks. No additional migration; this
+increment reuses pending `000048`. No operator DDL, brokerage mutation, flag/policy
+change, schedule, dependency update, frontend edit or paid model call.
+
+Commands:
+
+- `vendor/bin/phpunit -c phpunit.pgsql.xml tests/Feature/PredictionMarkets tests/Unit/PredictionMarkets tests/Integration/PredictionObservationPersistenceTest.php tests/Integration/PredictionMarketFoundationTest.php tests/Integration/PredictionPaperConcurrencyTest.php tests/Integration/KalshiMonitoringPersistenceTest.php tests/Integration/SchemaPlacementTest.php`
+- `vendor/bin/phpunit tests/Feature/PredictionMarkets tests/Unit/PredictionMarkets`
+- `vendor/bin/phpunit -c phpunit.pgsql.xml --stop-on-error`
+- `composer validate --no-check-publish`, `composer check-platform-reqs`,
+  `vendor/bin/pint --dirty --test`, `git diff --check`.
+
+Full serial PostgreSQL: **1,121 tests / 7,591 assertions, one existing failure,
+one skip**. The unchanged console action allowlist still omits `mcp.live.decision`;
+no shared UI/route/allowlist file changed. Composer validation/platform, final Pint
+and `git diff --check` passed. No frontend build was required because no assets or
+views changed. New detail/event provider paths were not exercised live; HTTP and
+failure contracts are verified with fakes and primary documentation. Next:
+authenticated timestamped provenance and hash-bound semantic/fee review, preserving
+all entry gates.
+
+## Kalshi market-data observations — source increment (December 6, 2026)
+
+- [x] Separately default-off manual public CPI book batch and fixed series reads;
+  owned snapshot scope, exact decimals, identity/order checks and bounded transport.
+- [x] Exact opposite-outcome bid-to-ask conversion; empty/one-sided books remain
+  unknown, and missing authoritative source time cannot be replaced by retrieval.
+- [x] Immutable staged requests and terminal results; concurrent claim, changed-input
+  rejection, no replay after interruption, authorization recheck and sanitized failures.
+- [x] Additive migration `000048` tested only on the dedicated PostgreSQL fixture;
+  placement, immutable triggers, concurrency and destructive-rollback refusal verified.
+- [x] Credential-free public adapter preflight passed: two CPI books / 90 bid levels
+  and normalized series metadata at **22:58:53.012529 UTC**. No database write.
+- [x] Runtime source/migration deployed in `980745e`, with the observation gate off.
+- [ ] Observation activation and persisted native operator read.
+- [ ] Authoritative book times, exact per-market rules and applicable fee versions,
+  original-release vintages and calibration; real-market paper entries stay blocked.
+- [ ] Canonical account identity/cash-flow completeness, bounded demo execution and
+  a separately activated production execution boundary.
+
+[Behavior, commands, source contracts and limitations](KALSHI-MARKET-DATA-EVIDENCE.md).
+Focused PostgreSQL: **145 tests / 848 assertions passed**, including all prediction
+feature tests, observation/foundation/paper concurrency, Kalshi persistence and schema
+placement. SQLite prediction features: **139 tests / 675 assertions passed**.
+Full serial PostgreSQL: **1,083 tests / 7,430 assertions, one existing failure,
+one skip**. The failure is the unchanged console-action allowlist missing
+`mcp.live.decision`, already documented before this increment. No shared UI, route
+or action-allowlist file changed. Composer validation/platform, targeted Pint and
+`git diff --check` passed. No frontend build was required because assets/views
+are unchanged.
+
+Commands:
+
+- `vendor/bin/phpunit -c phpunit.pgsql.xml tests/Feature/PredictionMarkets tests/Integration/PredictionObservationPersistenceTest.php tests/Integration/PredictionMarketFoundationTest.php tests/Integration/PredictionPaperConcurrencyTest.php tests/Integration/KalshiMonitoringPersistenceTest.php tests/Integration/SchemaPlacementTest.php`
+- `vendor/bin/phpunit tests/Feature/PredictionMarkets`
+- `vendor/bin/phpunit -c phpunit.pgsql.xml --stop-on-error`
+- `composer validate --no-check-publish`, `composer check-platform-reqs`,
+  `vendor/bin/pint --dirty --test`, `git diff --check`.
+
+No operator migration, deployment, runtime flag/policy/credential change, scheduler,
+frontend edit or paid model call. No order/preview/cancel/funding path was added or
+called. Source defaults remain off. The existing explorer/evaluation/paper engine
+does not consume these observations. Next: timestamped provenance and verified
+per-market rule/cost binding before real-market paper qualification.
+
+## Kalshi scheduled reconciliation and prepared limits (December 6, 2026)
+
+- [x] Default-off five-minute GET-only schedule, native background-child retention,
+  stable present-slot UUIDs, overlap/active-read protection and no retries/backfills.
+- [x] Gated current/settled/archive traversal, stable-cutoff checks, economic overlap
+  deduplication, archival fill evidence and explicit handoff/settlement-detail gaps.
+- [x] Encrypted immutable policy proposals with owned decision/source references,
+  base-version concurrency, exact caps, fee inclusion and bonus/deposit exclusions.
+- [x] Account-scoped dashboard shows archive observations and prepared-only policy.
+- [x] Production history read succeeded at 21:46:35 UTC with empty selected-scope
+  settled positions/combined orders/combined fills; handoff uncertainty remains explicit.
+- [x] Deployed migration `000047`, activated scheduled/history reads, verified a
+  native scheduler-produced slot and prepared the private owner proposal at runtime.
+- [ ] Qualified real-market data, identity/cash-flow completeness, demo execution,
+  enforced submission-time policy and separate production execution activation.
+
+[Commands, source boundaries and rollback](KALSHI-SCHEDULED-RECONCILIATION.md).
+Final targeted PostgreSQL: **118 tests / 695 assertions** including existing prediction
+foundations/concurrency/placement plus native sync/policy races and immutable policy
+history. Final SQLite: **113 tests / 542 assertions**. Full serial PostgreSQL:
+**1,056 tests / 7,277 assertions, one existing failure, one skip**. The sole failure
+remains the unchanged console-action allowlist missing `mcp.live.decision`.
+Composer validation/platform, Pint and frontend build passed. Owner migration pretend
+review passed against the verified runtime schema. A schedule-registration test
+caught placement below the legacy guard; the registration was moved before that
+return and verified with every legacy schedule disabled. No legacy flag was enabled.
+Source defaults remain off; execution is not implemented or activated by this increment.
+
+Runtime evidence: deployed **`62d3255`** after encrypted verified backup
+`mcp-trading-20261206T214907Z.dump.enc` (**1,749,253,325 bytes**, encrypted offsite copy
+reported copied). Reviewed forward migration `000047` applied to the existing
+verified `postgres` / `"mcp_trading"` schema; no pending migration remains. Only
+`KALSHI_SCHEDULED_READS_ENABLED` and `KALSHI_HISTORY_READS_ENABLED` were newly enabled;
+all prior captured feature flags, including native account reads and existing equity
+execution configuration, were read back unchanged. Private environment backup and
+owner-only config cache were verified. No new LaunchAgent or task resumption.
+
+The existing scheduler log records `kalshi:reconcile --once` launched in background
+at **21:55:12 UTC**. Native run **2** completed at **21:55:14.584720 UTC** with the
+expected deterministic scheduled-slot UUID and archive pages complete. No manual
+reconcile command or generic `schedule:run` was used to trigger this acceptance read.
+The installed scheduler's `AbandonProcessGroup=true` was read back, and the child's
+persisted result proves it survived the scheduler parent. Selected-scope settled
+positions and combined orders/fills remain empty; handoff uncertainty and unknown
+canonical broker identity remain explicit. This is one observed successful slot,
+not proof of uninterrupted future availability or complete historical performance.
+
+Prepared encrypted policy **1 / version 1**, referencing original private owner-risk
+decision **1** and fresh scheduled observation **2**. It is **prepared_only** with
+`execution_authorized=false`; actual values remain outside repository documentation.
+Current phase authorization is separately preserved in encrypted owner note **2**.
+No active policy, demo/live order, cancellation, funding, LLM loop or broker permission
+change was introduced. The dashboard returned **200** with archive/proposal content,
+readiness returned **200**, and unauthenticated Kalshi access returned **302**.
+No independent browser visual review was performed. Unrelated math-skill files are
+untouched. Next: qualified market data and a bounded demo execution milestone, with
+identity/cash-flow gaps resolved before any separately activated production boundary.
+
+## Kalshi monitoring — persistent native reads (December 6, 2026)
+
+- [x] Existing-operator native credential binding, Laravel encryption, immutable
+  owner/environment/key scope, separate demo/production and local disconnection.
+- [x] Staged idempotent collection, all-page validation, exact decimals and source
+  provenance, atomic encrypted publication and retained last-valid observations.
+- [x] Immutable persistent fill deduplication/conflict rejection, observed broker
+  user-ID consistency and explicitly unattributed broker orders/position changes.
+- [x] Authenticated account-scoped dashboard and encrypted immutable owner notes
+  retaining recommendation/choice/provenance/times separately, with no execution effect.
+- [x] PostgreSQL concurrent bind/sync request checks, immutable triggers, scope
+  protection, outage/interruption/revocation and stale-data checks.
+- [x] Owner email verified as an existing authorized operator in the deployed app;
+  no login or authorization grants created in either database.
+- [x] Native production collection succeeded at 21:20:35 UTC after balance spacing
+  repair; empty positions/recent orders/fills/settlements in primary event exchange 0.
+  A prior 429 failed closed, with no automatic retry. Canonical account identity
+  remains unknown when no order history exists.
+- [x] Runtime rollout/binding: verified deployment, additive migrations, encrypted
+  credentials, completed read and authenticated dashboard; actual evidence below.
+- [ ] Archived history, other subaccounts/exchanges, canonical identity/key rotation,
+  cash-flow/promotional-credit reconciliation, qualified real-market entries, applied
+  versioned risk policy, demo execution and a production order boundary.
+
+[Source behavior, commands and limitations](KALSHI-MONITORING.md).
+Migration `000046` adds five account-scoped monitoring/evidence tables, with no
+backfill or destructive rollback. `000043`–`000045` remain required for the earlier
+prediction source and immutable-history function. No new scheduler or Kalshi write
+capability. Exact decimal arithmetic, native signing and the existing operator gate
+are reused; unrelated math-skill files are preserved.
+
+Verification: final targeted PostgreSQL **108 tests / 635 assertions**; SQLite
+**103 tests / 490 assertions**. Full serial PostgreSQL
+regression: **1,046 tests / 7,216 assertions, one existing failure, one skip**.
+The existing failure is the unchanged `ConsoleInterfaceTest` action allowlist missing
+`mcp.live.decision`. Composer validation/platform, Pint, frontend build and diff
+checks passed. Owner migration pretend against the verified runtime schema passed;
+this is review evidence, not proof of applied DDL. Next milestone remains read-only
+coverage/canonical binding and owner-policy preparation before any execution work.
+
+Runtime evidence: deployed **`ace8158`** after encrypted verified backup
+`mcp-trading-20261206T212233Z.dump.enc` (**1,749,049,528 bytes**, encrypted offsite copy
+reported copied). Four reviewed additive migrations `000043`–`000046` applied to the
+verified `postgres` / `"mcp_trading"` schema using the separate schema owner; no
+pending migration remains. The first deployment attempt stopped before migrations
+because npm was absent from that shell PATH; the documented verified Node path
+completed the same deployment. No unrelated runtime source or permissions changed.
+
+The explicitly supplied existing login was verified as an existing operator and
+bound to native connection **1**. At **21:26:24 UTC**, persistent production run **1**
+completed with empty selected-scope positions/recent orders/fills/settlements.
+Credential content and private account values are omitted here. Native credentials
+are encrypted, app config cache is owner-only, and only the new Kalshi read flag
+was persistently enabled. Existing equity connection count and all previous runtime
+feature flags were read back unchanged. Both prediction entry flags remain off.
+Encrypted retrospective owner-discussion record **1** preserves recommendation and
+actual choice separately; it applies no policy and permits no order.
+
+Authenticated route rendering returned **200**, showed the saved observation and
+owner decision without private-key material. Actual readiness returned **200**,
+unauthenticated `/mcp/kalshi` returned **302** to login, and `/.env` returned **403**.
+No independent browser visual review was performed. The dashboard reads stored
+observations; **sync is explicit/manual, with no new recurring collector or trading
+schedule**. After five minutes the retained observation is marked stale. Production
+writes/preview/cancellation/funding were not used as tests or performed by this work.
+Unrelated math-skill files remain untouched. No Kalshi automated trading is active.
+
+## Kalshi onboarding — native read preflight (December 6, 2026)
+
+- [x] Confirmed two owner-installed Kalshi MCP connections through connected-app
+  permissions; no duplicate connection or permission changes.
+- [ ] MCP portfolio tool invocation: Kalshi tools are absent from this chat's
+  exposed inventory despite confirmed authorization.
+- [x] Independently gated fixed native balance GET with mandatory environment,
+  primary subaccount/event exchange scope, exact-dollar parsing and provenance.
+- [x] Native RSA-PSS/SHA-256 and raw Ed25519 signatures, owner-only credential-file
+  CLI, sanitized failures, bounded requests and no retry/redirect/order surface.
+- [x] Owner-authorized production read with the supplied native Ed25519 key:
+  authentication and balance schema verified at 21:05:03 UTC. Financial values and
+  credentials remain outside repository documentation/fixtures.
+- [ ] Persistent app account/operator binding: no operator is configured in the
+  source checkout; the guarded CLI operator acceptance check is not complete.
+- [ ] Full holdings/orders/fills reconciliation, encrypted account decision history,
+  versioned risk policy, data qualification, demo execution/recovery and an explicitly
+  activated venue execution boundary. Automated Kalshi trading remains unimplemented.
+
+[Connection boundaries and operator procedure](KALSHI-CONNECTION-SETUP.md).
+No migration/backfill, dependency upgrade, frontend change, deployment or persisted
+runtime flag change. The production read enabled its gate only in that process.
+No account funding, order, cancellation, transfer or trading activation occurred.
+The supplied private-key file was tightened to owner-only permissions.
+
+Verification: PostgreSQL and SQLite `KalshiAccountReadTest` each passed **12 tests /
+57 assertions**, including failure statuses, malformed/stale-contract fields,
+precise signatures and private-file/operator refusals. Composer validation/platform,
+Pint and diff checks passed. The serial full PostgreSQL regression before the final
+Ed25519 test addition ran **1,033 tests / 7,111 assertions**, with one known existing
+`ConsoleInterfaceTest` failure (allowlist omits `mcp.live.decision`) and one skip.
+An earlier overlapping PostgreSQL run was discarded and rerun serially; no operator
+database was involved. Next increment: persistent native account binding and
+complete read-only portfolio reconciliation, preserving all execution gates.
+
+## Prediction markets — Phase C fixture accounting (December 6, 2026)
+
+- [x] Separate immutable synthetic accounts with a frozen versioned $100 default
+  policy, request-idempotent opening cash and exact-decimal balanced journals.
+- [x] Account-locked cash/holding reservations and event/group/total risk caps,
+  conservative synthetic EV, opposing-side rejection and audit of valid denials.
+- [x] Strictly later, fresh, latency-aware book fills, adverse shared fill math,
+  partial fills, depth consumption, cancellation, expiry and risk-reducing exits.
+- [x] Pending/contested, YES/NO, void and versioned corrected fixture settlements;
+  retries do not duplicate cash, and unfunded corrections pause without overdraft.
+- [x] Reconciliation, unavailable marks, persistent drawdown/operator/integrity
+  pauses, rollback/restart checks and recovery with entry gates off.
+- [x] Explicit fixture demonstration, read-only owned account/journal UI and CLI.
+  Phase B's research output remains non-eligible and cannot authorize these orders.
+- [ ] Real-market paper entries: still blocked pending verified per-market rules,
+  quote/depth source times, original release vintages, costs and calibration.
+- [ ] Phase D: point-in-time historical evaluation, beginning with vintage-safe
+  evidence/fixture replay; do not claim tradable P&L from incomplete history.
+
+[Source boundaries, commands, manual ledger review and limits](PREDICTION-MARKETS-PHASE-C.md).
+Migration `000045` adds seven immutable paper tables; existing research/legacy
+portfolios are preserved. No backfill, operator DDL, deployment, scheduler,
+credential, execution-policy, capital or brokerage mutation. Both development
+prediction flags were read back **false**. No dependency upgrade or second strategy
+engine: shared decimal/adverse-fill arithmetic is reused; the binary accounting
+adapter has no market-data or broker client. Concurrent unrelated math-skill files
+were observed and left untouched.
+
+Actual checks:
+
+- `composer validate --no-check-publish`, `composer check-platform-reqs`,
+  `npm run build`, targeted Pint and `git diff --check`: passed.
+- Final guarded PostgreSQL:
+  `vendor/bin/phpunit -c phpunit.pgsql.xml tests/Feature/PredictionMarkets tests/Integration/PredictionPaperConcurrencyTest.php tests/Integration/PredictionMarketFoundationTest.php tests/Integration/SchemaPlacementTest.php`:
+  **84 tests / 477 assertions passed**. Includes independent concurrent workers for
+  opening credit, capacity admission, shared-depth fills and settlement, all seven
+  new tables' immutable triggers, placement and down-refusal/redeployment.
+- SQLite `vendor/bin/phpunit tests/Feature/PredictionMarkets`:
+  **80 tests / 356 assertions passed**. Decimal text storage avoids SQLite numeric
+  affinity introducing binary floats; PostgreSQL remains authoritative.
+- Full `vendor/bin/phpunit -c phpunit.pgsql.xml --stop-on-error`:
+  **1,022 tests / 7,059 assertions, one existing failure, one skip**. Failure remains
+  `ConsoleInterfaceTest::test_populated_pages_protect_every_form_and_expose_only_reviewed_actions`:
+  the pre-existing action allowlist omits `mcp.live.decision`. It was reproduced on
+  the original UI/routes during Phase A; no existing allowlist or form changed.
+
+Synthetic acceptance: $100 opening cash, three contracts reserved, two later fills
+at adverse .55/.56 with .02 fee each, one remainder expired, declared YES payout $2.
+Ending cash/NAV **$100.85**, fees **$0.04**, realized net **$0.85**, zero held quantity/
+reserve and balanced journals. This is fixture arithmetic, not actual returns.
+Research refusal is retained separately; no uncalibrated forecast becomes a signal.
+
+Only `mcp_trading_test` / `mcp_trading` was migrated. No browser visual review,
+operator migration/runtime grants, live provider-to-simulation integration,
+real-market settlement or investment-performance acceptance was performed. The
+fixture-only accounting milestone is complete; broader data gates remain open.
+Rollback disables fixture entry gates and keeps history. There is no automatic
+resume/reset path. Next: Phase D data/replay foundations, preserving all entry gates.
+
+## Prediction markets — Phase B research (December 6, 2026)
+
+- [x] Fixed read-only Kalshi headline monthly CPI and BLS SA CPI-U adapters, with
+  exact numeric lexemes, bounded requests/pagination, no credentials or redirects,
+  explicit unavailable capabilities and no automatic retries.
+- [x] Immutable operator-scoped evidence/forecasts/side evaluations, point-in-time
+  availability at retrieval, UTC microsecond cutoffs and idempotent atomic results.
+- [x] Versioned independent descriptive baseline with samples, abstention, unknown
+  effective sample size and conservative `[0,1]` uncertainty. Missing costs yield
+  unavailable EV, never zero fees or a paper-entry signal.
+- [x] Exact-decimal hypothetical binary economics and explorer provenance/benchmarks.
+- [x] Dot provider review, independent local public connectivity checks, fake-HTTP
+  failure tests and PostgreSQL concurrent deduplication/immutability checks.
+- [ ] Execution-grade data gates: exact per-market rule/version binding, release
+  vintage evidence, quote/depth timestamps, versioned verified costs and calibration.
+- [x] Phase C fixture-only accounting: see the newer checkpoint above; real-data gates remain closed.
+
+[Behavior, file responsibilities, sources, commands and remaining limits](PREDICTION-MARKETS-PHASE-B.md).
+Source extends the preserved uncommitted Phase A increment. Migration `000044` adds
+`pm_evidence`, `pm_forecasts`, `pm_evaluations` using the existing schema/history
+trigger; no backfill, operator migration, deployment, scheduler, policy, credential,
+capital allocation or write-flag change. Both prediction flags remain false. The
+existing engine and broker boundaries are unchanged; no second engine, paid AI or
+order path. The CPI fixture now explicitly uses the monthly baseline profile.
+
+Actual application read-only check at **13:23:37 Central, December 6**: 20 validated
+Kalshi CPI markets and 33 usable BLS index observations; missing `2025-10` preserved.
+No runtime database write. Quote source time remains unknown. BLS values are current
+vintage, not first-release history. Dot independently reviewed official sources;
+its inability to verify live JSON is distinguished from local successful checks.
+
+Final commands/results:
+
+- `vendor/bin/phpunit -c phpunit.pgsql.xml tests/Feature/PredictionMarkets tests/Integration/PredictionMarketFoundationTest.php tests/Integration/SchemaPlacementTest.php`:
+  **69 tests / 319 assertions passed**, including three concurrent research workers,
+  deduplication, all seven tables' immutable triggers and schema placement.
+- `vendor/bin/phpunit tests/Feature/PredictionMarkets`: **66 / 247 passed**.
+- `vendor/bin/phpunit -c phpunit.pgsql.xml --stop-on-error`: **1,007 tests / 6,899
+  assertions, one existing failure, one skip**. The failure remains
+  `ConsoleInterfaceTest::test_populated_pages_protect_every_form_and_expose_only_reviewed_actions`,
+  whose existing action allowlist omits `mcp.live.decision`; reproduced against the
+  original shared UI/routes during Phase A. No allowlist/form was altered here.
+  Final focused tests include the subsequent raw-provenance/time-zone refinements.
+- `composer validate --no-check-publish`, `composer check-platform-reqs`, `npm run
+  build`, targeted Pint and `git diff --check`: passed.
+
+Migrations/tests ran only on the guarded `mcp_trading_test` / `mcp_trading` target.
+No historical forecast quality, P&L, calibrated odds or trade readiness is claimed.
+First-release parsing, real fee application, executable-depth/settlement acceptance,
+full synthetic accounting demo, visual browser review and deployment remain unverified.
+Next milestone is Phase C's isolated simulation foundation; data gates stay closed.
+
+## Prediction markets — Phase A foundation (December 6, 2026)
+
+- [x] Review supplied specification against current code, lockfiles and repository invariants.
+- [x] Default-off operator-scoped synthetic research ingestion, immutable PostgreSQL history,
+  bounded/atomic pagination, validated contract rules/decimals/times, sanitized run outcomes,
+  authenticated market explorer, and exclusion of shared live-account controls.
+- [x] Focused failure, concurrency, schema, rollback-refusal and redeployment checks.
+- [x] Phase B research path: see the newer checkpoint above; execution-grade gates remain open.
+- [x] Phase C fixture-only ledger/fills/settlement; see the newer checkpoint.
+- [ ] Phases D–E: historical evaluation and research review.
+
+Source reviewed: clean `f67d68a` checkout; supplied specification retained unchanged at
+`PREDICTION_MARKET_ENGINE.md`. This source increment adds migration `000043` with four
+foundation tables; no backfill, runtime DDL, deployment, scheduler/flag change, cash allocation,
+broker mutation or external provider call. Both new feature flags remain false. No new
+package, second strategy engine or paid AI path. [Review, file map, operation and limits](PREDICTION-MARKETS.md).
+
+Commands actually run: `composer validate --no-check-publish`, `composer check-platform-reqs`,
+`npm run build`, `vendor/bin/pint --dirty --test`, `git diff --check` passed. Final SQLite
+`vendor/bin/phpunit tests/Feature/PredictionMarkets/FoundationTest.php`: **34 tests / 122 assertions**.
+Final guarded PostgreSQL `vendor/bin/phpunit -c phpunit.pgsql.xml tests/Integration/SchemaPlacementTest.php tests/Feature/PredictionMarkets tests/Integration/PredictionMarketFoundationTest.php`:
+**37 tests / 182 assertions**, including three concurrent fixture workers and update/delete
+trigger enforcement. Migrations ran only on `mcp_trading_test` / `mcp_trading`.
+
+Broad regression `vendor/bin/phpunit -c phpunit.pgsql.xml --stop-on-error` completed
+**974 tests / 6,757 assertions, 1 existing failure, 1 skip**. Failure:
+`ConsoleInterfaceTest::test_populated_pages_protect_every_form_and_expose_only_reviewed_actions`
+omits `mcp.live.decision` from its allowlist although the existing Control Center renders that
+form. Reproduced separately with HEAD routes and shared layout temporarily restored
+(**1 test / 81 assertions, same failure**); those files were restored afterward. No existing
+allowlist or form changed to conceal it. The final focused run covers the additional research
+live-control isolation regression added after broad test enumeration. Initial migration-reset
+errors were corrected with `CREATE OR REPLACE FUNCTION`; schema rebuild/redeployment now pass.
+
+Not verified: real providers, forecast/economic quality, paper accounting/fills/settlements,
+full synthetic end-to-end acceptance, browser visual review or runtime deployment. Phase A
+is the completed milestone; the whole engine remains unfinished. Rollback disables the
+feature and retains immutable tables; migration down deliberately refuses destruction.
+Next milestone: Phase B, using one documented provider and one authoritative evidence category.
+
 ## Session workflow
 
 M5 development resumed, October 21, 2026: verified runtime `3f60571` already contains the experiment UI and two completed queued CRM/MSFT comparisons (all variants have zero closed trades; no new experiment started). Added source-only `stored_cadence_v2`: explicit session phase/as-of, completed-window denominators, exact-close/future-local-record exclusion, distinct symbol counts, timestamp diagnostics and observed usable-quote cadence. Shared `StoredStrategyQuote` keeps reporting and signals on the same scoped/provenance/completeness/decimal/freshness checks; no policy or execution change. Composer validation and installed-version inspection passed; focused SQLite **21 / 85**, full guarded PostgreSQL **616 / 4,512**, then final PostgreSQL report checks **7 / 31** after the elapsed-cycle field, plus Pint/diff checks passed. A separate diagnostic read-only PostgreSQL transaction measured the new report without deploying: at 11:19 Central, 1,024 observations / 32 symbols, 31/33 completed windows (93.9%), 1,005 quote-admissible observations at recording. This is partial session evidence, not full-day acceptance or trade readiness. No migrations/backfill, frontend change/build, runtime configuration/deployment, forward-ledger write or broker/model request. Earlier PHP/Herd work preserved. [Evidence, real report and next steps](M5-COLLECTION-READINESS-EVIDENCE.md). Next: reviewed reporting deployment, completed-session measurement and controlled forward-paper prerequisites; parameter controls and broader point-in-time evaluation remain open. M5 partial; M6 unstarted.

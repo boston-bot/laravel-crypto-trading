@@ -346,6 +346,11 @@ if (config('crypto.fee_refresh_enabled')) {
     Schedule::command('mcp:crypto-fees --scheduled')->hourlyAt(7)->withoutOverlapping(10);
 }
 
+// Outbound GET-only Kalshi reads; independent of every legacy/live strategy gate.
+if (config('kalshi.account_reads_enabled') === true && config('kalshi.scheduled_reads_enabled') === true) {
+    Schedule::command('kalshi:reconcile --once')->everyFiveMinutes()->runInBackground()->withoutOverlapping(2);
+}
+
 if (! config('mcp.legacy_schedules_enabled')) {
     return;
 }
