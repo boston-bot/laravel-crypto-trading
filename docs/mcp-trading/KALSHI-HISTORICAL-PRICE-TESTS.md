@@ -469,3 +469,80 @@ before its close. The first in-window read was the 15:15 market at 15:05:02.23 U
 (597.765 s before close): YES 0.69 / 0.70, mid 0.695, `no_trade`. The rule, window
 and evaluation date above are fixed for the whole capture; deployment and
 verification evidence is in the development checklist.
+
+## Cross-market pre-registration: L10 on other fast-settling series (recorded 2026-12-10 16:32 UTC, before any of their prices or outcome rates were read)
+
+The open question after round 2 is whether the L10 long-shot result is a general
+pattern in fast-settling Kalshi markets or a one-series fluke. This test applies the
+round-2 rule, unchanged, to other series. Only the public `/series` listing and the
+settled-market listings (ticker, open/close time, strike, result field unread) had been
+downloaded when this section was written. No candle, quote or outcome rate from any
+of these series had been read. Script: `research/kalshi/l10_cross_market.py`.
+
+**Discovery (2026-12-10).** The `/series` endpoint lists 17,774 series; 150 have
+frequency `fifteen_min` or `hourly` (test series excluded). Settled markets were
+counted for all 150 (listings capped at 40 pages per endpoint, so counts of 40,000+
+or 80,000+ are lower bounds). 77 series have at least 2,000 settled markets, every
+one of them with `quadratic` fees at multiplier 1; 61 have none and 12 have fewer than
+2,000. Of the 77, 22 are one binary market per event (all 15-minute up/down series,
+314,763 settled markets together) and 55 are multi-strike ladders or multi-outcome
+events (every hourly series, the 15-minute "Coin Race", the hourly temperature
+series). Ladders are a different regime, with most strikes deep out of the money, so
+only one-market-per-event series are candidates here. Fee-change history
+(`/series/fee_changes`) is empty for every tested series, so the multiplier is 1
+throughout. Daily series were not counted: up/down contracts settle once a day and
+cannot reach 2,000 markets.
+
+**Series tested (fixed before any price was read).** Seven series across three asset
+classes, chosen for size and variety, with a download budget of about 63,000 candle
+requests at the existing rate limit. Crypto series are capped at their 10,000 most
+recent settled markets by close time (about 104 days); the others use every settled
+market. Nothing else is added or dropped afterwards.
+
+| Series | Title | Settled markets | Sample | Sample closes |
+|---|---|---|---|---|
+| KXETH15M | ETH 15 min | 34,129 | most recent 10,000 | 2026-08-27 04:15 to 2026-12-10 16:00 |
+| KXSOL15M | SOL 15 min | 31,765 | most recent 10,000 | 2026-08-27 04:15 to 2026-12-10 16:00 |
+| KXXRP15M | XRP 15 min | 28,546 | most recent 10,000 | 2026-08-27 04:15 to 2026-12-10 16:00 |
+| KXDOGE15M | DOGE 15 min | 25,162 | most recent 10,000 | 2026-08-27 04:15 to 2026-12-10 16:00 |
+| KXGOLD15M | Gold 15-minute | 8,933 | all | 2026-07-31 18:15 to 2026-12-10 16:00 |
+| KXWTI15M | WTI 15-minute | 9,278 | all | 2026-07-31 18:15 to 2026-12-10 16:00 |
+| KXEURUSD15M | 15-minute EURUSD | 5,240 | all | 2026-09-23 22:30 to 2026-12-10 16:00 |
+
+Not tested, with the reason: KXBNB15M, KXHYPE15M, KXNEAR15M, KXZEC15M (more crypto
+of the same kind; budget), the other commodity and FX 15-minute series (smaller;
+budget), and every ladder or multi-outcome series (different regime). They remain
+available for a later round under the same rule.
+
+- **Decision time.** When two thirds of the market's life (open to close) has
+  elapsed: 10 minutes before close for a 15-minute market, the same relative point
+  as round 2. The quote is the 1-minute candle ending exactly then, with round 1's
+  exclusions (missing side, bid <= 0, ask >= 1, crossed). One KXGOLD15M market whose
+  decision time is not on a minute boundary is excluded.
+- **Rule L10, unchanged.** If YES mid <= 0.15, buy NO at 1 - bid. If YES mid >= 0.85,
+  buy YES at the ask. One contract, held to settlement. Taker fee
+  0.07 x 1 x P x (1 - P) per contract, no cent rounding. Gross and net P&L as in round 2.
+- **Development/holdout split.** Each series is split at the median close time of its
+  sample into a first (development) and second (holdout) half.
+- **Per-series pass rule.** Mean net P&L per contract > 0 **and** a 95% UTC-day block
+  bootstrap interval (2,000 resamples, seed 20261208) above zero **in each half**.
+  This is stricter than round 2, which required the interval above zero over the
+  whole sample and only a positive mean in each half; under this rule round 2's
+  KXBTC15M result would not have passed (its first-half interval included zero).
+  KXBTC15M's round-2 sample is re-scored under this rule as a reference row,
+  descriptive only.
+- **Aggregate question.** Does L10 pass in at least half (4 or more) of the 7 series?
+  Yes means the long-shot overpricing is a general pattern worth a wider forward
+  capture; no means it is series-specific or too small to detect here, and the BTC
+  forward capture stands alone.
+- **Descriptive only.** Each tail separately; whole-sample statistics; net by month
+  and by 2-cent price bin; a maker-price sensitivity (fill at mid, no fee); and a
+  pooled result over all seven series' trades with the same day bootstrap. None of
+  these decides the pass.
+- **Power.** With about 15% of markets producing a trade (round 2's rate), a 10,000
+  market sample gives about 1,500 trades, 750 per half; the round-2 effect of about
+  +1 cent had an interval half-width of about 0.8 cents on 3,900 trades, so a true
+  +1 cent edge would often fail a per-half interval test here. A fail therefore means
+  "not shown", not "shown absent"; the pooled result is reported for that reason.
+- **Limits.** As in rounds 1 and 2: candle closes show no size or queue position; a
+  cent of slippage removes an edge of this size.
