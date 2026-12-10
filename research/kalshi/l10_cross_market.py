@@ -323,7 +323,25 @@ def cmd_render():
         print(row("Tail: YES long shot, buy NO", sr["yes_longshot_buy_no"]))
         print(row("Tail: NO long shot, buy YES", sr["no_longshot_buy_yes"]))
         print(f"\nMaker sensitivity (fill at mid, no fee): {sr['all'].get('maker_sensitivity_mean_gross_at_mid', float('nan')):+.4f}. "
-              f"Net by month: {sr['net_by_month']}. Net by 2-cent price bin [n, net]: {sr['net_by_price_2c_bin']}.")
+              "Net by month: " + ", ".join(f"{k} {v:+.4f}" for k, v in sr["net_by_month"].items()) + ".")
+    print("\n### Net per contract by 2-cent price bin (trades in brackets)\n")
+    print("| Price | " + " | ".join(n.split(" ")[0] for n, _ in items) + " |")
+    print("|---|" + "---|" * len(items))
+    for b in ("86", "88", "90", "92", "94", "96", "98"):
+        cells = []
+        for _, sr in items:
+            v = sr["net_by_price_2c_bin"].get(b)
+            cells.append(f"{v[1]:+.4f} ({v[0]:,})" if v else "")
+        print(f"| 0.{b}–0.{int(b) + 1} | " + " | ".join(cells) + " |")
+    print("\n### Trade rate and tails by series\n")
+    print("| Series | Trades / markets | Hit rate | Mean price | Buy-NO tail net (95%) | Buy-YES tail net (95%) |")
+    print("|---|---|---|---|---|---|")
+    for n, sr in items:
+        a, bn, by = sr["all"], sr["yes_longshot_buy_no"], sr["no_longshot_buy_yes"]
+        def ci(st):
+            return f"{st['mean_net']:+.4f} ({st['net_95ci_day_bootstrap'][0]:+.4f} to {st['net_95ci_day_bootstrap'][1]:+.4f})"
+        print(f"| {n.split(' ')[0]} | {a['trades']:,} / {sr['markets']:,} = {a['trades'] / sr['markets'] * 100:.0f}% | "
+              f"{a['hit_rate'] * 100:.1f}% | {a['mean_price']:.3f} | {ci(bn)} | {ci(by)} |")
     print("\n### Pooled over the seven series (descriptive)\n")
     print(head)
     ps = r["pooled_secondary"]
