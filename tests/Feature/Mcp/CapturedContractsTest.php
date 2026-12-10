@@ -31,7 +31,7 @@ class CapturedContractsTest extends TestCase
 
     private function capturedFake(callable $callback): void
     {
-        $catalog = json_decode(file_get_contents(base_path('tests/Fixtures/Mcp/robinhood-catalog-2026-12-04.json')), true, flags: JSON_THROW_ON_ERROR)['tools'];
+        $catalog = json_decode(file_get_contents(base_path('tests/Fixtures/Mcp/robinhood-catalog-2026-12-10.json')), true, flags: JSON_THROW_ON_ERROR)['tools'];
         McpFixture::rpcFake(array_values($catalog), function ($params) use ($callback) {
             return ['content' => [], 'structuredContent' => $callback($params)];
         });
@@ -40,7 +40,7 @@ class CapturedContractsTest extends TestCase
     public function test_captured_sanitized_contracts_normalize_with_explicit_scope_and_coverage(): void
     {
         $connection = McpFixture::connection();
-        $catalog = json_decode(file_get_contents(base_path('tests/Fixtures/Mcp/robinhood-catalog-2026-12-04.json')), true)['tools'];
+        $catalog = json_decode(file_get_contents(base_path('tests/Fixtures/Mcp/robinhood-catalog-2026-12-10.json')), true)['tools'];
         $connection->update(['capability_manifest' => $catalog]);
         foreach (['accounts' => 3, 'portfolio' => 1, 'positions' => 2, 'orders' => 3, 'instruments' => 1, 'quotes' => 1] as $name => $count) {
             $operation = Operation::from($name);
@@ -82,7 +82,7 @@ class CapturedContractsTest extends TestCase
     public function test_real_contract_null_rows_are_unknown_and_missing_cursor_is_a_terminal_page(): void
     {
         $connection = McpFixture::connection();
-        $catalog = json_decode(file_get_contents(base_path('tests/Fixtures/Mcp/robinhood-catalog-2026-12-04.json')), true)['tools'];
+        $catalog = json_decode(file_get_contents(base_path('tests/Fixtures/Mcp/robinhood-catalog-2026-12-10.json')), true)['tools'];
         $connection->update(['capability_manifest' => $catalog]);
         $body = $this->fixture(Operation::Positions);
         $body['data']['positions'] = null;
@@ -173,10 +173,76 @@ class CapturedContractsTest extends TestCase
         Http::assertNothingSent();
     }
 
+    public function test_optional_not_found_does_not_replace_valid_quotes_or_invent_missing_ones(): void
+    {
+        foreach ([null, [], ['OTHER']] as $missing) {
+            $connection = McpFixture::connection();
+            $body = $this->fixture(Operation::Quotes);
+            $body['data']['not_found'] = $missing;
+            $this->capturedFake(fn () => $body);
+            $gateway = app(RobinhoodGateway::class);
+            $gateway->discover($connection);
+            $result = $gateway->read($connection, Operation::Quotes, ['symbol' => 'TEST']);
+            $this->assertTrue($result->complete);
+            $this->assertCount(1, $result->records);
+        }
+        foreach ([true, false] as $contradictoryRow) {
+            $connection = McpFixture::connection();
+            $body = $this->fixture(Operation::Quotes);
+            $body['data']['not_found'] = ['TEST'];
+            if (! $contradictoryRow) {
+                $body['data']['results'] = [];
+            }
+            $this->capturedFake(fn () => $body);
+            $gateway = app(RobinhoodGateway::class);
+            $gateway->discover($connection);
+            $result = $gateway->read($connection, Operation::Quotes, ['symbol' => 'TEST']);
+            $this->assertFalse($result->complete);
+            $this->assertSame([], $result->records);
+            $this->assertSame(ReadError::Incomplete, $result->incompleteReason);
+        }
+    }
+
+    public function test_previous_reviewed_quote_catalog_now_blocks_before_calling_quotes(): void
+    {
+        $connection = McpFixture::connection();
+        $catalog = json_decode(file_get_contents(base_path('tests/Fixtures/Mcp/robinhood-catalog-2026-12-04.json')), true)['tools'];
+        $connection->update(['capability_manifest' => $catalog]);
+        McpFixture::rpcFake(array_values($catalog), fn () => throw new \RuntimeException('Quote must not run'));
+        $this->expectException(ReadFailure::class);
+        try {
+            app(RobinhoodGateway::class)->read($connection, Operation::Quotes, ['symbol' => 'TEST']);
+        } finally {
+            Http::assertNothingSent();
+        }
+    }
+
+    public function test_missing_member_of_quote_batch_or_malformed_missing_list_cannot_be_used(): void
+    {
+        foreach ([['OTHER'], 'OTHER', [123]] as $missing) {
+            $connection = McpFixture::connection();
+            $body = $this->fixture(Operation::Quotes);
+            $body['data']['not_found'] = $missing;
+            $this->capturedFake(fn () => $body);
+            $gateway = app(RobinhoodGateway::class);
+            $gateway->discover($connection);
+            try {
+                $result = $gateway->read($connection, Operation::Quotes, ['symbols' => ['TEST', 'OTHER']]);
+                $this->assertFalse($result->complete);
+                $this->assertSame([], $result->records);
+                $this->assertSame(ReadError::Incomplete, $result->incompleteReason);
+                $this->assertIsArray($missing);
+            } catch (ReadFailure $failure) {
+                $this->assertSame(ReadError::Malformed, $failure->reason);
+                $this->assertNotSame(['OTHER'], $missing);
+            }
+        }
+    }
+
     public function test_real_contract_positions_continue_until_terminal_page_without_duplicate_symbols(): void
     {
         $connection = McpFixture::connection();
-        $connection->update(['capability_manifest' => json_decode(file_get_contents(base_path('tests/Fixtures/Mcp/robinhood-catalog-2026-12-04.json')), true)['tools']]);
+        $connection->update(['capability_manifest' => json_decode(file_get_contents(base_path('tests/Fixtures/Mcp/robinhood-catalog-2026-12-10.json')), true)['tools']]);
         $body = $this->fixture(Operation::Positions);
         $first = $body;
         $first['data']['positions'] = [$body['data']['positions'][0]];
@@ -195,7 +261,7 @@ class CapturedContractsTest extends TestCase
         $user = User::factory()->create();
         config(['mcp.operator_emails' => [$user->email]]);
         $connection = McpFixture::connection($user);
-        $connection->update(['capability_manifest' => json_decode(file_get_contents(base_path('tests/Fixtures/Mcp/robinhood-catalog-2026-12-04.json')), true)['tools']]);
+        $connection->update(['capability_manifest' => json_decode(file_get_contents(base_path('tests/Fixtures/Mcp/robinhood-catalog-2026-12-10.json')), true)['tools']]);
         $this->capturedFake(fn () => $this->fixture(Operation::Portfolio));
         $response = $this->actingAs($user)->getJson('/mcp/robinhood/reads/portfolio')->assertOk();
         $response->assertJsonPath('records.0.data.account_id', '…ntic');

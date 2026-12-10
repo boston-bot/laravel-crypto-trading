@@ -2,6 +2,18 @@
 
 All milestones below are initially **not implemented/verified by this documentation task**. Work in order. A green checkbox requires test evidence, not only code presence. Use [the implementation plan](IMPLEMENTATION-PLAN.md) as the specification.
 
+## Robinhood quote contract review (December 10)
+
+- [x] Fresh catalog-only read confirms optional quote output `data.not_found`;
+  connection stays blocked, authorization/policy unchanged, decision 1002 recorded.
+- [x] Compatibility source, captured schema and requested-missing/batch cases
+  verified with fake clients: PostgreSQL MCP/automatic/dispatch **108 / 730 pass**.
+  Composer validation, syntax, Pint, diff, Blade compilation and Vite build pass.
+- [ ] Owner release/resume instruction, verified backup/deployment and fresh readiness.
+
+No runtime activation, broker mutation, migration or backfill in this review.
+[Exact contract and release boundary](QUOTE-CONTRACT-REVIEW-2026-12-10.md).
+
 ## Kalshi BTC 15-minute L10 forward paper capture (December 8 UTC, deployed and capturing)
 
 Owner approved deploying both pending increments. Committed **`a69aeb7`** (branch

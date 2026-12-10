@@ -155,6 +155,12 @@ final class RobinhoodGateway implements BrokerGateway
                 if ($profile['schema']['outputSchema']) {
                     $this->capabilities->validate(array_is_list($body) ? $body : (object) $body, $profile['schema']['outputSchema']);
                 }
+                if ($operation === Operation::Quotes && ($profile['normalizer'] ?? null) === 'robinhood_v1'
+                    && array_intersect(Arr::get($body, 'data.not_found') ?? [], $symbols ?? [$filters['symbol'] ?? null]) !== []) {
+                    // A requested symbol reported missing cannot produce a usable quote,
+                    // even when a contradictory result row is also present.
+                    throw new ReadFailure(ReadError::Incomplete);
+                }
                 $rows = ($profile['records'] ?? 'records') === '$' ? $body : Arr::get($body, $profile['records'] ?? 'records');
                 if ($rows === null) {
                     throw new ReadFailure(ReadError::Incomplete);

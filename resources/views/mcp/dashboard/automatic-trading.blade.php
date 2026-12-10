@@ -24,7 +24,11 @@
             <a href="{{ route('mcp.dashboard', ['page' => 'control']) }}#live-reconciliation">Review and reconcile broker orders</a></p>
     @endif
     @if($automatic['state']?->enabled && $automatic['reason'])
-        <p role="status">Trading blocked: {{ App\Support\Mcp\DisplayFormat::humanize($automatic['reason']) }}. Review the policy and authorization before enabling again.</p>
+        @if($automatic['reason'] === 'broker_api_contract_changed')
+            <p role="status">Trading blocked: Robinhood's API format changed. Compatibility must be reviewed before trading can resume.</p>
+        @else
+            <p role="status">Trading blocked: {{ App\Support\Mcp\DisplayFormat::humanize($automatic['reason']) }}. Review the policy and authorization before enabling again.</p>
+        @endif
     @endif
     @if($automatic['last_cycle'])
         <p class="note">Last cycle: <x-time :at="$automatic['last_cycle']->started_at" /> · {{ $automatic['last_cycle']->status }}@if($automatic['last_cycle']->reason) · {{ App\Support\Mcp\DisplayFormat::humanize($automatic['last_cycle']->reason) }}@endif · {{ $automatic['last_cycle']->evaluated }} evaluated · {{ $automatic['last_cycle']->attempted }} attempted</p>

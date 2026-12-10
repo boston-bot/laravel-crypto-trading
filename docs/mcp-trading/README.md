@@ -1,5 +1,10 @@
 # MCP trading application: start here
 
+December 10 quote contract review: Robinhood added optional `data.not_found`;
+fresh catalog-only read confirms the narrow schema difference. Compatibility
+repair prepared; runtime remains blocked and policy/authorization unchanged.
+[Review and release boundary](QUOTE-CONTRACT-REVIEW-2026-12-10.md).
+
 December 8 UTC historical price tests (offline research, public data only):
 the Kalshi CPI price beats the `CpiBaseline` base rate by a wide margin (base rate
 no better than a coin flip; 47 months), and a fixed volatility model does not beat
