@@ -107,3 +107,51 @@ Final follow-up PostgreSQL MCP/gateway/automatic/dispatch checks: **124 tests /
 No dependency, frontend-source or migration change in this follow-up. The verified
 pre-maintenance backup above remains the release backup; automatic trading has
 stayed OFF and no order was submitted during either compatibility review.
+
+## Verified recovery
+
+Follow-up **`6b7080a`** committed/deployed December 10, with **no migration**.
+Readiness/privacy/cache checks passed again. All **62** prior enabled flags,
+environment hash, database/schema identity, policy v5, authorization generation 1,
+and prior agent set were preserved. Eight agents are loaded (FPM, Nginx, scheduler
+and five workers). Neither deployment changed brokerage approvals or position
+selling holds. No preview/placement/dispatcher was manually invoked as a test.
+
+At **16:49:10 UTC (10:49:10 Central)** the read connection was `connected` and
+owner-authorized automatic activation **v12** was recorded. Fresh snapshot **3752**
+was retrieved at **16:49:01 UTC**: account eligibility passes, actual approval
+setting matches saved policy, zero pending external-order reviews and zero blocking
+submissions. The fresh SPY quote, configured watchlist revision **7730**, regular
+market calendar and recovery checkpoint passed. `AutomaticTrading::reason` is null.
+Decision **1004** preserves the actual readiness review and owner-authorized resume,
+separately from later scheduled execution outcomes. Old signals are not rearmed by
+the new activation. Existing per-symbol eligibility, earnings, freshness, market,
+capacity, sizing and submission checks remain necessary in every scheduled cycle.
+
+The independent equities forward-paper study reports
+`sources_changed_restart_required`: its frozen broker-config source needs a
+separate exact-source continuation/replay review. This repair does not bypass that
+study's guard or alter its frozen books/history. Kalshi paper/research flags were
+preserved. A resumed equities live schedule does not claim that every independent
+research study is ready, or that any particular trade or fill occurred.
+
+After recovery, the missed morning daily-input collection was refreshed without
+invoking execution: the earnings calendar completed at **16:52:36 UTC** with **379
+events**; **139** listing/history reference records and **69** stored-data profiles
+completed. These are new present-time observations, not backdated outage evidence.
+A complete profile is not an entry authorization; its setup, eligibility, market,
+earnings and risk gates still determine whether a future signal is usable.
+
+The ordinary scheduler started live cycle **1357** at **16:51:05 UTC** for its
+16:50 slot, under activation v12. No manual cycle/dispatcher was invoked.
+
+Cycle **1357 completed at 16:53:35 UTC (10:53:35 Central)**: **2 evaluated, 1
+submission attempt, result `accepted`**. This was ordinary owner-authorized
+scheduled operation, not a test submission. Accepted is not asserted to be a
+broker-confirmed fill. Decision **1006** records the observed outcome and original
+signal **147070**; the original signal/intent/dispatch records remain authoritative.
+Final **16:55:17 UTC** verification confirms automatic v12 with no reason, valid
+recovery fence, unchanged policy/auth/environment/migration state and all 62
+previous enabled flags. No application dependency or framework upgrade occurred.
+The separate forward-paper source-continuation review remains the next research
+maintenance item; it does not block the restored live equities schedule.

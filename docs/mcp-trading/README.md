@@ -1,10 +1,12 @@
 # MCP trading application: start here
 
-December 10 quote contract review: Robinhood added optional `data.not_found`;
-fresh catalog-only read confirms the narrow schema difference. Compatibility
-repair deployed; additional preview/placement compatibility review keeps automatic
-trading OFF pending fresh readiness. Policy/authorization unchanged.
-[Review and release boundary](QUOTE-CONTRACT-REVIEW-2026-12-10.md).
+December 10, **16:49 UTC**: quote repair `ac75f58` and execution-contract follow-up
+**`6b7080a`** deployed; verified backup/restore, no migration. Fresh native readiness
+passed and owner-authorized automation **v12** is ON under unchanged policy **v5**.
+All 62 flags/environment and prior agents preserved. First scheduled cycle
+completed at 16:53 UTC with one accepted order (no fill inferred). Independent equities
+forward-paper study retains its source-continuation block.
+[Actual deployment and limits](QUOTE-CONTRACT-REVIEW-2026-12-10.md#verified-recovery).
 
 December 8 UTC historical price tests (offline research, public data only):
 the Kalshi CPI price beats the `CpiBaseline` base rate by a wide margin (base rate

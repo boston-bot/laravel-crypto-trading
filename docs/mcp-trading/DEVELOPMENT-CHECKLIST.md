@@ -12,11 +12,17 @@ All milestones below are initially **not implemented/verified by this documentat
 - [x] Owner release/resume instruction, maintenance OFF v11, verified backup/restore
   and quote repair deployment. Additional execution schema drift caught before
   activation; explicit-account/direct-order compatibility follow-up prepared.
-- [ ] Complete execution-contract verification, deploy follow-up and fresh readiness
-  before owner-authorized resume under unchanged policy v5.
+- [x] Execution-contract follow-up `6b7080a` deployed; final PostgreSQL MCP/gateway/
+  automatic/dispatch **124 / 799 pass**. Fresh native readiness passed; owner-
+  authorized ON v12 at 16:49 UTC under unchanged policy v5. No migration.
+- [x] Ordinary cycle 1357 completed at 16:53:35 UTC: 2 evaluated, one accepted
+  submission; no fill inferred. Final runtime/fence/flag checks pass; decision
+  1006 preserves original signal 147070 and observed outcome.
+- [ ] Separate frozen equities forward-paper source-continuation/replay review; its
+  guard remains active, with no study-history rewrite.
 
-No broker mutation, migration or backfill used as a test. Maintenance stop is
-recorded; resume remains conditional on fresh readiness.
+No broker mutation, migration or backfill used as a test. OFF v11 and verified
+ON v12 are recorded; 62 flags/environment and all prior agents preserved.
 [Exact contract and release boundary](QUOTE-CONTRACT-REVIEW-2026-12-10.md).
 
 ## Kalshi BTC 15-minute L10 forward paper capture (December 8 UTC, deployed and capturing)

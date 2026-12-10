@@ -1,5 +1,11 @@
 # MacBook setup and operations guide
 
+December 10, **16:49 UTC**: deployed Robinhood contract repairs `ac75f58` / `6b7080a`
+after verified encrypted backup/143-table restore; no migration. Maintenance OFF
+v11 preceded fresh native readiness and explicit owner-authorized ON v12 under
+unchanged policy v5. All 62 enabled flags/environment and prior agents preserved.
+No order tool was used as a test. [Rollout and remaining research block](QUOTE-CONTRACT-REVIEW-2026-12-10.md#verified-recovery).
+
 December 7, **15:44 UTC**: `8012a6f` / `927be35` deployed, additive `000051` batch
 32. Verified encrypted/offsite backups and isolated restores, readiness/privacy,
 grants/trigger/config permissions and native context 1 with encrypted/offline
