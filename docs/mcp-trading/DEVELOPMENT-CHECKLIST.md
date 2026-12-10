@@ -57,7 +57,17 @@ scheduler ran every minute; `mcp_crypto_market_reads` shows 16 consecutive
 `transport_unavailable` failures over the same span). Failed runs had left no log
 line. Follow-up source change: the schedule entry now appends each run's JSON line,
 prefixed with a UTC `at` timestamp, to `storage/logs/kalshi-btc15m-paper.log`; no
-rule, table or window change.
+rule, table or window change. Committed `3507270`; deployed as `e2db8bb` (the same
+change cherry-picked onto `d3fc1eb`) at 16:42 UTC, but a concurrent operator outside
+this session redeployed `ac75f58` 44 seconds later, removing it; redeploying `main` at
+16:49 then resolved to `6b7080a`, which also carried that operator's December 10
+Robinhood quote/write-tool contract re-pins (`config/robinhood_mcp.php`,
+`RobinhoodOrderContract.php`, no migration). Verified after the redeploy: schedule
+output path set, config cache 0600, `/ready` 200, 48 flags unchanged. The first logged
+run (16:50:05 UTC) failed `PROVIDER_RATE_LIMITED`, coinciding with the separate
+cross-market research download from the same address; that session was told to
+throttle. Two operators deploying the same runtime a minute apart is a process risk:
+coordinate deployments through one operator at a time.
 
 - [x] Pre-registered before any capture (11:02 UTC): rule `kalshi_btc15m_l10_v1`,
   540–600 s decision window, displayed-size fills, evaluation date and pass rule.
