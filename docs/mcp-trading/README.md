@@ -2,7 +2,8 @@
 
 December 10 quote contract review: Robinhood added optional `data.not_found`;
 fresh catalog-only read confirms the narrow schema difference. Compatibility
-repair prepared; runtime remains blocked and policy/authorization unchanged.
+repair deployed; additional preview/placement compatibility review keeps automatic
+trading OFF pending fresh readiness. Policy/authorization unchanged.
 [Review and release boundary](QUOTE-CONTRACT-REVIEW-2026-12-10.md).
 
 December 8 UTC historical price tests (offline research, public data only):

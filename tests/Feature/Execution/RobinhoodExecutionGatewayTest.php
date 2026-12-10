@@ -31,7 +31,7 @@ class RobinhoodExecutionGatewayTest extends TestCase
 
     private function tools(?callable $change = null): array
     {
-        $tools = json_decode(file_get_contents(base_path('tests/Fixtures/Mcp/robinhood-write-tool-schemas.json')), true)['tools'];
+        $tools = json_decode(file_get_contents(base_path('tests/Fixtures/Mcp/robinhood-write-tool-schemas-2026-12-10.json')), true)['tools'];
         if ($change) {
             $tools = $change($tools);
         }
@@ -67,6 +67,26 @@ class RobinhoodExecutionGatewayTest extends TestCase
     {
         foreach ($this->tools() as $tool) {
             $this->assertSame(RobinhoodOrderContract::SCHEMA_FINGERPRINT[$tool['name']], Capabilities::fingerprint($tool));
+        }
+    }
+
+    public function test_reviewed_schema_changes_preserve_explicit_account_inputs_preview_and_direct_orders(): void
+    {
+        $old = json_decode(file_get_contents(base_path('tests/Fixtures/Mcp/robinhood-write-tool-schemas.json')), true)['tools'];
+        foreach ($this->tools() as $tool) {
+            $name = $tool['name'];
+            if (! in_array($name, SessionFactory::EXECUTION_TOOLS, true)) {
+                continue;
+            }
+            $input = $old[$name]['inputSchema'];
+            $input['required'] = array_values(array_diff($input['required'], ['account_number']));
+            $this->assertSame(Capabilities::canonical($input), Capabilities::canonical($tool['inputSchema']));
+            $before = $old[$name]['outputSchema'];
+            $after = $tool['outputSchema'];
+            if ($name === 'place_equity_order') {
+                unset($before['properties']['data']['properties']['approval'], $after['properties']['data']['properties']['approval']);
+            }
+            $this->assertSame(Capabilities::canonical($before), Capabilities::canonical($after));
         }
     }
 
@@ -149,6 +169,37 @@ class RobinhoodExecutionGatewayTest extends TestCase
             $this->assertSame(['write_schema_changed', false], [$failure->reason, $failure->maybeSent]);
         }
         $this->assertSame([], $this->calls);
+    }
+
+    public function test_previous_write_catalog_is_rejected_before_preview_or_placement(): void
+    {
+        config(['mcp.brokerage_writes_enabled' => true]);
+        $c = McpFixture::connection();
+        $old = json_decode(file_get_contents(base_path('tests/Fixtures/Mcp/robinhood-write-tool-schemas.json')), true)['tools'];
+        McpFixture::rpcFake(array_values($old), fn () => $this->fail('No order tool may be called.'));
+        try {
+            app(RobinhoodExecutionGateway::class)->within($c, fn () => $this->fail('Work must not run.'));
+            $this->fail('Previous schema must remain blocked.');
+        } catch (ExecutionFailure $failure) {
+            $this->assertSame(['write_schema_changed', false], [$failure->reason, $failure->maybeSent]);
+        }
+    }
+
+    public function test_redesigned_approval_without_edit_state_is_unknown_and_never_retried(): void
+    {
+        config(['mcp.brokerage_writes_enabled' => true]);
+        $c = McpFixture::connection();
+        $this->fake(['order' => null, 'approval' => ['approval_id' => 'approval-new', 'account_number' => 'synthetic-agentic',
+            'state' => 'APPROVAL_STATE_PENDING', 'expires_at' => '2026-10-19T14:30:00Z',
+            'proposed_order' => ['equity' => ['symbol' => 'DEMO', 'side' => 'buy', 'quantity' => '1']]]]);
+        $gateway = app(RobinhoodExecutionGateway::class);
+        try {
+            $gateway->within($c, fn () => $gateway->place($c, $this->intent($c)));
+            $this->fail('Missing edit state must not be fabricated.');
+        } catch (ExecutionFailure $failure) {
+            $this->assertSame(['place_response_unrecognized', true], [$failure->reason, $failure->maybeSent]);
+        }
+        $this->assertCount(1, $this->calls);
     }
 
     public function test_place_failures_after_sending_are_unknown_and_never_retried(): void

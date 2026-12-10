@@ -118,7 +118,7 @@ class LiveExecutionDispatchTest extends TestCase
                 $tools[$tool['name']] = $tool;
             }
         }
-        foreach (json_decode(file_get_contents(base_path('tests/Fixtures/Mcp/robinhood-write-tool-schemas.json')), true)['tools'] as $tool) {
+        foreach (json_decode(file_get_contents(base_path('tests/Fixtures/Mcp/robinhood-write-tool-schemas-2026-12-10.json')), true)['tools'] as $tool) {
             $tools[$tool['name']] = $tool;
         }
         $earnings = json_decode(file_get_contents(base_path('tests/Fixtures/Mcp/robinhood-earnings-calendar-schema.json')), true)['tool'];

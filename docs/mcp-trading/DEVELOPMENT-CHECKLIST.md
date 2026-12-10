@@ -9,9 +9,14 @@ All milestones below are initially **not implemented/verified by this documentat
 - [x] Compatibility source, captured schema and requested-missing/batch cases
   verified with fake clients: PostgreSQL MCP/automatic/dispatch **108 / 730 pass**.
   Composer validation, syntax, Pint, diff, Blade compilation and Vite build pass.
-- [ ] Owner release/resume instruction, verified backup/deployment and fresh readiness.
+- [x] Owner release/resume instruction, maintenance OFF v11, verified backup/restore
+  and quote repair deployment. Additional execution schema drift caught before
+  activation; explicit-account/direct-order compatibility follow-up prepared.
+- [ ] Complete execution-contract verification, deploy follow-up and fresh readiness
+  before owner-authorized resume under unchanged policy v5.
 
-No runtime activation, broker mutation, migration or backfill in this review.
+No broker mutation, migration or backfill used as a test. Maintenance stop is
+recorded; resume remains conditional on fresh readiness.
 [Exact contract and release boundary](QUOTE-CONTRACT-REVIEW-2026-12-10.md).
 
 ## Kalshi BTC 15-minute L10 forward paper capture (December 8 UTC, deployed and capturing)
