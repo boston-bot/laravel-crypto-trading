@@ -41,6 +41,19 @@ was read at **15:05:02.23 UTC, 597.765 s before close**: YES bid 0.69 / ask 0.70
 0.695, `no_trade` / `MID_BETWEEN_CUTOFFS`. `report` shows 2 recorded, 0 unrecorded
 slots, `orders_placed` 0, `execution_authorized` false, verdict `not_taken_here`.
 
+December 10 review (owner asked why `export` was empty: it had been run from the IDE
+checkout against the empty development database; the runtime export held 185 rows).
+Report at 16:15 UTC: 198 expected slots, 185 recorded (1 missed, 167 no_trade, 17
+trade), 17 settled trades, 15 wins, mean net −0.0404 per contract (early; not an
+evaluation). The 13 unrecorded slots split: 8 slots 08:15–10:00 UTC had no KXBTC15M
+market on Kalshi at all; 5 slots 01:00–02:00 UTC existed and settled on Kalshi but
+the app's list reads failed throughout a local network outage 00:45–02:00 UTC (the
+scheduler ran every minute; `mcp_crypto_market_reads` shows 16 consecutive
+`transport_unavailable` failures over the same span). Failed runs had left no log
+line. Follow-up source change: the schedule entry now appends each run's JSON line,
+prefixed with a UTC `at` timestamp, to `storage/logs/kalshi-btc15m-paper.log`; no
+rule, table or window change.
+
 - [x] Pre-registered before any capture (11:02 UTC): rule `kalshi_btc15m_l10_v1`,
   540–600 s decision window, displayed-size fills, evaluation date and pass rule.
 - [x] Default-off `KALSHI_BTC15M_PAPER_ENABLED`; four fixed public GET routes with

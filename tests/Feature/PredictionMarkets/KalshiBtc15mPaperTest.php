@@ -181,7 +181,10 @@ class KalshiBtc15mPaperTest extends TestCase
         $result = app(KalshiBtc15mPaper::class)->run();
         $this->assertSame(['partial', 'PROVIDER_RATE_LIMITED'], [$result['status'], $result['capture']['reason']]);
         $this->assertSame(0, DB::table('pm_btc15m_paper_decisions')->count());
-        $this->artisan('kalshi:btc15m-paper', ['action' => 'run'])->assertFailed();
+        // The scheduled run appends this one line to its log, so a failure that stores no row is still visible.
+        $this->artisan('kalshi:btc15m-paper', ['action' => 'run'])
+            ->expectsOutputToContain('{"at":"2026-12-08T11:05:00.250000Z","status":"partial","rule_version":"kalshi_btc15m_l10_v1","capture":{"status":"failed","reason":"PROVIDER_RATE_LIMITED"')
+            ->assertFailed();
     }
 
     public function test_public_routes_accept_only_btc15m_tickers_and_fixed_queries(): void

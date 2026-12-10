@@ -128,7 +128,9 @@ Artisan::command('mcp:summary {--kind=daily} {--account= : Local connection ID; 
 // Public-data paper capture of the pre-registered KXBTC15M L10 rule. Defined first and run in the
 // background so slower foreground jobs cannot push the read past its 540-600 s decision window.
 if (config('kalshi.btc15m_paper_enabled') === true) {
-    Schedule::command('kalshi:btc15m-paper run')->everyFiveMinutes()->runInBackground()->withoutOverlapping(4);
+    // Each run prints one JSON line; keep it so failed reads (which store no row) stay visible.
+    Schedule::command('kalshi:btc15m-paper run')->everyFiveMinutes()->runInBackground()->withoutOverlapping(4)
+        ->appendOutputTo(storage_path('logs/kalshi-btc15m-paper.log'));
 }
 
 if (config('mcp.monitoring_enabled')) {

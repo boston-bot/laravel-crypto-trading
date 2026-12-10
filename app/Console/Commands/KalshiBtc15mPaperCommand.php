@@ -17,7 +17,7 @@ final class KalshiBtc15mPaperCommand extends Command
         $action = $this->argument('action');
         if ($action === 'run') {
             $result = $paper->run();
-            $this->line(json_encode($result, JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES));
+            $this->line(json_encode(['at' => now()->utc()->format('Y-m-d\TH:i:s.u\Z')] + $result, JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES));
 
             return in_array($result['status'], ['complete', 'disabled'], true) ? self::SUCCESS : self::FAILURE;
         }
