@@ -546,3 +546,13 @@ available for a later round under the same rule.
   "not shown", not "shown absent"; the pooled result is reported for that reason.
 - **Limits.** As in rounds 1 and 2: candle closes show no size or queue position; a
   cent of slippage removes an edge of this size.
+
+**Method amendment (2026-12-10 16:52 UTC, before any scoring).** The deployed L10
+paper capture shares this machine's public API address, and its 16:50:05 UTC read
+failed with `PROVIDER_RATE_LIMITED` during the bulk download. From 16:52 UTC the
+download is throttled to at most 2 requests per second, with no request during
+seconds 0–20 of any minute divisible by 5 (when the capture makes its three reads).
+Markets settled after the historical cutoff (2026-10-11) are fetched 20–25 at a
+time through `/markets/candlesticks`; older markets one at a time through
+`/historical/markets/{ticker}/candlesticks`. The sample, rule and pass criteria are
+unchanged.

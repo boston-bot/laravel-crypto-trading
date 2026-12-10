@@ -17,7 +17,33 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import fetch  # noqa: E402
 from btc15m_test import exact_quote, fee  # noqa: E402  (same quote exclusions and fee as rounds 1 and 2)
 from common import DATA, block_bootstrap, load, mean, ts  # noqa: E402
-from fetch import KALSHI, OUT, get, save  # noqa: E402
+from fetch import KALSHI, OUT, save  # noqa: E402
+
+# Throttle (2026-12-10 16:52 UTC, owner's operator request): the live L10 paper capture on the same machine shares
+# this public API address and was rate-limited during the bulk download. At most 2 requests per second, and no
+# request during seconds 0-20 of any minute divisible by 5, when the capture makes its three reads.
+fetch.MIN_INTERVAL = 0.5
+QUIET_SECONDS = 20
+_unthrottled_get = fetch.get
+
+
+def quiet_wait():
+    import time
+    while True:
+        now = time.time()
+        if int(now // 60) % 5 == 0 and (now % 60) < QUIET_SECONDS:
+            time.sleep(QUIET_SECONDS - (now % 60) + 0.05)
+        else:
+            return
+
+
+def get(url, params=None, attempts=6):
+    with fetch._lock:
+        quiet_wait()
+    return _unthrottled_get(url, params, attempts)
+
+
+fetch.get = get  # fetch.candles() and fetch.markets() go through the same throttle
 
 SERIES_FILE = "series-all-2026-12-10.json"
 FREQUENCIES = ("fifteen_min", "hourly")
@@ -109,11 +135,61 @@ def candle_path(series, ticker):
     return os.path.join(OUT, "xm-candles", series, ticker + ".json")
 
 
+def batches(ms, max_candles=10000):
+    """Greedy runs of consecutive markets whose shared window x count stays under the batch endpoint's cap."""
+    run = []
+    for m in ms:
+        trial = run + [m]
+        lo = min(decision_ts(x) for x in trial) - 180
+        hi = max(decision_ts(x) for x in trial) + 60
+        if run and ((hi - lo) // 60) * len(trial) > max_candles:
+            yield run
+            run = [m]
+        else:
+            run = trial
+    if run:
+        yield run
+
+
 def cmd_fetch(*series_list):
+    """Post-cutoff markets: /markets/candlesticks in batches. Pre-cutoff: one historical request each."""
+    import concurrent.futures as cf
+    cut = fetch.cutoff()
     for series in series_list or TESTED:
-        ms = [m for m in sample(series) if (decision_ts(m) % 60) == 0]  # decision must fall on a 1-minute candle boundary
-        fetch.fetch_candles(series, ms, os.path.join("xm-candles", series),
-                            lambda m: (decision_ts(m) - 180, decision_ts(m) + 60), 1)
+        ms = [m for m in sample(series) if (decision_ts(m) % 60) == 0]
+        ms = [m for m in ms if not os.path.exists(candle_path(series, m["ticker"]))]
+        old = [m for m in ms if ts(m.get("settlement_ts") or m["close_time"]) < cut]
+        new = sorted((m for m in ms if ts(m.get("settlement_ts") or m["close_time"]) >= cut),
+                     key=lambda m: ts(m["close_time"]))
+        runs = list(batches(new))
+        print(f"{series}: {len(ms)} to fetch: {len(old)} historical singles, {len(new)} in {len(runs)} batches", flush=True)
+
+        def one(run):
+            lo = min(decision_ts(x) for x in run) - 180
+            hi = max(decision_ts(x) for x in run) + 60
+            try:
+                d = get(f"{KALSHI}/markets/candlesticks", {"market_tickers": ",".join(m["ticker"] for m in run),
+                                                           "start_ts": lo, "end_ts": hi, "period_interval": 1})
+            except Exception as e:  # noqa: BLE001  (missing data stays missing)
+                return [f"{run[0]['ticker']}..{run[-1]['ticker']}: {e}"]
+            got = {m["market_ticker"]: m["candlesticks"] for m in d.get("markets", [])}
+            for m in run:
+                if m["ticker"] in got:
+                    save(candle_path(series, m["ticker"]), {"ticker": m["ticker"], "candlesticks": got[m["ticker"]]})
+            return [f"{m['ticker']}: absent from batch response" for m in run if m["ticker"] not in got]
+
+        errors, done = [], 0
+        with cf.ThreadPoolExecutor(2) as ex:
+            for errs in ex.map(one, runs):
+                errors.extend(errs)
+                done += 1
+                if done % 50 == 0:
+                    print(f"  batches {done}/{len(runs)} ({len(errors)} errors)", flush=True)
+        if errors:
+            save(os.path.join(OUT, "xm-candles", series + "-batch-errors.json"), errors)
+        print(f"  batches done; {len(errors)} errors", flush=True)
+        fetch.fetch_candles(series, old, os.path.join("xm-candles", series),
+                            lambda m: (decision_ts(m) - 180, decision_ts(m) + 60), 1, workers=3)
 
 
 def trades_for(series, markets):
@@ -212,5 +288,50 @@ def cmd_score(*series_list):
     print(json.dumps(report["aggregate"]))
 
 
+def cmd_render():
+    """Markdown tables for the results section of the doc, from the results JSON."""
+    r = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "results", "l10-cross-market.json")))
+
+    def row(label, st):
+        if not st.get("trades"):
+            return f"| {label} | 0 | | | | | | |"
+        lo, hi = st["net_95ci_day_bootstrap"]
+        return (f"| {label} | {st['trades']:,} | {st['days']} | {st['hit_rate'] * 100:.1f}% | {st['mean_price']:.3f} | "
+                f"{st['mean_fee']:.4f} | {st['mean_net']:+.4f} | {lo:+.4f} to {hi:+.4f} |")
+
+    head = ("| Sample | Trades | Days | Hit rate | Mean price | Mean fee | Net per contract | 95% day interval |\n"
+            "|---|---|---|---|---|---|---|---|")
+    print("### Per-series verdicts\n")
+    print("| Series | Markets | Excluded | Trades | Net per contract | First half net (95% interval) | Second half net (95% interval) | Verdict |")
+    print("|---|---|---|---|---|---|---|---|")
+    items = list(r["series"].items()) + [("KXBTC15M (round 2 sample, reference)", r["reference_KXBTC15M_round2"])]
+    for name, sr in items:
+        a, f, g = sr["all"], sr["halves"]["first"], sr["halves"]["second"]
+        ex = sum(sr["exclusions"].values())
+        def half(h):
+            return f"{h['mean_net']:+.4f} ({h['net_95ci_day_bootstrap'][0]:+.4f} to {h['net_95ci_day_bootstrap'][1]:+.4f})" if h.get("trades") else "no trades"
+        print(f"| {name} | {sr['markets']:,} | {ex} | {a.get('trades', 0):,} | {a.get('mean_net', float('nan')):+.4f} | "
+              f"{half(f)} | {half(g)} | {'**pass**' if sr['passed'] else 'fail'} |")
+    for name, sr in items:
+        print(f"\n### {name}\n")
+        print(f"Sample closes {sr['first_close']} to {sr['last_close']}; split at {sr['halves']['split_at_close']}. "
+              f"Exclusions: {sr['exclusions']}.\n")
+        print(head)
+        print(row("Whole sample", sr["all"]))
+        print(row("First half (development)", sr["halves"]["first"]))
+        print(row("Second half (holdout)", sr["halves"]["second"]))
+        print(row("Tail: YES long shot, buy NO", sr["yes_longshot_buy_no"]))
+        print(row("Tail: NO long shot, buy YES", sr["no_longshot_buy_yes"]))
+        print(f"\nMaker sensitivity (fill at mid, no fee): {sr['all'].get('maker_sensitivity_mean_gross_at_mid', float('nan')):+.4f}. "
+              f"Net by month: {sr['net_by_month']}. Net by 2-cent price bin [n, net]: {sr['net_by_price_2c_bin']}.")
+    print("\n### Pooled over the seven series (descriptive)\n")
+    print(head)
+    ps = r["pooled_secondary"]
+    print(row("All seven series", ps["all"]))
+    print(row("Tail: YES long shot, buy NO", ps["yes_longshot_buy_no"]))
+    print(row("Tail: NO long shot, buy YES", ps["no_longshot_buy_yes"]))
+    print("\nAggregate:", r["aggregate"])
+
+
 if __name__ == "__main__":
-    {"discover": cmd_discover, "fetch": cmd_fetch, "score": cmd_score}[sys.argv[1]](*sys.argv[2:])
+    {"discover": cmd_discover, "fetch": cmd_fetch, "score": cmd_score, "render": cmd_render}[sys.argv[1]](*sys.argv[2:])
