@@ -9,8 +9,8 @@ behind each row are linked.
 Ten pre-registered prediction-market tests are complete. One survived (L10), and it is
 small, uneven and now in forward paper capture. Everything else lost to the market price
 or found no mispricing. The CPI nowcast test ran today and lost cleanly. The program now
-runs without the owner choosing each next step; the next entry in design is EH-003,
-post-earnings drift in smaller stocks. Two decisions wait for the owner (below).
+runs without the owner choosing each next step. EH-003, post-earnings drift in smaller
+stocks, is pre-registered and ready to build once the EDGAR contact is set. Two decisions wait for the owner (below).
 
 ## What we have tested
 
@@ -50,7 +50,7 @@ underpowered for a 1-cent edge (see open items).
 | Item | Status | Verdict date |
 |---|---|---|
 | L10 forward paper capture (KXBTC15M) | Capturing since December 8; about 9% of slots trade | Later of 60 days and 1,000 settled trades; at the current rate, around April 2027 |
-| EH-003 post-earnings drift | Design starts next | Historical test within days of design |
+| EH-003 post-earnings drift | Pre-registered December 12 with power estimate and economic threshold; implementer brief ready; download blocked on decision 2 | Historical test within days of the EDGAR contact being set |
 
 ## Decisions for the owner
 
@@ -61,9 +61,12 @@ underpowered for a 1-cent edge (see open items).
    see". The research lead's view: let it stand. A 1-cent edge at a few contracts a day
    would not justify a live pilot even if confirmed, so the extension buys knowledge, not
    money. Deciding late costs nothing but looks like moving the goalposts.
-2. **SEC EDGAR contact.** EH-003 may need live EDGAR reads, which require a declared
-   contact in the User-Agent. The research lead needs the owner to name the contact to use;
-   it will not use the owner's email unasked.
+2. **SEC EDGAR contact (blocking EH-003).** The test needs three bulk files from
+   `sec.gov`, whose fair-access policy requires a declared tool identity with a contact
+   address. Set `SEC_EDGAR_USER_AGENT` in the main checkout's environment to a string of
+   the form `<tool name> <contact address>` and say so; nothing is downloaded from
+   `sec.gov` before that, and the research lead will not use the owner's email unasked.
+   Cost of deciding late: EH-003 does not start.
 
 ## What would change our minds
 

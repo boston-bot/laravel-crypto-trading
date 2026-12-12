@@ -101,7 +101,7 @@ test on the same data are named and are never re-used as holdout.
 |---|---|---|---|
 | EH-001 | CPI nowcast versus Kalshi monthly CPI prices | A public, daily-updated inflation nowcast is incorporated late or incompletely by a thin retail market | **rejected** December 12, 2026: the market beat the single-input nowcast model and the blend in development and holdout ([results](#eh-001-results-computed-2026-12-12-after-the-pre-registration)); round-2 inputs not started |
 | EH-002 | Liquidity provision in thin Kalshi books | Resting orders earn the spread from impatient takers in markets too small for professional market makers | candidate; waits on the order-book capture running since December 8 |
-| EH-003 | Post-earnings announcement drift | Under-reaction to earnings surprises persists in smaller names because of attention and mandate limits | candidate; the earnings pipeline and SEC mapping exist, no protocol |
+| EH-003 | Post-earnings announcement drift in small and mid caps | Under-reaction to earnings news persists in smaller names because of attention and mandate limits | **registered** December 12, 2026 ([protocol](#eh-003-post-earnings-announcement-drift-in-small-and-mid-caps)); waits on the owner's SEC EDGAR contact before step 1 |
 | EH-004 | Index addition and deletion flows | Forced buying and selling by index funds on known dates; the counterparty is constrained by mandate | candidate; no data source reviewed |
 | EH-005 | Calendar effects (turn of month, overnight) | Institutional flow timing and the closed-market risk premium | candidate; modest expected size, documented widely |
 | EH-L10 | BTC 15-minute long-shot (L10) | Favourites at 85–99 cents ten minutes before close settle slightly more often than priced; takers overpay for the long shot | forward paper since December 8; verdict not before February 6, 2027 |
@@ -251,6 +251,180 @@ market, with actual capture times and the frozen record rules described in
 need about twelve monthly releases before any scoring, and the same pass rule would
 apply to it. Registering that fallback is a separate, dated entry; it is not started
 by this document.
+
+## EH-003: post-earnings announcement drift in small and mid caps
+
+**Pre-registration recorded 2026-12-12, before any EDGAR or Alpaca data for this test
+was downloaded.** Designed under the research standards above; the first entry to carry
+a power estimate and an economic threshold. Thirteen pre-registered tests precede it
+(ten prediction-market tests, three equity experiments DAILY-002 to 004).
+
+### Mechanism, counterparty, persistence, capacity
+
+- **Mechanism.** After an earnings announcement, prices of smaller companies keep moving
+  in the direction of the announcement reaction for weeks. The reason is attention and
+  mandate: few analysts and no index-tracking flow follow these names, so the
+  information in the announcement is absorbed slowly, and the funds that could correct it
+  cannot hold positions small enough to matter.
+- **Counterparty.** Holders who sell good news early to lock in gains, and holders who
+  are slow to sell bad news (disposition effect), plus liquidity-driven flow that ignores
+  the announcement.
+- **Persistence.** Documented since the 1960s and still present in small caps in recent
+  decades, precisely because the capacity is too small for institutions. If it has
+  disappeared since 2020, this test will say so; that is a legitimate outcome.
+- **Capacity.** Thousands of dollars per name in the $100M–$1B bucket before the spread
+  widens; far more than this account needs. Capacity is not the constraint; costs are.
+
+### Universe (point-in-time where the data allow)
+
+- US common stocks listed on NYSE, NASDAQ, AMEX, ARCA, BATS or NYSEARCA according to the
+  Alpaca assets list, **both active and inactive**, mapped to an SEC CIK whose EDGAR
+  entity type is `operating` (this excludes funds and ETFs). The mapping uses the SEC's
+  current `company_tickers.json` plus the ticker fields in each registrant's submissions
+  file, so companies that no longer file are under-represented. That survivorship is a
+  known limit (below); the share of inactive symbols with and without a CIK is recorded.
+- **Formation filters**, evaluated at the close of day +1 (defined below) using only
+  data available then: close ≥ $5; market capitalization between $100M and $5B, where
+  shares outstanding is the latest `dei:EntityCommonStockSharesOutstanding` fact filed
+  before that date; median daily dollar volume over the prior 60 sessions ≥ $1M.
+
+### Events and timing
+
+- An event is an 8-K filing whose items include `2.02` (Results of Operations), taken
+  from the registrant's EDGAR submissions, with its `acceptanceDateTime`. One event per
+  company per 20 trading days (the first wins).
+- **Day 0** is the session in which the announcement was tradable: the acceptance date's
+  session if accepted before 09:30 Eastern; the next session if accepted at or after
+  16:00 Eastern or on a non-session day; the acceptance date's session otherwise, with the
+  count of such intraday acceptances reported.
+- **Signal: earnings announcement return (EAR)** = the stock's return from close(day −1)
+  to close(day +1) minus the equal-weighted return of all universe stocks with bars on
+  those sessions. It is model-free, needs no consensus data, and is known at close(day +1).
+- **Ranking.** Each event's EAR is ranked against the EARs of all events in the trailing
+  252 sessions (at least 300 of them; otherwise the event is a warm-up observation and is
+  not scored). Quintile 5 (highest EAR) is the long leg, quintile 1 the short leg.
+- **Holding.** Enter at close(day +2), exit at close(day +61): 60 sessions. A stock that
+  stops trading before day +61 exits at its last available close, with the count reported.
+- **Return.** Excess return = stock return over the holding window minus the
+  equal-weighted universe return over the same window (both from split-adjusted SIP daily
+  closes; dividends are not included on either side). The long leg's excess over SPY is
+  reported descriptively, because the account can only hold the long leg.
+
+### Costs
+
+Robinhood commission zero. Spread and slippage, applied per side at entry and exit: 10 bp
+half-spread plus 5 bp slippage for market cap $1B–$5B; 25 bp plus 5 bp for $100M–$1B.
+Round trip 30 bp and 60 bp. These are assumptions, not measurements (SIP quote history is
+not pulled in round 1); a doubled-cost sensitivity is reported.
+
+### Split, scores, uncertainty
+
+- **Data window.** Alpaca bars from the earliest date the app's reader allows (about
+  2,400 days before the download, roughly May 2020) to the last completed session.
+  Events in the first 252 sessions are warm-up for the ranking.
+- **Development:** events with day 0 before 2024-01-01. **Holdout:** events with day 0
+  from 2024-01-01 whose day +61 is inside the data. The holdout is computed once, after
+  development is written down, with the same code and settings. Earlier equity holdouts
+  (2021-10-20–2023-10-19, 2025-10-20–2026-10-19) were on 23 named large caps under
+  different rules; they are named here and are not treated as untouched.
+- **Statistic.** Mean per-event excess return after costs, for Q5 − Q1 (long minus
+  short) and for Q5 alone. Intervals: 95% block bootstrap over calendar months of day 0,
+  2,000 resamples, seed 20261212.
+
+### Power (estimated before data; recomputed by the implementer before outcomes are joined)
+
+Expected events after filters: roughly 1,200–1,800 names, four per year, about three
+development years and two and three-quarter holdout years, so about 3,000–4,000 events
+per quintile in development and 2,500–3,500 in holdout. Small-cap 60-session excess
+returns have a standard deviation near 20%. Naive standard error of the Q5 − Q1 mean is
+then about 0.45%; month clustering roughly doubles it. **Minimum detectable effect:
+about 1.5–1.8 percentage points per event at 95%.** Published small-cap drift over this
+horizon is 2–5 points historically and 1–3 in recent decades, so the test can detect a
+plausible effect but not a faint one. Before joining signals to outcomes, the implementer
+computes the actual event counts and the development-period standard deviation of
+60-session excess returns across all universe stock-dates, records the implied MDE, and
+labels the run **underpowered** if it exceeds 2.5 points. An underpowered run still runs.
+
+### Economic threshold and pass rules (fixed before data)
+
+- **Threshold.** +1.0 percentage point per event after costs for Q5 − Q1. Below that the
+  edge is within one cost assumption of zero and not worth the operating risk.
+- **Primary (mechanism).** In **both** development and holdout: the Q5 − Q1 mean excess
+  return after costs has a 95% month-bootstrap lower bound above zero **and** a point
+  estimate at or above +1.0 point. A pass means the drift exists in this universe and
+  period. A fail ends the EAR-drift line in small and mid caps; it does not by itself
+  reject other earnings-based signals.
+- **Tradability (required for any forward proposal).** In both periods the Q5 mean
+  excess return after costs over the equal-weighted universe has a lower bound above zero
+  and a point estimate at or above +0.5 point. The account cannot short, so a primary pass
+  without this is "mechanism present, not tradable here" and goes to round 2 (a
+  long-only design), not to forward paper.
+- **Regime reports (descriptive, not part of the verdict).** Results by half of each
+  period, by calendar year, by size bucket, under doubled costs, and with the exit at
+  day +21 and day +41. Long-leg excess over SPY. Count of intraday acceptances and of
+  events exiting early.
+
+### Sizing note (applies only on a pass)
+
+Fractional Kelly at one quarter, using the lower bound of the Q5 excess-return interval
+and the observed per-event variance, capped by owner policy (risk per trade and maximum
+position in code), spread over at least 20 concurrent names. Report the expected length
+and depth of losing streaks a true edge of the lower-bound size produces at that sizing.
+Nothing here sizes a live order.
+
+### Known limits recorded now
+
+- **Survivorship.** Companies that stopped filing before the download are missing from
+  the CIK mapping; names that delisted after poor results are the ones most likely
+  missing, which flatters the long leg and weakens the short leg. The share of inactive
+  symbols with and without a mapping is reported, and the long-only tradability result is
+  read with that bias in mind.
+- Acceptance time is the filing time; a press release can precede the 8-K by minutes to
+  hours. Entering at close(day +2) makes the signal robust to that.
+- Shares outstanding from a 10-Q cover page can be a quarter stale; market cap buckets
+  are approximate.
+- Returns exclude dividends on both sides; spreads are assumed, not measured; SIP bars are
+  consolidated closes, not fills.
+- EDGAR bulk files and Alpaca SIP history are the only inputs. Alpaca's coverage of
+  inactive symbols is verified in step 1 and recorded; if it is poor, the universe is
+  effectively survivors and the entry says so.
+
+### Steps, in order
+
+1. **Owner input (blocking).** The SEC fair-access policy requires a declared automated
+   tool identity with a contact address. The owner supplies the `SEC_EDGAR_USER_AGENT`
+   string to use for research reads. Nothing is downloaded from `sec.gov` before that.
+2. **Download with manifests** into `storage/app/private/research/pead/`: EDGAR bulk
+   `submissions.zip` and `companyfacts.zip` (from `www.sec.gov/Archives/edgar/daily-index/`
+   `bulkdata/` and `xbrl/` respectively) and `company_tickers.json`, at most one request
+   every 150 ms; the Alpaca assets list (`status=all`, `asset_class=us_equity`) and
+   split-adjusted SIP daily bars for every universe symbol over the full window, at most
+   100 symbols per request and 100 requests per minute, using the keys the app already
+   holds (`ALPACA_KEY`, `ALPACA_SECRET` from the main checkout's environment; never
+   printed). Record URL, bytes, SHA-256 and time for every file.
+3. **Coverage checks, before any outcome is joined:** share of inactive symbols with a
+   CIK; bar coverage for a sample of 20 inactive symbols; event counts per period; the
+   recomputed MDE. Write these to `research/pead/results/pead-coverage.json`.
+4. **Development:** `python3 -I research/pead/pead_test.py dev` →
+   `research/pead/results/pead-dev.json`. Write it down in this document.
+5. **Holdout, once:** `pead_test.py holdout` → `pead-holdout.json`. The script refuses to
+   run if the file exists.
+6. Append results and the verdict under a dated heading here; update the checklist and
+   the scoreboard; merge to `main` and push.
+
+### Implementer brief (paste into the Opus session once step 1 is answered)
+
+```
+Entry: EH-003 post-earnings announcement drift — docs/mcp-trading/EDGE-HYPOTHESIS-REGISTER.md#eh-003-post-earnings-announcement-drift-in-small-and-mid-caps
+Branch: research/eh-003-pead, cut from main (pre-registration is already on main)
+Read first: AGENTS.md; docs/mcp-trading/QUANT-RESEARCH-PROGRAM.md; the EH-003 entry; research/kalshi/common.py and research/kalshi/cpi_nowcast_test.py for the house style (dev|holdout modes, holdout refuses to rerun, manifests, results JSON, rows kept private)
+Data: EDGAR bulk submissions.zip, companyfacts.zip, company_tickers.json (User-Agent = the owner's SEC_EDGAR_USER_AGENT value, read from the environment, never printed or committed; ≤ 1 request per 150 ms); Alpaca /v2/assets and /v2/stocks/bars (feed=sip, adjustment=split, timeframe=1Day, ≤ 100 symbols per request, ≤ 100 requests per minute, keys from the main checkout's .env, never printed). Storage: storage/app/private/research/pead/ with MANIFEST.json entries per file.
+Build: research/pead/fetch.py (downloads + manifests), research/pead/pead_test.py with coverage|dev|holdout modes exactly as the entry specifies: universe, filters, day-0 rule, EAR, trailing-252-session quintiles with 300-event warm-up, entry +2 close, exit +61 close, equal-weighted universe benchmark, cost schedule by size bucket, month-block bootstrap (2,000 resamples, seed 20261212), primary and tradability rules, regime reports, MDE recomputation before outcomes are joined.
+Run order: coverage → dev → write down in the register → holdout once.
+Record: dated results heading in the register (sample, exclusions, coverage, MDE, tables for both periods, verdict against the fixed rules); checklist section; draft scoreboard row. Do not interpret beyond the fixed rules; leave "what it means" for the research lead.
+Stop and record if: the owner's User-Agent is not set; Alpaca refuses SIP history; inactive-symbol bar coverage is below 50%; event counts are under half the estimate.
+Do not: place orders, touch gates, schedules, policy or application code, call any LLM, change any threshold, window, split or cost after seeing results, or print any credential.
+```
 
 ## EH-001 results (computed 2026-12-12, after the pre-registration)
 

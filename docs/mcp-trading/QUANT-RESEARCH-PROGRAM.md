@@ -127,7 +127,7 @@ mechanism or data a veto:
 
 | Rank | Entry | Score | Why here | Blocker |
 |---|---|---|---|---|
-| 1 | EH-003 post-earnings announcement drift, small and mid caps | 12 | Mechanism (attention and mandate limits) and data (earnings pipeline, SEC mapping, Alpaca daily bars) already exist; historical test runs in days; capacity fits | None. Design next. |
+| 1 | EH-003 post-earnings announcement drift, small and mid caps | 12 | Mechanism (attention and mandate limits) and data (EDGAR 8-K and XBRL bulk files, Alpaca SIP daily bars) are free or already held; historical test runs in days; capacity fits | Designed and pre-registered December 12. Step 1 waits on the owner's SEC EDGAR contact string. |
 | 2 | EH-005 overnight versus intraday return split on the app's liquid universe | 11 | Cheap to test on held data; mechanism is the closed-market risk premium and institutional flow at the open; the live equity track already trades this universe | Costs: two crossings a day against a few basis points of edge. Design must show the threshold is reachable or stop. |
 | 3 | EH-002 liquidity provision in thin Kalshi books | 10 now, likely 13 later | The capture is the only depth history of these books anyone holds; the mechanism is paid inventory risk | Needs roughly eight more weeks of depth and a design for adverse selection; design opens in February 2027 |
 | 4 | EH-004 index addition and deletion flows | 9 | Strong mechanism; forced counterparty | No free point-in-time announcement history reviewed; data review first |

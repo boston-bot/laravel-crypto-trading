@@ -16,7 +16,12 @@ register. No code, migration, gate, schedule, policy or order path changed; no t
 - [x] Sibling research branches `claude/kalshi-l10-cross-market-f9522c` and
   `claude/gallant-pare-63b4e2` merged here; `main` fast-forwarded and pushed.
 - [ ] Owner decisions on the scoreboard: L10 sample size; SEC EDGAR contact for EH-003.
-- [ ] EH-003 design (research lead), then implementer handoff.
+- [x] EH-003 designed and pre-registered (universe, 8-K Item 2.02 events, EAR signal,
+  trailing quintiles, +2 to +61 holding, size-bucket costs, split at 2024-01-01, MDE
+  estimate 1.5–1.8 points, +1.0-point threshold, primary and tradability rules, limits,
+  implementer brief). No data downloaded.
+- [ ] EH-003 step 1: owner sets `SEC_EDGAR_USER_AGENT`; then the implementer runs
+  coverage, development, holdout once, and records.
 
 ## Edge hypothesis register and EH-001 CPI nowcast test (December 12, research only)
 
