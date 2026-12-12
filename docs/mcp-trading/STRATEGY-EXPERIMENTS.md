@@ -7,6 +7,8 @@ audit verified 356 November 27 market-filter waits: candidate produced 44 entry
 observations across five names, with no counterfactual fills/outcomes. No live
 promotion established. [Results and Monday recommendation](REGIME-RS-EXISTING-DATA-2026-11-27.md).
 
+From December 12, 2026 a new strategy idea first needs an entry in [the edge hypothesis register](EDGE-HYPOTHESIS-REGISTER.md) stating its mechanism, counterparty, persistence reason, capacity, point-in-time data, costs and falsification test; experiments here test what that register has admitted.
+
 This is the comparison register for the deterministic breakout/pullback rules. The strategy definitions and starting parameters are in the [M5 design](M5-DESIGN.md); each result pins the actual versions used. Operational success, affordability and strategy profitability are separate questions. No experiment applies settings, activates paper trading or authorizes brokerage orders.
 
 Durable execution now lives in the [experiment runner](M5-EXPERIMENT-RUNNER-EVIDENCE.md). Each submitted specification and its hypotheses, versions, attempts, input hashes, verified metrics and comparisons are recorded automatically in PostgreSQL; `mcp:experiment report` retrieves them without LLM calculations. This document remains the human interpretation register. Runner tests use synthetic inputs and are not additional strategy-performance evidence.
