@@ -25,6 +25,36 @@ path changed; no PHPUnit tests apply. [Results](EDGE-HYPOTHESIS-REGISTER.md#eh-0
   the single-input nowcast line ends. Trading rule not scored, as pre-registered.
   `research/kalshi/cpi_nowcast_test.py`, results in `research/kalshi/results/`.
 - [ ] Next register entries (EH-002 to EH-005) chosen by the owner.
+## Kalshi intra-event consistency scan (December 12 UTC, research only, no deployment)
+
+Pre-registered at 18:16 UTC (commit `89a0bb5`, before any price was read) and scored
+the same day: three arithmetic identities that legs of one Kalshi event must satisfy
+(one-of-N YES asks summing below 1 or NO asks below N-1; hourly ladder monotonicity
+across adjacent strikes; range price equal to the difference of the adjacent
+above/below strikes), each at the same candle-close minute for every leg, with the
+taker fee 0.07 x P x (1 - P) charged per leg. Public GETs only, generic client name,
+no credential, no order, at most 2 requests/s with the live capture's quiet window.
+
+- [x] Sample fixed from cached listings only: KXCRYPTOLEAD15M 5,735 five-leg events
+  (2026-10-11 to 2026-12-10), KXBTCD+KXBTC 166 complete hours (December 1–10),
+  KXETHD+KXETH 132 complete hours (December 4–10); 1,981 batch requests, 0 missing.
+- [x] Decision minutes 10 and 5 before close (15-minute events), 40 and 20 before
+  close (hourly); a violation qualifies only at 1 cent or more per set after all fees;
+  verdict needs 5% of events with a qualifying set, the test 3A bar.
+- [x] **Result: no exploitable inconsistency on any identity or series.** Ladder and
+  range identities: 0 qualifying sets at any decision minute (and none within a tenth
+  of a cent in 298 ladder hours). Coin Race: 4 qualifying "buy every NO" sets out of
+  19,824 (0.04–0.05% of events), each lasting a minute, at leader flips, in books whose
+  smallest leg typically holds under one contract. Carry-forward, any-pair and tail
+  sensitivity scans found nothing more. Realized payoffs matched guaranteed payoffs.
+- [x] Conclusion recorded: with test 3A, the model-free question is closed; under the
+  owner's stopping rule the Kalshi research track closes and the KXBTC15M forward
+  capture runs out its clock to February 6, 2027.
+- [ ] Not done: no change under `app/`; no tests added (research script only); the
+  October 1–10 ladder hours (pre-cutoff) and the SOL hourly series were not scanned.
+
+Script `research/kalshi/consistency_arb.py`; report `research/kalshi/results/consistency-arb.json`.
+[Pre-registration and results](KALSHI-HISTORICAL-PRICE-TESTS.md#consistency-pre-registration-arithmetic-identities-inside-kalshi-events-recorded-2026-12-12-1816-utc-before-any-of-these-prices-were-read).
 
 ## Robinhood quote contract review (December 10)
 
@@ -48,6 +78,34 @@ path changed; no PHPUnit tests apply. [Results](EDGE-HYPOTHESIS-REGISTER.md#eh-0
 No broker mutation, migration or backfill used as a test. OFF v11 and verified
 ON v12 are recorded; 62 flags/environment and all prior agents preserved.
 [Exact contract and release boundary](QUOTE-CONTRACT-REVIEW-2026-12-10.md).
+
+## Kalshi L10 cross-market historical test (December 10 UTC, research only, no deployment)
+
+Pre-registered at 16:32 UTC (commit `02c2de5`, before any price was read) and scored
+the same day: the round-2 10-minute long-shot rule, unchanged (0.15 / 0.85 at two
+thirds of market life, taker fee 0.07 x P x (1 - P)), on seven other one-market-per-
+event 15-minute series. Public GETs only, generic client name, no credential, no order.
+
+- [x] Discovery: 150 sub-daily series counted; 77 with 2,000+ settled markets, all
+  quadratic fees at multiplier 1; only 15-minute up/down series are one market per event.
+- [x] Sample fixed before download: KXETH15M, KXSOL15M, KXXRP15M, KXDOGE15M (10,000 most
+  recent markets each), KXGOLD15M, KXWTI15M, KXEURUSD15M (all); 63,450 candle files,
+  zero download errors. Throttled from 16:52 UTC to 2 requests/s with a 20-second quiet
+  window at every fifth minute after the live capture's 16:50:05 read was rate-limited
+  (`PROVIDER_RATE_LIMITED`); recorded as a method amendment before scoring.
+- [x] Pass rule (stricter than round 2): mean net > 0 and day-bootstrap 95% interval
+  above zero in both chronological halves. **Result: 0 of 7 pass**; pooled 32,661
+  trades +0.0002 per contract (-0.0028 to +0.0031); EURUSD negative (-0.0151); Gold
+  whole-sample interval barely above zero but fails per half. KXBTC15M's round-2
+  sample also fails this stricter rule (first-half interval includes zero).
+- [x] Conclusion recorded: the long-shot overpricing is not a general pattern in
+  fast-settling Kalshi markets. The BTC forward capture continues unchanged to its
+  February 6, 2027 evaluation with a lowered prior; it is not widened to other series.
+- [ ] Not done: no change under `app/`; no tests added (research scripts only); the
+  other 15 one-market-per-event series and all ladder series remain untested.
+
+Script `research/kalshi/l10_cross_market.py`; report `research/kalshi/results/l10-cross-market.json`.
+[Pre-registration, amendment and results](KALSHI-HISTORICAL-PRICE-TESTS.md#cross-market-pre-registration-l10-on-other-fast-settling-series-recorded-2026-12-10-1632-utc-before-any-of-their-prices-or-outcome-rates-were-read).
 
 ## Kalshi BTC 15-minute L10 forward paper capture (December 8 UTC, deployed and capturing)
 
