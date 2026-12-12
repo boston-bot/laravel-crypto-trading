@@ -24,6 +24,11 @@ public order books is built, pre-registered, and **deployed and capturing since
 14:55 UTC December 8** in release `a69aeb7` (`KALSHI_BTC15M_PAPER_ENABLED=true` in
 the runtime only; verdict not before the pre-registered evaluation date). No policy
 or order change. [Pre-registration, results and scripts](KALSHI-HISTORICAL-PRICE-TESTS.md).
+December 10 UTC cross-market check: the same 10-minute long-shot rule, pre-registered
+and unchanged, on seven other 15-minute series (ETH, SOL, XRP, DOGE, Gold, WTI,
+EURUSD; 63,450 markets) passed in **0 of 7** and netted +0.0002 per contract pooled
+(95% interval -0.0028 to +0.0031): not a general pattern, the BTC capture stands
+alone and continues unchanged. [Pre-registration and results](KALSHI-HISTORICAL-PRICE-TESTS.md#cross-market-results-l10-on-seven-other-15-minute-series-computed-2026-12-10-after-the-pre-registration).
 
 December 7 Central / December 8 UTC owner amendment: continue **provisional
 prospective research with available information**, retaining original assumptions

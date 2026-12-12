@@ -469,3 +469,336 @@ before its close. The first in-window read was the 15:15 market at 15:05:02.23 U
 (597.765 s before close): YES 0.69 / 0.70, mid 0.695, `no_trade`. The rule, window
 and evaluation date above are fixed for the whole capture; deployment and
 verification evidence is in the development checklist.
+
+## Cross-market pre-registration: L10 on other fast-settling series (recorded 2026-12-10 16:32 UTC, before any of their prices or outcome rates were read)
+
+The open question after round 2 is whether the L10 long-shot result is a general
+pattern in fast-settling Kalshi markets or a one-series fluke. This test applies the
+round-2 rule, unchanged, to other series. Only the public `/series` listing and the
+settled-market listings (ticker, open/close time, strike, result field unread) had been
+downloaded when this section was written. No candle, quote or outcome rate from any
+of these series had been read. Script: `research/kalshi/l10_cross_market.py`.
+
+**Discovery (2026-12-10).** The `/series` endpoint lists 17,774 series; 150 have
+frequency `fifteen_min` or `hourly` (test series excluded). Settled markets were
+counted for all 150 (listings capped at 40 pages per endpoint, so counts of 40,000+
+or 80,000+ are lower bounds). 77 series have at least 2,000 settled markets, every
+one of them with `quadratic` fees at multiplier 1; 61 have none and 12 have fewer than
+2,000. Of the 77, 22 are one binary market per event (all 15-minute up/down series,
+314,763 settled markets together) and 55 are multi-strike ladders or multi-outcome
+events (every hourly series, the 15-minute "Coin Race", the hourly temperature
+series). Ladders are a different regime, with most strikes deep out of the money, so
+only one-market-per-event series are candidates here. Fee-change history
+(`/series/fee_changes`) is empty for every tested series, so the multiplier is 1
+throughout. Daily series were not counted: up/down contracts settle once a day and
+cannot reach 2,000 markets.
+
+**Series tested (fixed before any price was read).** Seven series across three asset
+classes, chosen for size and variety, with a download budget of about 63,000 candle
+requests at the existing rate limit. Crypto series are capped at their 10,000 most
+recent settled markets by close time (about 104 days); the others use every settled
+market. Nothing else is added or dropped afterwards.
+
+| Series | Title | Settled markets | Sample | Sample closes |
+|---|---|---|---|---|
+| KXETH15M | ETH 15 min | 34,129 | most recent 10,000 | 2026-08-27 04:15 to 2026-12-10 16:00 |
+| KXSOL15M | SOL 15 min | 31,765 | most recent 10,000 | 2026-08-27 04:15 to 2026-12-10 16:00 |
+| KXXRP15M | XRP 15 min | 28,546 | most recent 10,000 | 2026-08-27 04:15 to 2026-12-10 16:00 |
+| KXDOGE15M | DOGE 15 min | 25,162 | most recent 10,000 | 2026-08-27 04:15 to 2026-12-10 16:00 |
+| KXGOLD15M | Gold 15-minute | 8,933 | all | 2026-07-31 18:15 to 2026-12-10 16:00 |
+| KXWTI15M | WTI 15-minute | 9,278 | all | 2026-07-31 18:15 to 2026-12-10 16:00 |
+| KXEURUSD15M | 15-minute EURUSD | 5,240 | all | 2026-09-23 22:30 to 2026-12-10 16:00 |
+
+Not tested, with the reason: KXBNB15M, KXHYPE15M, KXNEAR15M, KXZEC15M (more crypto
+of the same kind; budget), the other commodity and FX 15-minute series (smaller;
+budget), and every ladder or multi-outcome series (different regime). They remain
+available for a later round under the same rule.
+
+- **Decision time.** When two thirds of the market's life (open to close) has
+  elapsed: 10 minutes before close for a 15-minute market, the same relative point
+  as round 2. The quote is the 1-minute candle ending exactly then, with round 1's
+  exclusions (missing side, bid <= 0, ask >= 1, crossed). One KXGOLD15M market whose
+  decision time is not on a minute boundary is excluded.
+- **Rule L10, unchanged.** If YES mid <= 0.15, buy NO at 1 - bid. If YES mid >= 0.85,
+  buy YES at the ask. One contract, held to settlement. Taker fee
+  0.07 x 1 x P x (1 - P) per contract, no cent rounding. Gross and net P&L as in round 2.
+- **Development/holdout split.** Each series is split at the median close time of its
+  sample into a first (development) and second (holdout) half.
+- **Per-series pass rule.** Mean net P&L per contract > 0 **and** a 95% UTC-day block
+  bootstrap interval (2,000 resamples, seed 20261208) above zero **in each half**.
+  This is stricter than round 2, which required the interval above zero over the
+  whole sample and only a positive mean in each half; under this rule round 2's
+  KXBTC15M result would not have passed (its first-half interval included zero).
+  KXBTC15M's round-2 sample is re-scored under this rule as a reference row,
+  descriptive only.
+- **Aggregate question.** Does L10 pass in at least half (4 or more) of the 7 series?
+  Yes means the long-shot overpricing is a general pattern worth a wider forward
+  capture; no means it is series-specific or too small to detect here, and the BTC
+  forward capture stands alone.
+- **Descriptive only.** Each tail separately; whole-sample statistics; net by month
+  and by 2-cent price bin; a maker-price sensitivity (fill at mid, no fee); and a
+  pooled result over all seven series' trades with the same day bootstrap. None of
+  these decides the pass.
+- **Power.** With about 15% of markets producing a trade (round 2's rate), a 10,000
+  market sample gives about 1,500 trades, 750 per half; the round-2 effect of about
+  +1 cent had an interval half-width of about 0.8 cents on 3,900 trades, so a true
+  +1 cent edge would often fail a per-half interval test here. A fail therefore means
+  "not shown", not "shown absent"; the pooled result is reported for that reason.
+- **Limits.** As in rounds 1 and 2: candle closes show no size or queue position; a
+  cent of slippage removes an edge of this size.
+
+**Method amendment (2026-12-10 16:52 UTC, before any scoring).** The deployed L10
+paper capture shares this machine's public API address, and its 16:50:05 UTC read
+failed with `PROVIDER_RATE_LIMITED` during the bulk download. From 16:52 UTC the
+download is throttled to at most 2 requests per second, with no request during
+seconds 0–20 of any minute divisible by 5 (when the capture makes its three reads).
+Markets settled after the historical cutoff (2026-10-11) are fetched 20–25 at a
+time through `/markets/candlesticks`; older markets one at a time through
+`/historical/markets/{ticker}/candlesticks`. The sample, rule and pass criteria are
+unchanged.
+
+## Cross-market results: L10 on seven other 15-minute series (computed 2026-12-10, after the pre-registration)
+
+Script: `research/kalshi/l10_cross_market.py` (`score`, then `render` for these tables).
+Report: `research/kalshi/results/l10-cross-market.json`.
+
+**Download.** 1-minute candles around the decision time for all 63,450 markets in
+the seven samples: 25,933 single historical requests and about 1,400 batch requests,
+16:33 to 20:41 UTC, zero errors, 386 MB cached under
+`storage/app/private/research/kalshi/xm-candles/`. Every sampled market has a candle
+file. Exclusions at the decision minute: none for ETH, SOL and XRP; 1 crossed quote
+for DOGE; 239 for Gold (231 with no candle ending at that minute, 7 crossed, 1 not on a
+minute boundary); 90 for WTI (79 no candle, 11 crossed); 188 for EURUSD (11 no candle,
+177 one-sided or crossed, 3.4% of its markets).
+
+**Verdict under the pre-registered rule: 0 of 7 series pass. The aggregate question
+("at least half") is answered no.** The reference row shows KXBTC15M's round-2 sample
+under the same stricter rule; it fails too, as the pre-registration anticipated.
+
+### Per-series verdicts
+
+| Series | Markets | Excluded | Trades | Net per contract | First half net (95% interval) | Second half net (95% interval) | Verdict |
+|---|---|---|---|---|---|---|---|
+| KXETH15M | 10,000 | 0 | 5,381 | +0.0015 | -0.0002 (-0.0083 to +0.0085) | +0.0031 (-0.0059 to +0.0118) | fail |
+| KXSOL15M | 10,000 | 0 | 5,463 | -0.0029 | -0.0009 (-0.0080 to +0.0061) | -0.0050 (-0.0138 to +0.0034) | fail |
+| KXXRP15M | 10,000 | 0 | 5,472 | +0.0017 | +0.0064 (-0.0026 to +0.0147) | -0.0030 (-0.0132 to +0.0063) | fail |
+| KXDOGE15M | 10,000 | 1 | 5,401 | +0.0027 | +0.0074 (+0.0009 to +0.0142) | -0.0023 (-0.0125 to +0.0067) | fail |
+| KXGOLD15M | 8,933 | 239 | 4,291 | +0.0058 | +0.0078 (-0.0005 to +0.0159) | +0.0040 (-0.0038 to +0.0115) | fail |
+| KXWTI15M | 9,278 | 90 | 4,192 | +0.0008 | -0.0011 (-0.0107 to +0.0079) | +0.0027 (-0.0049 to +0.0105) | fail |
+| KXEURUSD15M | 5,240 | 188 | 2,461 | -0.0151 | -0.0093 (-0.0191 to -0.0003) | -0.0209 (-0.0338 to -0.0086) | fail |
+| KXBTC15M (round 2 sample, reference) | 25,261 | 226 | 3,908 | +0.0108 | +0.0082 (-0.0037 to +0.0194) | +0.0134 (+0.0025 to +0.0240) | fail |
+
+Interval = 95% UTC-day block bootstrap, 2,000 resamples, seed 20261208. A pass needs
+both halves' intervals above zero.
+
+### Trade rate and tails by series
+
+| Series | Trades / markets | Hit rate | Mean price | Buy-NO tail net (95%) | Buy-YES tail net (95%) |
+|---|---|---|---|---|---|
+| KXETH15M | 5,381 / 10,000 = 54% | 95.1% | 0.946 | +0.0018 (-0.0060 to +0.0096) | +0.0011 (-0.0076 to +0.0092) |
+| KXSOL15M | 5,463 / 10,000 = 55% | 94.7% | 0.947 | -0.0066 (-0.0150 to +0.0015) | +0.0009 (-0.0070 to +0.0085) |
+| KXXRP15M | 5,472 / 10,000 = 55% | 95.0% | 0.945 | +0.0006 (-0.0084 to +0.0087) | +0.0029 (-0.0057 to +0.0102) |
+| KXDOGE15M | 5,401 / 10,000 = 54% | 95.4% | 0.948 | +0.0015 (-0.0072 to +0.0097) | +0.0038 (-0.0041 to +0.0114) |
+| KXGOLD15M | 4,291 / 8,933 = 48% | 95.1% | 0.941 | +0.0067 (-0.0012 to +0.0145) | +0.0048 (-0.0023 to +0.0123) |
+| KXWTI15M | 4,192 / 9,278 = 45% | 94.3% | 0.939 | +0.0023 (-0.0066 to +0.0112) | -0.0005 (-0.0090 to +0.0075) |
+| KXEURUSD15M | 2,461 / 5,240 = 47% | 93.7% | 0.948 | -0.0249 (-0.0386 to -0.0124) | -0.0045 (-0.0158 to +0.0060) |
+| KXBTC15M | 3,908 / 25,261 = 15% | 92.3% | 0.907 | +0.0159 (+0.0046 to +0.0274) | +0.0061 (-0.0052 to +0.0174) |
+
+### Pooled over the seven series (descriptive)
+
+| Sample | Trades | Days | Hit rate | Mean price | Mean fee | Net per contract | 95% day interval |
+|---|---|---|---|---|---|---|---|
+| All seven series | 32,661 | 130 | 94.9% | 0.945 | 0.0035 | +0.0002 | -0.0028 to +0.0031 |
+| Tail: YES long shot, buy NO | 16,330 | 130 | 94.7% | 0.944 | 0.0036 | -0.0012 | -0.0053 to +0.0031 |
+| Tail: NO long shot, buy YES | 16,331 | 129 | 95.1% | 0.946 | 0.0035 | +0.0017 | -0.0023 to +0.0054 |
+
+
+**What the numbers say.**
+
+- **No general long-shot overpricing.** Pooled over 32,661 trades in seven series the
+  rule nets +0.0002 per contract, with an interval of -0.0028 to +0.0031: zero, and
+  tight enough to exclude an edge the size of BTC's round-2 result (+0.0108).
+  Both tails are zero as well (buy NO -0.0012, buy YES +0.0017).
+- **These markets sit at the extremes far more often than BTC.** 45–55% of markets
+  trigger the rule, against 15% for KXBTC15M, with a mean price of 0.94–0.95 against
+  0.907 and a hit rate near 95%. Ten minutes before close these 15-minute markets are
+  usually already decided; the typical trade is at 96–99 cents, where the fee is
+  about 0.2 cents and any mispricing is a fraction of a cent.
+- **Gold is the nearest thing to a positive.** Its whole-sample interval just clears
+  zero (+0.0058, +0.0001 to +0.0112) and every month but December is positive, but
+  neither half's interval excludes zero (first +0.0078, -0.0005 to +0.0159; second
+  +0.0040, -0.0038 to +0.0115), so it fails the pre-registered rule. It is also the
+  series with the most missing decision candles (231), which are thin-book minutes.
+- **EURUSD goes the other way.** Favourites were overpriced: -0.0151 per contract,
+  interval -0.0233 to -0.0071, both halves negative, with the loss concentrated in
+  the buy-NO tail (-0.0249) and at 88–91 cents (-0.0844 and -0.0610 per contract).
+  Its book is also the thinnest here (177 one-sided or crossed quotes).
+- **Half-to-half reversals.** DOGE's first half clears zero (+0.0074, +0.0009 to
+  +0.0142) and its second half is negative (-0.0023). XRP's first half is +0.0064 and
+  its second -0.0030. No series is positive with an interval above zero in both halves.
+- **Where BTC's edge lives, the others do not have it.** BTC's round-2 net was positive
+  in every bin from 86 to 93 cents (+0.0067 to +0.0202). In the same bins the other
+  series are mixed to negative: SOL -0.0228 and -0.0263 at 88–91 cents, XRP -0.0230
+  at 86–87, WTI -0.0179 at 86–87, EURUSD negative throughout.
+
+### Net per contract by 2-cent price bin (trades in brackets)
+
+| Price | KXETH15M | KXSOL15M | KXXRP15M | KXDOGE15M | KXGOLD15M | KXWTI15M | KXEURUSD15M | KXBTC15M |
+|---|---|---|---|---|---|---|---|---|
+| 0.86–0.87 | +0.0104 (396) | +0.0117 (375) | -0.0230 (381) | +0.0054 (323) | +0.0285 (327) | -0.0179 (359) | -0.0095 (119) | +0.0202 (779) |
+| 0.88–0.89 | -0.0157 (445) | -0.0228 (414) | +0.0056 (431) | +0.0068 (396) | +0.0039 (346) | -0.0083 (406) | -0.0844 (203) | +0.0067 (810) |
+| 0.90–0.91 | +0.0061 (668) | -0.0263 (678) | -0.0135 (728) | -0.0125 (668) | -0.0004 (630) | -0.0035 (578) | -0.0610 (246) | +0.0116 (933) |
+| 0.92–0.93 | +0.0074 (583) | -0.0052 (635) | -0.0005 (636) | -0.0121 (603) | +0.0040 (547) | +0.0026 (548) | -0.0164 (252) | +0.0150 (621) |
+| 0.94–0.95 | +0.0046 (758) | +0.0034 (714) | +0.0121 (752) | +0.0142 (736) | +0.0080 (662) | +0.0001 (632) | -0.0020 (321) | +0.0022 (426) |
+| 0.96–0.97 | -0.0035 (1,028) | +0.0036 (1,034) | +0.0105 (1,108) | +0.0062 (1,029) | +0.0004 (851) | +0.0135 (873) | +0.0061 (463) | -0.0007 (247) |
+| 0.98–0.99 | +0.0017 (1,503) | +0.0026 (1,613) | +0.0037 (1,436) | +0.0054 (1,646) | +0.0070 (928) | +0.0024 (796) | -0.0022 (857) | +0.0037 (92) |
+
+### Per-series detail
+
+#### KXETH15M
+
+Sample closes 2026-08-27T04:15:00Z to 2026-12-10T16:00:00Z; split at 2026-10-18T22:15:00Z. Exclusions: {}.
+
+| Sample | Trades | Days | Hit rate | Mean price | Mean fee | Net per contract | 95% day interval |
+|---|---|---|---|---|---|---|---|
+| Whole sample | 5,381 | 106 | 95.1% | 0.946 | 0.0035 | +0.0015 | -0.0046 to +0.0071 |
+| First half (development) | 2,733 | 53 | 94.8% | 0.944 | 0.0036 | -0.0002 | -0.0083 to +0.0085 |
+| Second half (holdout) | 2,648 | 54 | 95.4% | 0.947 | 0.0034 | +0.0031 | -0.0059 to +0.0118 |
+| Tail: YES long shot, buy NO | 2,706 | 106 | 95.0% | 0.945 | 0.0035 | +0.0018 | -0.0060 to +0.0096 |
+| Tail: NO long shot, buy YES | 2,675 | 106 | 95.1% | 0.946 | 0.0035 | +0.0011 | -0.0076 to +0.0092 |
+
+Maker sensitivity (fill at mid, no fee): +0.0068. Net by month: 2026-08 -0.0114, 2026-09 -0.0017, 2026-10 +0.0017, 2026-11 +0.0002, 2026-12 +0.0213.
+
+#### KXSOL15M
+
+Sample closes 2026-08-27T04:15:00Z to 2026-12-10T16:00:00Z; split at 2026-10-18T22:15:00Z. Exclusions: {}.
+
+| Sample | Trades | Days | Hit rate | Mean price | Mean fee | Net per contract | 95% day interval |
+|---|---|---|---|---|---|---|---|
+| Whole sample | 5,463 | 106 | 94.7% | 0.947 | 0.0034 | -0.0029 | -0.0085 to +0.0026 |
+| First half (development) | 2,784 | 53 | 94.9% | 0.946 | 0.0035 | -0.0009 | -0.0080 to +0.0061 |
+| Second half (holdout) | 2,679 | 54 | 94.6% | 0.948 | 0.0033 | -0.0050 | -0.0138 to +0.0034 |
+| Tail: YES long shot, buy NO | 2,746 | 106 | 94.3% | 0.946 | 0.0035 | -0.0066 | -0.0150 to +0.0015 |
+| Tail: NO long shot, buy YES | 2,717 | 106 | 95.2% | 0.948 | 0.0033 | +0.0009 | -0.0070 to +0.0085 |
+
+Maker sensitivity (fill at mid, no fee): +0.0029. Net by month: 2026-08 -0.0038, 2026-09 +0.0003, 2026-10 -0.0021, 2026-11 -0.0043, 2026-12 -0.0116.
+
+#### KXXRP15M
+
+Sample closes 2026-08-27T04:15:00Z to 2026-12-10T16:00:00Z; split at 2026-10-18T22:15:00Z. Exclusions: {}.
+
+| Sample | Trades | Days | Hit rate | Mean price | Mean fee | Net per contract | 95% day interval |
+|---|---|---|---|---|---|---|---|
+| Whole sample | 5,472 | 106 | 95.0% | 0.945 | 0.0035 | +0.0017 | -0.0047 to +0.0078 |
+| First half (development) | 2,746 | 53 | 95.3% | 0.943 | 0.0037 | +0.0064 | -0.0026 to +0.0147 |
+| Second half (holdout) | 2,726 | 54 | 94.8% | 0.948 | 0.0033 | -0.0030 | -0.0132 to +0.0063 |
+| Tail: YES long shot, buy NO | 2,710 | 106 | 94.9% | 0.945 | 0.0036 | +0.0006 | -0.0084 to +0.0087 |
+| Tail: NO long shot, buy YES | 2,762 | 106 | 95.2% | 0.946 | 0.0035 | +0.0029 | -0.0057 to +0.0102 |
+
+Maker sensitivity (fill at mid, no fee): +0.0076. Net by month: 2026-08 +0.0075, 2026-09 +0.0079, 2026-10 +0.0036, 2026-11 -0.0063, 2026-12 -0.0008.
+
+#### KXDOGE15M
+
+Sample closes 2026-08-27T04:15:00Z to 2026-12-10T16:00:00Z; split at 2026-10-18T22:15:00Z. Exclusions: {'one_sided_or_crossed': 1}.
+
+| Sample | Trades | Days | Hit rate | Mean price | Mean fee | Net per contract | 95% day interval |
+|---|---|---|---|---|---|---|---|
+| Whole sample | 5,401 | 106 | 95.4% | 0.948 | 0.0033 | +0.0027 | -0.0028 to +0.0082 |
+| First half (development) | 2,777 | 53 | 95.9% | 0.948 | 0.0034 | +0.0074 | +0.0009 to +0.0142 |
+| Second half (holdout) | 2,624 | 54 | 95.0% | 0.949 | 0.0033 | -0.0023 | -0.0125 to +0.0067 |
+| Tail: YES long shot, buy NO | 2,686 | 106 | 95.3% | 0.948 | 0.0033 | +0.0015 | -0.0072 to +0.0097 |
+| Tail: NO long shot, buy YES | 2,715 | 106 | 95.5% | 0.948 | 0.0033 | +0.0038 | -0.0041 to +0.0114 |
+
+Maker sensitivity (fill at mid, no fee): +0.0090. Net by month: 2026-08 +0.0022, 2026-09 +0.0108, 2026-10 +0.0034, 2026-11 -0.0007, 2026-12 -0.0167.
+
+#### KXGOLD15M
+
+Sample closes 2026-07-31T18:15:00Z to 2026-12-10T16:00:00Z; split at 2026-10-01T11:15:00Z. Exclusions: {'no_candle_at_minute': 231, 'one_sided_or_crossed': 7, 'decision_not_on_minute': 1}.
+
+| Sample | Trades | Days | Hit rate | Mean price | Mean fee | Net per contract | 95% day interval |
+|---|---|---|---|---|---|---|---|
+| Whole sample | 4,291 | 117 | 95.1% | 0.941 | 0.0038 | +0.0058 | +0.0001 to +0.0112 |
+| First half (development) | 2,032 | 59 | 95.0% | 0.938 | 0.0040 | +0.0078 | -0.0005 to +0.0159 |
+| Second half (holdout) | 2,259 | 59 | 95.2% | 0.944 | 0.0036 | +0.0040 | -0.0038 to +0.0115 |
+| Tail: YES long shot, buy NO | 2,191 | 115 | 95.0% | 0.939 | 0.0039 | +0.0067 | -0.0012 to +0.0145 |
+| Tail: NO long shot, buy YES | 2,100 | 116 | 95.2% | 0.944 | 0.0036 | +0.0048 | -0.0023 to +0.0123 |
+
+Maker sensitivity (fill at mid, no fee): +0.0127. Net by month: 2026-07 +0.0654, 2026-08 +0.0109, 2026-09 +0.0055, 2026-10 +0.0095, 2026-11 +0.0043, 2026-12 -0.0134.
+
+#### KXWTI15M
+
+Sample closes 2026-07-31T18:15:00Z to 2026-12-10T16:00:00Z; split at 2026-10-06T16:15:00Z. Exclusions: {'no_candle_at_minute': 79, 'one_sided_or_crossed': 11}.
+
+| Sample | Trades | Days | Hit rate | Mean price | Mean fee | Net per contract | 95% day interval |
+|---|---|---|---|---|---|---|---|
+| Whole sample | 4,192 | 129 | 94.3% | 0.939 | 0.0039 | +0.0008 | -0.0052 to +0.0069 |
+| First half (development) | 2,104 | 64 | 94.3% | 0.941 | 0.0038 | -0.0011 | -0.0107 to +0.0079 |
+| Second half (holdout) | 2,088 | 66 | 94.3% | 0.937 | 0.0040 | +0.0027 | -0.0049 to +0.0105 |
+| Tail: YES long shot, buy NO | 2,017 | 128 | 94.4% | 0.938 | 0.0040 | +0.0023 | -0.0066 to +0.0112 |
+| Tail: NO long shot, buy YES | 2,175 | 124 | 94.3% | 0.940 | 0.0039 | -0.0005 | -0.0090 to +0.0075 |
+
+Maker sensitivity (fill at mid, no fee): +0.0088. Net by month: 2026-08 -0.0010, 2026-09 +0.0011, 2026-10 -0.0062, 2026-11 +0.0031, 2026-12 +0.0188.
+
+#### KXEURUSD15M
+
+Sample closes 2026-09-23T22:30:00Z to 2026-12-10T16:00:00Z; split at 2026-11-02T20:00:00Z. Exclusions: {'no_candle_at_minute': 11, 'one_sided_or_crossed': 177}.
+
+| Sample | Trades | Days | Hit rate | Mean price | Mean fee | Net per contract | 95% day interval |
+|---|---|---|---|---|---|---|---|
+| Whole sample | 2,461 | 66 | 93.7% | 0.948 | 0.0033 | -0.0151 | -0.0233 to -0.0071 |
+| First half (development) | 1,240 | 33 | 94.4% | 0.950 | 0.0032 | -0.0093 | -0.0191 to -0.0003 |
+| Second half (holdout) | 1,221 | 34 | 92.9% | 0.946 | 0.0035 | -0.0209 | -0.0338 to -0.0086 |
+| Tail: YES long shot, buy NO | 1,274 | 64 | 92.9% | 0.950 | 0.0032 | -0.0249 | -0.0386 to -0.0124 |
+| Tail: NO long shot, buy YES | 1,187 | 65 | 94.5% | 0.946 | 0.0034 | -0.0045 | -0.0158 to +0.0060 |
+
+Maker sensitivity (fill at mid, no fee): -0.0007. Net by month: 2026-09 -0.0105, 2026-10 -0.0070, 2026-11 -0.0244, 2026-12 -0.0155.
+
+#### KXBTC15M (round 2 sample, reference)
+
+Sample closes 2025-12-10T22:00:00Z to 2026-09-07T23:45:00Z; split at 2026-04-27T10:00:00Z. Exclusions: {'candles_missing': 18, 'no_candle_at_minute': 141, 'one_sided_or_crossed': 67}.
+
+| Sample | Trades | Days | Hit rate | Mean price | Mean fee | Net per contract | 95% day interval |
+|---|---|---|---|---|---|---|---|
+| Whole sample | 3,908 | 271 | 92.3% | 0.907 | 0.0058 | +0.0108 | +0.0028 to +0.0192 |
+| First half (development) | 1,938 | 138 | 92.5% | 0.911 | 0.0056 | +0.0082 | -0.0037 to +0.0194 |
+| Second half (holdout) | 1,970 | 134 | 92.2% | 0.902 | 0.0061 | +0.0134 | +0.0025 to +0.0240 |
+| Tail: YES long shot, buy NO | 1,878 | 268 | 92.9% | 0.907 | 0.0058 | +0.0159 | +0.0046 to +0.0274 |
+| Tail: NO long shot, buy YES | 2,030 | 270 | 91.9% | 0.907 | 0.0058 | +0.0061 | -0.0052 to +0.0174 |
+
+Maker sensitivity (fill at mid, no fee): +0.0232. Net by month: 2025-12 -0.0110, 2026-01 +0.0116, 2026-02 +0.0123, 2026-03 +0.0036, 2026-04 +0.0220, 2026-05 -0.0057, 2026-06 -0.0010, 2026-07 +0.0325, 2026-08 +0.0208, 2026-09 +0.0286.
+
+**Cautions.**
+
+- Power was limited by design: a true +1 cent edge would often fail the per-half
+  interval test on 2,000–2,700 trades. But the pooled interval has the power, and it
+  is centred on zero, so this is a null result, not an inconclusive one. Gold is the
+  only series where a smaller real edge remains plausible.
+- The samples cover August–December 2026 (EURUSD from late September); BTC's round-2
+  sample covered December 2025 to early September 2026. A regime change over time
+  cannot be fully separated from a difference between series. In the overlapping
+  weeks (late August to early September) BTC's months were strongly positive
+  (+0.0208, +0.0286) while ETH's were negative (-0.0114, -0.0017) and the others were
+  near zero, which points to a series difference rather than a calendar one, but the
+  overlap is short.
+- Candle quotes still show no size. The exclusion counts for Gold, WTI and EURUSD
+  show these books are thinner than BTC's; a taker fill at the quoted price is less
+  certain, which would make every number above worse.
+- The price-bin and month breakdowns are descriptive and were not pre-registered as
+  decisions. Nothing in them is a licence to pick a sub-range of prices.
+
+**What this implies for the BTC forward capture.**
+
+- The long-shot overpricing behind L10 is **not a general behavioural pattern** in
+  fast-settling Kalshi markets. It appears in KXBTC15M alone among the eight series
+  now tested, and KXBTC15M is also the only one where favourites at 86–93 cents are
+  common ten minutes before close (its mean trade price is 0.907 against 0.94–0.95
+  elsewhere). The BTC result is therefore either a feature of that one deeper,
+  slower-to-decide book or a chance finding among the ideas tried in these rounds.
+- The forward paper capture on KXBTC15M continues **unchanged**, with its
+  pre-registered rule, window and evaluation date (February 6, 2027): that capture is
+  the only test that can settle whether the BTC edge survives real order-book depth.
+  Its prior has moved down. It should **not** be widened to other series, and a null
+  forward result should close this line of work rather than prompt a search for the
+  next series or cut-off.
+- No application code changed in this round. No order was placed and no credential
+  was used; every read was a public GET under the throttle recorded above.

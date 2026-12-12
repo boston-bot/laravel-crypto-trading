@@ -25,6 +25,34 @@ No broker mutation, migration or backfill used as a test. OFF v11 and verified
 ON v12 are recorded; 62 flags/environment and all prior agents preserved.
 [Exact contract and release boundary](QUOTE-CONTRACT-REVIEW-2026-12-10.md).
 
+## Kalshi L10 cross-market historical test (December 10 UTC, research only, no deployment)
+
+Pre-registered at 16:32 UTC (commit `02c2de5`, before any price was read) and scored
+the same day: the round-2 10-minute long-shot rule, unchanged (0.15 / 0.85 at two
+thirds of market life, taker fee 0.07 x P x (1 - P)), on seven other one-market-per-
+event 15-minute series. Public GETs only, generic client name, no credential, no order.
+
+- [x] Discovery: 150 sub-daily series counted; 77 with 2,000+ settled markets, all
+  quadratic fees at multiplier 1; only 15-minute up/down series are one market per event.
+- [x] Sample fixed before download: KXETH15M, KXSOL15M, KXXRP15M, KXDOGE15M (10,000 most
+  recent markets each), KXGOLD15M, KXWTI15M, KXEURUSD15M (all); 63,450 candle files,
+  zero download errors. Throttled from 16:52 UTC to 2 requests/s with a 20-second quiet
+  window at every fifth minute after the live capture's 16:50:05 read was rate-limited
+  (`PROVIDER_RATE_LIMITED`); recorded as a method amendment before scoring.
+- [x] Pass rule (stricter than round 2): mean net > 0 and day-bootstrap 95% interval
+  above zero in both chronological halves. **Result: 0 of 7 pass**; pooled 32,661
+  trades +0.0002 per contract (-0.0028 to +0.0031); EURUSD negative (-0.0151); Gold
+  whole-sample interval barely above zero but fails per half. KXBTC15M's round-2
+  sample also fails this stricter rule (first-half interval includes zero).
+- [x] Conclusion recorded: the long-shot overpricing is not a general pattern in
+  fast-settling Kalshi markets. The BTC forward capture continues unchanged to its
+  February 6, 2027 evaluation with a lowered prior; it is not widened to other series.
+- [ ] Not done: no change under `app/`; no tests added (research scripts only); the
+  other 15 one-market-per-event series and all ladder series remain untested.
+
+Script `research/kalshi/l10_cross_market.py`; report `research/kalshi/results/l10-cross-market.json`.
+[Pre-registration, amendment and results](KALSHI-HISTORICAL-PRICE-TESTS.md#cross-market-pre-registration-l10-on-other-fast-settling-series-recorded-2026-12-10-1632-utc-before-any-of-their-prices-or-outcome-rates-were-read).
+
 ## Kalshi BTC 15-minute L10 forward paper capture (December 8 UTC, deployed and capturing)
 
 Owner approved deploying both pending increments. Committed **`a69aeb7`** (branch
