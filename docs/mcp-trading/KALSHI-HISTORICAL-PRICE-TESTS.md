@@ -802,3 +802,109 @@ Maker sensitivity (fill at mid, no fee): +0.0232. Net by month: 2025-12 -0.0110,
   next series or cut-off.
 - No application code changed in this round. No order was placed and no credential
   was used; every read was a public GET under the throttle recorded above.
+
+## Consistency pre-registration: arithmetic identities inside Kalshi events (recorded 2026-12-12 18:16 UTC, before any of these prices were read)
+
+After eight tests the only open question the owner wants answered is whether any
+mechanical, model-free mispricing exists **inside** a Kalshi event: legs of one event
+that settle on the same number and must therefore satisfy an arithmetic identity.
+Round 3 test 3A checked one such identity across two series (KXBTC15M against the
+KXBTCD ladder) and found nothing. This test checks three identities on three event
+types, at minute resolution, with the same public candle data. Only the cached series
+listing and the cached settled-market listings (ticker, event, open/close time, strike
+type and strikes, result) were used to choose the sample; no candle of any of these
+series had been read when this section was written. Script:
+`research/kalshi/consistency_arb.py` (`fetch`, `score`, `render`).
+
+**Series and identities.** All five series charge the quadratic taker fee at
+multiplier 1 (`fee_multiplier` in the cached series listing; `/series/fee_changes` was
+empty for every series counted on 2026-12-10).
+
+| Event type | Series | Legs per event | Identity |
+|---|---|---|---|
+| One-of-N "Coin Race 15 minutes" | KXCRYPTOLEAD15M | 5 (BTC, ETH, SOL, XRP, HYPE) | Exactly one leg settles YES |
+| Hourly above/below ladder | KXBTCD ($100 apart), KXETHD ($5 apart) | 188 / 300 strikes | P(above K_j) >= P(above K_j+1) |
+| Hourly range against its ladder | KXBTC with KXBTCD, KXETH with KXETHD | 186 / 298 "between" markets | P(K_j < price <= K_j+1) = P(above K_j) - P(above K_j+1) |
+
+The range market "B" with floor F and cap C matches the ladder strikes K_j = F - 0.01
+and K_j+1 = C (both quoted to the cent; `greater` pays YES strictly above its strike,
+`between` pays YES from F to C inclusive, so B + A_j+1 = A_j in every outcome with no
+tie gap). Every `between` market in the sample matched two listed ladder strikes
+(186 of 186 per BTC hour, 298 of 298 per ETH hour). The range series' two tail
+markets (`less`, `greater`) are reported descriptively against the ladder end strikes
+and do not enter the verdict.
+
+**Riskless sets and their profit** (all legs bought as a taker at the candle-close
+quotes of the same minute; `ask` and `bid` are YES prices; NO is bought at 1 - bid;
+`f(P) = 0.07 x 1 x P x (1 - P)` per contract, no cent rounding, as in every earlier
+round):
+
+1. One-of-N, buy every YES: payoff exactly 1; profit = 1 - sum(ask_i) - sum f(ask_i).
+2. One-of-N, buy every NO: payoff exactly N - 1; profit = sum(bid_i) - 1 - sum f(1 - bid_i).
+3. Ladder, adjacent strikes K_j < K_j+1: buy YES at K_j, buy NO at K_j+1; payoff >= 1;
+   profit = bid_j+1 - ask_j - f(ask_j) - f(1 - bid_j+1).
+4. Range, set 1: buy B YES, buy A_j+1 YES, buy A_j NO; payoff exactly 1;
+   profit = bid_j - ask_j+1 - ask_B - f(ask_B) - f(ask_j+1) - f(1 - bid_j).
+5. Range, set 2: buy B NO, buy A_j YES, buy A_j+1 NO; payoff exactly 2;
+   profit = bid_B + bid_j+1 - ask_j - f(1 - bid_B) - f(ask_j) - f(1 - bid_j+1).
+
+A **qualifying violation** is a set whose profit is **at least 0.01 per set** after all
+leg fees. Smaller positive values are counted separately and do not qualify.
+
+- **Quotes.** For each leg, the 1-minute candle ending exactly at the decision second;
+  `yes_bid.close` and `yes_ask.close` (or their `_dollars` forms). A leg is usable
+  when both sides are present and bid <= ask; bid = 0 or ask = 1 is usable (a dead side
+  can only make an identity harder to violate). A set with any unusable leg, or any
+  leg with no candle at that minute, is unevaluable at that minute and counted as such.
+- **Decision minutes (primary).** The same minute for every leg of the event, at one
+  third and two thirds of the event's life measured from close: 10 and 5 minutes
+  before close for the 15-minute events, 40 and 20 minutes before close for the
+  hourly events (ladder strikes listed a day early share the same close, so minutes
+  before close is the common clock). Every evaluable set is checked at both minutes.
+- **All minutes (descriptive).** Every candle close of the last 14 minutes (15-minute
+  events) or last 59 minutes (hourly events), to count violation-minutes and measure
+  how long a qualifying violation of one set persists (consecutive minutes).
+- **Sample (fixed now, from the cached listings).** Settled after the historical
+  cutoff (2026-10-11), so every market is reachable through the batch candle endpoint.
+  - KXCRYPTOLEAD15M: all 5,735 events closing 2026-10-11 00:00 to 2026-12-10 16:00
+    UTC that have five settled legs and exactly one YES (18 post-cutoff events with
+    three legs and no YES are excluded).
+  - KXBTCD + KXBTC: all 166 hours closing 2026-12-01 12:00 to 2026-12-10 16:00 UTC
+    for which the cached listings hold a complete 188-market event in both series
+    (gaps on December 3 and 10 are listing gaps, not a choice).
+  - KXETHD + KXETH: all 132 hours closing 2026-12-04 19:00 to 2026-12-10 16:00 UTC
+    with complete 300-market events in both series.
+  - Not tested: the October 1–10 hours in the listings (settled before the cutoff;
+    one historical request per strike would cost 188–300 requests an hour), KXSOLD
+    and KXSOLE (not needed for a verdict), daily series.
+- **Download.** About 2,000 batch requests (`/markets/candlesticks`, at most 100
+  tickers and 10,000 candles per call: consecutive Coin Race events share one call;
+  each hourly event takes 2 calls per BTC series and 3 per ETH series for its last
+  62 minutes), under the cross-market throttle: at most 2 requests per second and no
+  request during seconds 0–20 of any minute divisible by 5, generic client name.
+- **Report, per identity and series.** Events evaluated and unevaluable (with
+  reasons) at each primary minute; sets checked; qualifying violations (count, share
+  of events with at least one, share of sets); their size in cents (median, 90th
+  percentile, maximum); positive-but-sub-cent counts; from the all-minutes scan, the
+  duration of qualifying violations in consecutive minutes (median, maximum) and
+  violation-minutes per event; the realized payoff of each qualifying set (it must
+  equal the guaranteed payoff; any difference is a data or contract-reading error and
+  is reported). Thin-book clustering: for every set at a primary minute, the smallest
+  `open_interest` and the smallest candle `volume` across its legs; the share of
+  qualifying violations whose smallest open interest is below the 25th percentile of
+  all evaluated sets of that identity, against the 25% expected if violations were
+  spread evenly.
+- **Verdict rule (same bar as test 3A).** For each identity and series: "exploitable
+  inconsistency" if at least 5% of evaluated events have a qualifying violation at a
+  primary decision minute; otherwise "no exploitable inconsistency". The research
+  question is answered "yes" if any identity on any series passes. The owner's
+  stopping rule applies to a "no" on all of them: the Kalshi research track closes
+  and the BTC forward capture runs out its clock.
+- **Limits, stated in advance.** Candles show no size: a 1-cent set might exist for one
+  contract only. Legs are not filled simultaneously; a 2- or 3-leg set needs every
+  leg at its quoted price within the same minute, and the candle close is one instant
+  of that minute. Kalshi rounds fees up to the cent per order, so true fees are higher
+  than f(P) and true profits lower. Minute closes miss sub-minute gaps, which are
+  also the ones automated traders compete for. A pass therefore justifies only
+  forward order-book capture; a fail at minute resolution is the stronger result
+  because it says the books are kept consistent even without the size dimension.
