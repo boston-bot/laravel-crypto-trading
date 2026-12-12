@@ -29,6 +29,13 @@ and unchanged, on seven other 15-minute series (ETH, SOL, XRP, DOGE, Gold, WTI,
 EURUSD; 63,450 markets) passed in **0 of 7** and netted +0.0002 per contract pooled
 (95% interval -0.0028 to +0.0031): not a general pattern, the BTC capture stands
 alone and continues unchanged. [Pre-registration and results](KALSHI-HISTORICAL-PRICE-TESTS.md#cross-market-results-l10-on-seven-other-15-minute-series-computed-2026-12-10-after-the-pre-registration).
+December 12 UTC intra-event consistency scan (pre-registered, model-free): one-of-N
+sums on 5,735 Coin Race events and ladder monotonicity plus range-equals-difference on
+298 BTC/ETH hourly events found **no exploitable inconsistency** on any identity
+(0 ladder or range violations of 1 cent after fees at any decision minute; 4 of
+19,824 Coin Race sets, in sub-contract books at leader flips). Under the owner's
+stopping rule the Kalshi research track closes; the BTC forward capture runs out its
+clock. [Pre-registration and results](KALSHI-HISTORICAL-PRICE-TESTS.md#consistency-results-arithmetic-identities-inside-kalshi-events-computed-2026-12-12-after-the-pre-registration).
 
 December 7 Central / December 8 UTC owner amendment: continue **provisional
 prospective research with available information**, retaining original assumptions

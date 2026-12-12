@@ -2,6 +2,37 @@
 
 All milestones below are initially **not implemented/verified by this documentation task**. Work in order. A green checkbox requires test evidence, not only code presence. Use [the implementation plan](IMPLEMENTATION-PLAN.md) as the specification.
 
+## Kalshi intra-event consistency scan (December 12 UTC, research only, no deployment)
+
+Pre-registered at 18:16 UTC (commit `89a0bb5`, before any price was read) and scored
+the same day: three arithmetic identities that legs of one Kalshi event must satisfy
+(one-of-N YES asks summing below 1 or NO asks below N-1; hourly ladder monotonicity
+across adjacent strikes; range price equal to the difference of the adjacent
+above/below strikes), each at the same candle-close minute for every leg, with the
+taker fee 0.07 x P x (1 - P) charged per leg. Public GETs only, generic client name,
+no credential, no order, at most 2 requests/s with the live capture's quiet window.
+
+- [x] Sample fixed from cached listings only: KXCRYPTOLEAD15M 5,735 five-leg events
+  (2026-10-11 to 2026-12-10), KXBTCD+KXBTC 166 complete hours (December 1–10),
+  KXETHD+KXETH 132 complete hours (December 4–10); 1,981 batch requests, 0 missing.
+- [x] Decision minutes 10 and 5 before close (15-minute events), 40 and 20 before
+  close (hourly); a violation qualifies only at 1 cent or more per set after all fees;
+  verdict needs 5% of events with a qualifying set, the test 3A bar.
+- [x] **Result: no exploitable inconsistency on any identity or series.** Ladder and
+  range identities: 0 qualifying sets at any decision minute (and none within a tenth
+  of a cent in 298 ladder hours). Coin Race: 4 qualifying "buy every NO" sets out of
+  19,824 (0.04–0.05% of events), each lasting a minute, at leader flips, in books whose
+  smallest leg typically holds under one contract. Carry-forward, any-pair and tail
+  sensitivity scans found nothing more. Realized payoffs matched guaranteed payoffs.
+- [x] Conclusion recorded: with test 3A, the model-free question is closed; under the
+  owner's stopping rule the Kalshi research track closes and the KXBTC15M forward
+  capture runs out its clock to February 6, 2027.
+- [ ] Not done: no change under `app/`; no tests added (research script only); the
+  October 1–10 ladder hours (pre-cutoff) and the SOL hourly series were not scanned.
+
+Script `research/kalshi/consistency_arb.py`; report `research/kalshi/results/consistency-arb.json`.
+[Pre-registration and results](KALSHI-HISTORICAL-PRICE-TESTS.md#consistency-pre-registration-arithmetic-identities-inside-kalshi-events-recorded-2026-12-12-1816-utc-before-any-of-these-prices-were-read).
+
 ## Robinhood quote contract review (December 10)
 
 - [x] Fresh catalog-only read confirms optional quote output `data.not_found`;

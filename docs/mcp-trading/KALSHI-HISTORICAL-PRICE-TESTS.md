@@ -908,3 +908,120 @@ leg fees. Smaller positive values are counted separately and do not qualify.
   also the ones automated traders compete for. A pass therefore justifies only
   forward order-book capture; a fail at minute resolution is the stronger result
   because it says the books are kept consistent even without the size dimension.
+
+## Consistency results: arithmetic identities inside Kalshi events (computed 2026-12-12, after the pre-registration)
+
+Script: `research/kalshi/consistency_arb.py` (`fetch`, `score`, `render`).
+Report: `research/kalshi/results/consistency-arb.json`.
+
+**Download.** 1,981 batch requests (`/markets/candlesticks`, at most 100 tickers per
+call) between 18:19 and 18:36 UTC under the 2-requests-per-second throttle with the
+20-second quiet window at every fifth minute; every one of the 170,291 legs came back
+(0 missing or failed); 842 MB cached under
+`storage/app/private/research/kalshi/arb-candles/`. The sample is exactly the
+pre-registered one: 5,735 Coin Race events, 166 BTC hours, 132 ETH hours.
+
+**Verdict under the pre-registered rule: no exploitable inconsistency, on every
+identity and every series. The research question ("does any mechanical, model-free
+mispricing exist inside Kalshi events?") is answered no.**
+
+### Primary decision minutes (the verdict)
+
+Sets are checked at the same candle-close minute for every leg; a set is unevaluable
+when any leg has no candle ending at that minute. A qualifying violation is a
+riskless profit of at least 1 cent per set after every leg's taker fee.
+
+| Identity | Series | Events | Minute | Evaluable events | Sets checked | Qualifying sets | Events with a qualifying set | Positive but under 1 cent | Qualifying size, cents (median / max) | Verdict (5% of events needed) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| One-of-N (buy all YES, buy all NO) | KXCRYPTOLEAD15M | 5,735 | T-10 | 5,480 | 10,960 | 2 | 2 (0.04%) | 2 | 7.11 / 7.11 | none |
+| One-of-N | KXCRYPTOLEAD15M | 5,735 | T-5 | 4,432 | 8,864 | 2 | 2 (0.05%) | 1 | 10.72 / 10.72 | none |
+| Ladder, adjacent strikes | KXBTCD | 166 | T-40 | 166 | 8,260 | 0 | 0 | 0 | – | none |
+| Ladder, adjacent strikes | KXBTCD | 166 | T-20 | 166 | 9,695 | 0 | 0 | 0 | – | none |
+| Ladder, adjacent strikes | KXETHD | 132 | T-40 | 132 | 5,532 | 0 | 0 | 0 | – | none |
+| Ladder, adjacent strikes | KXETHD | 132 | T-20 | 132 | 5,011 | 0 | 0 | 0 | – | none |
+| Range = ladder difference (sets 1 and 2) | KXBTC / KXBTCD | 166 | T-40 | 166 | 8,526 | 0 | 0 | 3 | – | none |
+| Range = ladder difference | KXBTC / KXBTCD | 166 | T-20 | 166 | 7,434 | 0 | 0 | 2 | – | none |
+| Range = ladder difference | KXETH / KXETHD | 132 | T-40 | 132 | 5,812 | 0 | 0 | 0 | – | none |
+| Range = ladder difference | KXETH / KXETHD | 132 | T-20 | 132 | 5,380 | 0 | 0 | 0 | – | none |
+
+All four qualifying Coin Race sets are "buy every NO" sets (sum of the five YES bids
+above 1 by 2–12 cents, at the quoted bids, before fees of about 1 cent); the realized
+payoff of every one matched its guaranteed payoff (0 mismatches in every identity),
+so the contract reading is right. No "buy every YES" set qualified at a primary
+minute: the five asks never summed below 1 after fees.
+
+### Every minute of the event (descriptive)
+
+| Identity | Series | Events with a qualifying minute | Qualifying set-minutes (of event-minutes) | Size, cents (median / max) | Run length, minutes (median / max) | Best margin per event, cents (median / 90th / 99th / max) |
+|---|---|---|---|---|---|---|
+| One-of-N | KXCRYPTOLEAD15M | 26 of 5,735 | 28 (of 80,290) | 2.34 / 10.91 | 1 / 2 | -7.46 / -2.80 / -0.13 / +10.91 |
+| Ladder, adjacent strikes | KXBTCD | 0 of 166 | 0 (of 9,794) | – | – | -0.27 / -0.14 / -0.14 / -0.09 |
+| Ladder, adjacent strikes | KXETHD | 0 of 132 | 0 (of 7,788) | – | – | -1.07 / -0.14 / -0.14 / -0.14 |
+| Range = ladder difference | KXBTC / KXBTCD | 5 of 166 | 6 (of 9,794) | 1.33 / 1.50 | 1 / 1 | -0.12 / +0.79 / +1.33 / +1.50 |
+| Range = ladder difference | KXETH / KXETHD | 6 of 132 | 6 (of 7,788) | 1.64 / 1.89 | 1 / 1 | -0.14 / +0.79 / +1.66 / +1.89 |
+
+"Best margin per event" is the largest after-fee profit of any set at any minute of
+the event: how close the books ever came to an arbitrage. The hourly ladders never
+came within a tenth of a cent of one in 298 hours.
+
+**Sensitivity scans (descriptive, not part of the verdict).**
+
+- *Carry-forward quotes.* The strict same-minute rule leaves 71% (BTC) and 87% (ETH) of adjacent
+  ladder pairs and 87% (BTC) and 93% (ETH) of range triples unevaluable at the primary minutes, because deep
+  strikes have no candle in a quiet minute. Re-running every identity with each leg's
+  last candle at or before the minute (the way round 1 read hourly candles) makes
+  every set evaluable (31,042 BTC and 39,468 ETH ladder pairs, 61,568 BTC and 78,664
+  ETH range triples per minute) and finds **0** ladder violations, **0** range
+  violations at a primary minute (8 and 10 set-minutes over all minutes, same sizes),
+  and 2–3 Coin Race violations per primary minute. Carry-forward quotes can be stale,
+  so this scan overcounts if anything; it still finds nothing new.
+- *Any pair of strikes* (each strike against the best bid at any higher strike, not
+  only the adjacent one): 0 violations in both ladders.
+- *Range tails* (`less` against the lowest ladder strike, `greater` against the
+  highest): 0 violations in the 2–4 hours where the tails had same-minute quotes.
+
+**Thin books.** The pre-registered clustering test (share of violations whose
+smallest leg open interest is below the 25th percentile of all evaluated sets) is
+degenerate for the Coin Race: the 25th percentile is 0 contracts and the median
+smallest open interest across an evaluated set's five legs is 0.11 contracts, so
+most sets have at least one leg with essentially no open interest. The four
+qualifying sets had a smallest open interest of 8–23 contracts, higher than typical,
+and sat in minutes where the leader changed (one leg's bid fell by 10 cents or more and
+another's rose by as much within the minute). That is the opposite of a thin-book
+cluster: these are moments of fast movement in which the five legs' candle closes are
+almost certainly not simultaneous. For the hourly identities there were no
+qualifying violations at a primary minute, so no clustering can be measured; the
+median smallest open interest of an evaluated range triple was 23 contracts (BTC)
+and 0 (ETH).
+
+**What it means.**
+
+- Kalshi keeps the legs of an event arithmetically consistent at minute resolution.
+  Across 5,735 Coin Race events and 298 hourly ladder events, one-of-N sums, ladder
+  monotonicity and the range-equals-difference identity were violated by at least a
+  cent after fees in 0.04–0.05% of Coin Race event-minutes checked at the decision
+  times and in no ladder or range set at any decision time. The few all-minute hits
+  last one minute, are worth 1–2 cents (range) or 2–11 cents (Coin Race), occur in
+  books whose smallest leg often has under a contract of open interest, and
+  coincide with the moments when a fast-moving event's legs are least likely to be
+  quoted at the same instant.
+- Together with test 3A (0 of 702 hours between the 15-minute market and the hourly
+  ladder) this closes the model-free question: there is no mechanical mispricing
+  inside Kalshi events that public minute data can see, and anything faster than a
+  minute is the province of co-located automated traders, not this application.
+- **Owner's stopping rule.** This is the ninth pre-registered test and the third
+  null in a row on model-free structure. Under the owner's stated rule the Kalshi
+  research track **closes**: no further historical tests are planned, and the
+  KXBTC15M L10 forward paper capture simply runs out its clock to its pre-registered
+  evaluation date (February 6, 2027). A null there ends the line of work; a pass
+  there is the only remaining event that would reopen it.
+
+**Cautions.** Candles show no size, so even the handful of hits may have been one
+contract deep. Legs are not filled simultaneously; a 3- or 5-leg set needs every leg
+at its quoted price within the same minute, and the candle close is one instant of
+each leg's minute. Kalshi rounds fees up to the cent per order, so true costs are
+higher than the 0.07 x P x (1 - P) used here. The hourly sample is ten December days
+(listing gaps on December 3 and 10 are the cached listings' 40-page cap, not a
+choice); the Coin Race sample is two months. No application code changed; no order
+was placed and no credential was used; every read was a public GET under the
+throttle recorded above.
