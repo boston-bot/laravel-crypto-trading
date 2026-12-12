@@ -2,21 +2,28 @@
 
 All milestones below are initially **not implemented/verified by this documentation task**. Work in order. A green checkbox requires test evidence, not only code presence. Use [the implementation plan](IMPLEMENTATION-PLAN.md) as the specification.
 
-## Edge hypothesis register and EH-001 pre-registration (December 12, documentation only)
+## Edge hypothesis register and EH-001 CPI nowcast test (December 12, research only)
 
 Owner asked for the next phase beyond simple rules. Drafted [the register](EDGE-HYPOTHESIS-REGISTER.md):
 a mechanism-first gate, a table of candidate/rejected hypotheses cross-referenced to
 existing results, and the EH-001 CPI nowcast protocol recorded at about 19:05 UTC
-before any nowcast input was downloaded. No code, migration, gate, schedule, policy
-or order path changed; no tests apply.
+before any nowcast input was downloaded, then ran the same day. Research script and
+public download only: no application code, migration, gate, schedule, policy or order
+path changed; no PHPUnit tests apply. [Results](EDGE-HYPOTHESIS-REGISTER.md#eh-001-results-computed-2026-12-12-after-the-pre-registration).
 
 - [x] Register gate and candidate table written; existing rejected lines recorded.
 - [x] EH-001 pre-registered: inputs, point-in-time rule, one-parameter model, split,
   scores, bootstrap, primary/secondary/fail rules and known limits.
-- [ ] Owner accepts the Cleveland Fed nowcast as a public research input.
-- [ ] Step 1: download nowcast history, record hash, confirm vintage dates exist
-  (stop and record if not).
-- [ ] Steps 2–5: development results, one holdout computation, dated verdict.
+- [x] Owner accepts the Cleveland Fed nowcast as a public research input (December 12
+  instruction to continue evaluating and testing the next strategy; recorded in the register).
+- [x] Step 1: `nowcast_month.json` (7,734,884 bytes, SHA-256 `289883c3…505b5`) filed with
+  a manifest after pre-registration commit `0733a0a`; dated daily vintages present for
+  162 months from July 2013; publisher's 2023 commentary confirms real-time publication.
+- [x] Steps 2–5: development scored 21:53 UTC (123 markets / 29 months at 1 h), holdout
+  once at 21:55 UTC (73 / 18). Market log loss beats the model and the blend in both
+  periods with intervals above zero on the market's side. **Verdict: no edge found;**
+  the single-input nowcast line ends. Trading rule not scored, as pre-registered.
+  `research/kalshi/cpi_nowcast_test.py`, results in `research/kalshi/results/`.
 - [ ] Next register entries (EH-002 to EH-005) chosen by the owner.
 
 ## Robinhood quote contract review (December 10)

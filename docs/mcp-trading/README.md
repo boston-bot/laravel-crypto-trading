@@ -5,9 +5,12 @@ comes after simple rules. The register requires a stated mechanism, counterparty
 persistence reason, capacity, point-in-time data, costs and a falsification test
 before any new backtest. Its first pre-registered entry, EH-001, tests a public CPI
 nowcast against Kalshi monthly CPI prices at 24 hours and 1 hour before close,
-development/holdout split at June 2025, one fitted parameter, month bootstrap. Not
-yet run; no data downloaded, no policy, gate or order change.
-[Gate, register and EH-001 protocol](EDGE-HYPOTHESIS-REGISTER.md).
+development/holdout split at June 2025, one fitted parameter, month bootstrap. Run
+the same day after the owner accepted the public input: **no edge found**. The market's
+log loss beat the model and the blend in both periods (1 h holdout: market 0.282, model
+0.394, blend 0.325, intervals on the market's side); the single-input nowcast line ends.
+No policy, gate or order change.
+[Gate, register, EH-001 protocol and results](EDGE-HYPOTHESIS-REGISTER.md).
 
 December 10, **16:49 UTC**: quote repair `ac75f58` and execution-contract follow-up
 **`6b7080a`** deployed; verified backup/restore, no migration. Fresh native readiness

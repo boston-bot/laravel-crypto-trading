@@ -50,7 +50,7 @@ output and research text are untrusted inputs that cannot change policy.
 
 | ID | Idea | Mechanism in one line | Status |
 |---|---|---|---|
-| EH-001 | CPI nowcast versus Kalshi monthly CPI prices | A public, daily-updated inflation nowcast is incorporated late or incompletely by a thin retail market | **registered** December 12, 2026 (protocol below); not yet tested |
+| EH-001 | CPI nowcast versus Kalshi monthly CPI prices | A public, daily-updated inflation nowcast is incorporated late or incompletely by a thin retail market | **rejected** December 12, 2026: the market beat the single-input nowcast model and the blend in development and holdout ([results](#eh-001-results-computed-2026-12-12-after-the-pre-registration)); round-2 inputs not started |
 | EH-002 | Liquidity provision in thin Kalshi books | Resting orders earn the spread from impatient takers in markets too small for professional market makers | candidate; waits on the order-book capture running since December 8 |
 | EH-003 | Post-earnings announcement drift | Under-reaction to earnings surprises persists in smaller names because of attention and mandate limits | candidate; the earnings pipeline and SEC mapping exist, no protocol |
 | EH-004 | Index addition and deletion flows | Forced buying and selling by index funds on known dates; the counterparty is constrained by mandate | candidate; no data source reviewed |
@@ -203,10 +203,130 @@ need about twelve monthly releases before any scoring, and the same pass rule wo
 apply to it. Registering that fallback is a separate, dated entry; it is not started
 by this document.
 
+## EH-001 results (computed 2026-12-12, after the pre-registration)
+
+Script: `research/kalshi/cpi_nowcast_test.py` (`dev`, then `holdout` once). Reports:
+`research/kalshi/results/cpi-nowcast-dev.json` and `cpi-nowcast-holdout.json`.
+Per-market rows stay in the git-ignored research storage. Order of events, all UTC on
+December 12: pre-registration committed as `0733a0a` at 21:46:08; nowcast file
+downloaded at about 21:47 and filed at 21:49:23; development scored at 21:53:42 and
+written down; holdout scored once at 21:55:08.
+
+### Step 1: the input and its vintages
+
+- **File.** The Cleveland Fed publishes no spreadsheet or CSV. Its nowcasting page
+  draws its charts from `/-/media/files/webcharts/inflationnowcasting/nowcast_month.json`
+  (7,734,884 bytes, SHA-256 `289883c3f008233d96d37972b6d5784c95eead9177822c904a659dc6bc1505b5`,
+  file comment `2026-12-11 00:00`), kept with a manifest under
+  `storage/app/private/research/cleveland-fed-nowcast/`. It holds one chart per target
+  month from July 2013 to December 2026 (162 months), each with a dated series of the
+  daily nowcast for headline CPI, core CPI, PCE and core PCE month-over-month, plus the
+  actual once released. Dates are `MM/DD` labels in chronological order; the year is the
+  target month's year, advanced when the month label wraps. Every chart that has an
+  actual CPI point starts its CPI series in the target month and has no CPI nowcast on
+  the release day itself (159 of 159 checked).
+- **Vintage dates exist**, so the historical test could run. The publisher's FAQ gives
+  the update time ("every business day around 10:00 a.m. Eastern time"); the user's guide
+  describes the chart as "the history of inflation nowcasts"; and the Cleveland Fed's
+  2023 Economic Commentary (EC 2023-06) states that for 2013 Q3 onward it evaluates "the
+  inflation nowcasts that were generated and published to the Cleveland Fed website in
+  real time". A nowcast dated `D` was treated as available from 10:00 Eastern on `D`.
+  Because Kalshi CPI markets close at 8:25 or 7:25 Eastern, the 1-hour decision uses the
+  previous business day's nowcast (median age 21.5 hours) and the 24-hour decision the
+  one before that. Whether the file was ever regenerated after a model change cannot be
+  verified from the publisher's documentation; it is recorded as a limit, not assumed.
+- **Fee context.** `KXCPI` in the stored December 10 series listing has fee type
+  `quadratic_with_maker_fees` and multiplier 1. It was not needed: the trading rule was
+  never scored (below).
+
+### Sample and exclusions
+
+534 settled KXCPI/CPI markets in 65 events, 413 with strike type `greater` (the other
+121 excluded, as in Test 1). Development (close before 2025-06-01): 250 markets, 29
+events, December 2022 to April 2025. Holdout: 163 markets, 18 events, May 2025 to
+October 2026 (the October 2025 CPI that BLS never published has no market in the data;
+the November 2025 event settled on BLS's 0.2 while the Cleveland Fed's own actual for
+that month is 0.02, the one event where the two disagree; it is scored on Kalshi's value
+as pre-registered). Nowcast vintages were available for every market at both horizons.
+The market quote was the binding exclusion:
+
+| Period | Horizon | Markets | No candle | One-sided or crossed | Scored | Months |
+|---|---|---|---|---|---|---|
+| Development | 24 h | 250 | 239 | 2 | **9** | 6 |
+| Development | 1 h | 250 | 56 | 71 | **123** | 29 |
+| Holdout | 24 h | 163 | 39 | 48 | **76** | 18 |
+| Holdout | 1 h | 163 | 1 | 89 | **73** | 18 |
+
+The 24-hour development set is too small to say anything. Median quote age at 1 hour:
+7.4 hours in development, 29 minutes in holdout.
+
+### Sigma (fitted once, on development)
+
+Residual `V - nowcast` over the 29 development events, nowcast at the 24-hour vintage:
+mean -0.053 percentage points (the nowcast ran high; every 2023 event is negative, by
+0.14 to 0.22), sample standard deviation **0.1229**, above the 0.05 floor. The same sigma
+was used at both horizons and in the holdout. The model has no bias term by design.
+
+### Scores
+
+Log loss (lower is better), clipped to [0.001, 0.999]; the only clipping was 5 model
+probabilities in development. Difference = market minus model (or blend): positive would
+mean the model is better. Intervals: 95% month-block bootstrap, 2,000 resamples, seed
+20261212.
+
+| Period | Horizon | n | Market | Model | Blend | Market - model (95%) | Market - blend (95%) |
+|---|---|---|---|---|---|---|---|
+| Development | 1 h | 123 | **0.339** | 0.485 | 0.372 | -0.146 (-0.250 to -0.035) | -0.033 (-0.075 to +0.014) |
+| Development | 24 h | 9 | 0.436 | 0.451 | **0.432** | -0.015 (-0.154 to +0.174) | +0.004 (-0.063 to +0.095) |
+| Holdout | 1 h | 73 | **0.282** | 0.394 | 0.325 | -0.112 (-0.183 to -0.052) | -0.043 (-0.073 to -0.016) |
+| Holdout | 24 h | 76 | **0.274** | 0.386 | 0.319 | -0.112 (-0.177 to -0.055) | -0.045 (-0.073 to -0.022) |
+
+Brier scores tell the same story: development 1 h market 0.104, model 0.164, blend
+0.118; holdout 1 h market 0.082, model 0.126, blend 0.095. The coin flip scores 0.693
+and 0.250.
+
+**Verdict under the pre-registered rules: fail on the primary rule and fail on the
+secondary rule, in both periods. "No edge found."** The market's log loss is lower than
+the model's at the 1-hour horizon in development and holdout, with the whole bootstrap
+interval on the market's side both times. The blend is also worse than the market: not
+significantly in development, significantly in the holdout at both horizons. The trading
+rule was therefore never scored, as pre-registered. No threshold, horizon, split or sigma
+rule was changed after seeing results.
+
+### Descriptive (computed after the verdict)
+
+- Where model and market disagreed by more than 0.2 in probability, the model's side won
+  11 of 42 times in development and 5 of 20 in the holdout.
+- Market reliability at 1 hour in development: 31 markets priced under 0.1 settled YES
+  3% of the time; 32 priced over 0.9 settled YES 97% of the time. The model's bins run
+  from 0% to 91% over the same range and are too confident in both tails.
+- The blend's holdout interval excludes zero on the wrong side, so the nowcast adds
+  nothing to the market even at half weight.
+
+**What it means.** By the morning of the release the Kalshi CPI price already contains
+whatever the Cleveland Fed nowcast knows, and more. The nowcast's inputs (past CPI and
+PCE, gasoline, Brent) are public and widely followed, and the market's traders have the
+same inputs plus other forecasts. A thin retail book does not mean an uninformed one. The
+one-parameter normal model also carried a 2023 bias the pre-registration forbade
+correcting; a bias term would have helped in development and is exactly the kind of
+after-the-fact fix the protocol rules out. Per the pre-registration this fail **ends the
+single-input nowcast line**; EH-001's round-2 inputs (gasoline, used vehicles, rents) are
+not rejected by it, but each would need its own mechanism argument for why it is not
+already in the price, and this result makes that argument harder.
+
+**Cautions.** Hourly candle quotes are stale (median 7.4 hours at 1 hour in development),
+which biased the comparison toward the model and still did not help it. Candles carry no
+size. 47 scored months is small, but the direction is the same in every cell of the table
+above.
+
 ## Owner inputs that cannot be inferred
 
-- Whether the Cleveland Fed nowcast is an acceptable third-party input for research
-  reads (public, no account, no credential). Round 1 does not start without that.
+- ~~Whether the Cleveland Fed nowcast is an acceptable third-party input for research
+  reads (public, no account, no credential). Round 1 does not start without that.~~
+  Resolved December 12, 2026: the owner's instruction to "continue evaluating the next
+  strategy and testing it" was taken as acceptance of this public, credential-free
+  input, and round 1 ran the same day (results below). No other third-party input is
+  accepted by this; each new one is a separate owner decision.
 - Which of EH-002 to EH-005 to fill in next. EH-002 cannot be designed until the
   order-book capture has several weeks of depth; EH-003 is the nearest equity
   candidate because its data pipeline exists.

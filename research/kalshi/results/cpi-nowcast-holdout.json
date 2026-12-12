@@ -1,0 +1,1011 @@
+{
+ "hypothesis": "EH-001",
+ "period": "holdout",
+ "split_utc": "2025-06-01T00:00:00Z",
+ "computed_utc": "2026-12-12T21:55:08Z",
+ "nowcast_file": {
+  "source": "Federal Reserve Bank of Cleveland, Inflation Nowcasting chart data (monthly month-over-month)",
+  "url": "https://www.clevelandfed.org/-/media/files/webcharts/inflationnowcasting/nowcast_month.json?sc_lang=en",
+  "page": "https://www.clevelandfed.org/indicators-and-data/inflation-nowcasting",
+  "downloaded_utc": "2026-12-12T21:49:23Z",
+  "bytes": 7734884,
+  "sha256": "289883c3f008233d96d37972b6d5784c95eead9177822c904a659dc6bc1505b5",
+  "file_comment": "2026-12-11 00:00",
+  "notes": "Downloaded with curl into the session scratchpad at about 19:55 UTC and copied here unchanged. Sibling files nowcast_quarter.json and nowcast_year.json exist at the same path pattern and were not kept. No credential, account or cookie was used."
+ },
+ "settled_markets_in_period": 163,
+ "greater_markets": 163,
+ "events": 18,
+ "exclusions": {
+  "24h_quote_no_candle": 39,
+  "1h_quote_one_sided_or_crossed": 89,
+  "24h_quote_one_sided_or_crossed": 48,
+  "1h_quote_no_candle": 1
+ },
+ "sigma": {
+  "events": 29,
+  "mean_residual": -0.05303227507519385,
+  "sample_std": 0.12290906494928693,
+  "floor": 0.05,
+  "sigma": 0.12290906494928693,
+  "source": "development result"
+ },
+ "rounding_offset": 0.05,
+ "publication_hour_eastern": 10,
+ "seed": 20261212,
+ "scores": {
+  "24h": {
+   "markets": 76,
+   "months": 18,
+   "events": [
+    "KXCPI-25AUG",
+    "KXCPI-25DEC",
+    "KXCPI-25JUL",
+    "KXCPI-25JUN",
+    "KXCPI-25MAY",
+    "KXCPI-25NOV",
+    "KXCPI-25OCT",
+    "KXCPI-25SEP",
+    "KXCPI-26APR",
+    "KXCPI-26AUG",
+    "KXCPI-26FEB",
+    "KXCPI-26JAN",
+    "KXCPI-26JUL",
+    "KXCPI-26JUN",
+    "KXCPI-26MAR",
+    "KXCPI-26MAY",
+    "KXCPI-26OCT",
+    "KXCPI-26SEP"
+   ],
+   "median_quote_age_s": 1740,
+   "median_nowcast_age_s": 80940,
+   "p_market": {
+    "logloss": 0.2736443111761408,
+    "brier": 0.07881282894736842,
+    "clipped": 0,
+    "reliability": [
+     {
+      "lo": 0.0,
+      "hi": 0.1,
+      "n": 15,
+      "mean_p": 0.05266666666666667,
+      "freq": 0.0
+     },
+     {
+      "lo": 0.1,
+      "hi": 0.2,
+      "n": 11,
+      "mean_p": 0.135,
+      "freq": 0.09090909090909091
+     },
+     {
+      "lo": 0.2,
+      "hi": 0.3,
+      "n": 3,
+      "mean_p": 0.26333333333333336,
+      "freq": 0.0
+     },
+     {
+      "lo": 0.3,
+      "hi": 0.4,
+      "n": 5,
+      "mean_p": 0.369,
+      "freq": 0.4
+     },
+     {
+      "lo": 0.4,
+      "hi": 0.5,
+      "n": 4,
+      "mean_p": 0.45499999999999996,
+      "freq": 0.25
+     },
+     {
+      "lo": 0.5,
+      "hi": 0.6,
+      "n": 2,
+      "mean_p": 0.535,
+      "freq": 0.5
+     },
+     {
+      "lo": 0.6,
+      "hi": 0.7,
+      "n": 6,
+      "mean_p": 0.6308333333333334,
+      "freq": 0.8333333333333334
+     },
+     {
+      "lo": 0.7,
+      "hi": 0.8,
+      "n": 2,
+      "mean_p": 0.7424999999999999,
+      "freq": 1.0
+     },
+     {
+      "lo": 0.8,
+      "hi": 0.9,
+      "n": 6,
+      "mean_p": 0.8491666666666666,
+      "freq": 1.0
+     },
+     {
+      "lo": 0.9,
+      "hi": 1.0,
+      "n": 22,
+      "mean_p": 0.9490909090909091,
+      "freq": 0.9545454545454546
+     }
+    ]
+   },
+   "p_model": {
+    "logloss": 0.3856705775572151,
+    "brier": 0.12098565001232355,
+    "clipped": 1,
+    "reliability": [
+     {
+      "lo": 0.0,
+      "hi": 0.1,
+      "n": 15,
+      "mean_p": 0.04003518903352167,
+      "freq": 0.0
+     },
+     {
+      "lo": 0.1,
+      "hi": 0.2,
+      "n": 8,
+      "mean_p": 0.16237533307627233,
+      "freq": 0.125
+     },
+     {
+      "lo": 0.2,
+      "hi": 0.3,
+      "n": 8,
+      "mean_p": 0.23545681678550034,
+      "freq": 0.125
+     },
+     {
+      "lo": 0.3,
+      "hi": 0.4,
+      "n": 3,
+      "mean_p": 0.33814862381092103,
+      "freq": 0.6666666666666666
+     },
+     {
+      "lo": 0.4,
+      "hi": 0.5,
+      "n": 9,
+      "mean_p": 0.4583379485724378,
+      "freq": 0.6666666666666666
+     },
+     {
+      "lo": 0.5,
+      "hi": 0.6,
+      "n": 4,
+      "mean_p": 0.5385767873418745,
+      "freq": 0.75
+     },
+     {
+      "lo": 0.6,
+      "hi": 0.7,
+      "n": 4,
+      "mean_p": 0.6416051285828015,
+      "freq": 1.0
+     },
+     {
+      "lo": 0.7,
+      "hi": 0.8,
+      "n": 9,
+      "mean_p": 0.7601240367740154,
+      "freq": 0.7777777777777778
+     },
+     {
+      "lo": 0.8,
+      "hi": 0.9,
+      "n": 8,
+      "mean_p": 0.8489827760663037,
+      "freq": 1.0
+     },
+     {
+      "lo": 0.9,
+      "hi": 1.0,
+      "n": 8,
+      "mean_p": 0.9448768829554819,
+      "freq": 0.875
+     }
+    ]
+   },
+   "p_blend": {
+    "logloss": 0.3191319371987745,
+    "brier": 0.09305887633066916,
+    "clipped": 0,
+    "reliability": [
+     {
+      "lo": 0.0,
+      "hi": 0.1,
+      "n": 15,
+      "mean_p": 0.05478827204864769,
+      "freq": 0.0
+     },
+     {
+      "lo": 0.1,
+      "hi": 0.2,
+      "n": 8,
+      "mean_p": 0.15090616677412785,
+      "freq": 0.125
+     },
+     {
+      "lo": 0.2,
+      "hi": 0.3,
+      "n": 7,
+      "mean_p": 0.24431631177642849,
+      "freq": 0.0
+     },
+     {
+      "lo": 0.3,
+      "hi": 0.4,
+      "n": 4,
+      "mean_p": 0.3433068813928241,
+      "freq": 0.25
+     },
+     {
+      "lo": 0.4,
+      "hi": 0.5,
+      "n": 4,
+      "mean_p": 0.44630499686497194,
+      "freq": 0.75
+     },
+     {
+      "lo": 0.5,
+      "hi": 0.6,
+      "n": 7,
+      "mean_p": 0.5551997535625273,
+      "freq": 0.7142857142857143
+     },
+     {
+      "lo": 0.6,
+      "hi": 0.7,
+      "n": 5,
+      "mean_p": 0.6400022716716298,
+      "freq": 0.8
+     },
+     {
+      "lo": 0.7,
+      "hi": 0.8,
+      "n": 2,
+      "mean_p": 0.7570319921749322,
+      "freq": 1.0
+     },
+     {
+      "lo": 0.8,
+      "hi": 0.9,
+      "n": 13,
+      "mean_p": 0.8477931674833472,
+      "freq": 1.0
+     },
+     {
+      "lo": 0.9,
+      "hi": 1.0,
+      "n": 11,
+      "mean_p": 0.9473342681447526,
+      "freq": 0.9090909090909091
+     }
+    ]
+   },
+   "coin_flip": {
+    "logloss": 0.6931471805599453,
+    "brier": 0.25
+   },
+   "market_minus_model": {
+    "logloss_diff": -0.1120262663810743,
+    "ci95_month_bootstrap": [
+     -0.1768235770760039,
+     -0.05503915795232702
+    ],
+    "beats_market": false
+   },
+   "market_minus_blend": {
+    "logloss_diff": -0.0454876260226337,
+    "ci95_month_bootstrap": [
+     -0.07325258489835126,
+     -0.021664616562607653
+    ],
+    "beats_market": false
+   },
+   "disagreements_over_0_2": [
+    {
+     "ticker": "KXCPI-26JUN-T-0.2",
+     "k": -0.2,
+     "nowcast": -0.0612913952296244,
+     "p_model": 0.7648,
+     "p_market": 0.385,
+     "y": 0
+    },
+    {
+     "ticker": "KXCPI-26APR-T0.6",
+     "k": 0.6,
+     "nowcast": 0.448127134166122,
+     "p_model": 0.0502,
+     "p_market": 0.255,
+     "y": 0
+    },
+    {
+     "ticker": "KXCPI-26JUN-T-0.1",
+     "k": -0.1,
+     "nowcast": -0.0612913952296244,
+     "p_model": 0.4634,
+     "p_market": 0.12,
+     "y": 0
+    },
+    {
+     "ticker": "KXCPI-26MAY-T0.4",
+     "k": 0.4,
+     "nowcast": 0.459027462852829,
+     "p_model": 0.5293,
+     "p_market": 0.815,
+     "y": 1
+    },
+    {
+     "ticker": "KXCPI-26APR-T0.5",
+     "k": 0.5,
+     "nowcast": 0.448127134166122,
+     "p_model": 0.2036,
+     "p_market": 0.635,
+     "y": 1
+    },
+    {
+     "ticker": "KXCPI-26APR-T0.4",
+     "k": 0.4,
+     "nowcast": 0.448127134166122,
+     "p_model": 0.4939,
+     "p_market": 0.905,
+     "y": 1
+    },
+    {
+     "ticker": "KXCPI-26JAN-T0.2",
+     "k": 0.2,
+     "nowcast": 0.134978853983875,
+     "p_model": 0.1747,
+     "p_market": 0.445,
+     "y": 0
+    },
+    {
+     "ticker": "KXCPI-26JAN-T0.1",
+     "k": 0.1,
+     "nowcast": 0.134978853983875,
+     "p_model": 0.4514,
+     "p_market": 0.775,
+     "y": 1
+    },
+    {
+     "ticker": "KXCPI-25DEC-T0.3",
+     "k": 0.3,
+     "nowcast": 0.204578066144145,
+     "p_model": 0.1184,
+     "p_market": 0.36,
+     "y": 0
+    },
+    {
+     "ticker": "KXCPI-25DEC-T0.2",
+     "k": 0.2,
+     "nowcast": 0.204578066144145,
+     "p_model": 0.3559,
+     "p_market": 0.71,
+     "y": 1
+    },
+    {
+     "ticker": "KXCPI-25DEC-T0.1",
+     "k": 0.1,
+     "nowcast": 0.204578066144145,
+     "p_model": 0.6715,
+     "p_market": 0.9299999999999999,
+     "y": 1
+    },
+    {
+     "ticker": "KXCPI-25NOV-T0.3",
+     "k": 0.3,
+     "nowcast": 0.321542190082161,
+     "p_model": 0.4084,
+     "p_market": 0.065,
+     "y": 0
+    },
+    {
+     "ticker": "KXCPI-25NOV-T0.2",
+     "k": 0.2,
+     "nowcast": 0.321542190082161,
+     "p_model": 0.7197,
+     "p_market": 0.435,
+     "y": 0
+    },
+    {
+     "ticker": "KXCPI-25OCT-T0.1",
+     "k": 0.1,
+     "nowcast": 0.183254751516416,
+     "p_model": 0.6066,
+     "p_market": 0.895,
+     "y": 1
+    },
+    {
+     "ticker": "KXCPI-25JUL-T0.2",
+     "k": 0.2,
+     "nowcast": 0.160147286570225,
+     "p_model": 0.2324,
+     "p_market": 0.51,
+     "y": 0
+    },
+    {
+     "ticker": "KXCPI-25MAY-T0.0",
+     "k": 0.0,
+     "nowcast": 0.125107011900039,
+     "p_model": 0.7294,
+     "p_market": 0.94,
+     "y": 1
+    }
+   ]
+  },
+  "1h": {
+   "markets": 73,
+   "months": 18,
+   "events": [
+    "KXCPI-25AUG",
+    "KXCPI-25DEC",
+    "KXCPI-25JUL",
+    "KXCPI-25JUN",
+    "KXCPI-25MAY",
+    "KXCPI-25NOV",
+    "KXCPI-25OCT",
+    "KXCPI-25SEP",
+    "KXCPI-26APR",
+    "KXCPI-26AUG",
+    "KXCPI-26FEB",
+    "KXCPI-26JAN",
+    "KXCPI-26JUL",
+    "KXCPI-26JUN",
+    "KXCPI-26MAR",
+    "KXCPI-26MAY",
+    "KXCPI-26OCT",
+    "KXCPI-26SEP"
+   ],
+   "median_quote_age_s": 1740,
+   "median_nowcast_age_s": 77340,
+   "p_market": {
+    "logloss": 0.281796708323026,
+    "brier": 0.08171643835616438,
+    "clipped": 0,
+    "reliability": [
+     {
+      "lo": 0.0,
+      "hi": 0.1,
+      "n": 18,
+      "mean_p": 0.04555555555555555,
+      "freq": 0.05555555555555555
+     },
+     {
+      "lo": 0.1,
+      "hi": 0.2,
+      "n": 8,
+      "mean_p": 0.145625,
+      "freq": 0.0
+     },
+     {
+      "lo": 0.2,
+      "hi": 0.3,
+      "n": 4,
+      "mean_p": 0.225,
+      "freq": 0.0
+     },
+     {
+      "lo": 0.3,
+      "hi": 0.4,
+      "n": 3,
+      "mean_p": 0.345,
+      "freq": 0.3333333333333333
+     },
+     {
+      "lo": 0.4,
+      "hi": 0.5,
+      "n": 3,
+      "mean_p": 0.435,
+      "freq": 0.3333333333333333
+     },
+     {
+      "lo": 0.5,
+      "hi": 0.6,
+      "n": 3,
+      "mean_p": 0.5216666666666666,
+      "freq": 0.3333333333333333
+     },
+     {
+      "lo": 0.6,
+      "hi": 0.7,
+      "n": 6,
+      "mean_p": 0.665,
+      "freq": 0.6666666666666666
+     },
+     {
+      "lo": 0.7,
+      "hi": 0.8,
+      "n": 5,
+      "mean_p": 0.739,
+      "freq": 1.0
+     },
+     {
+      "lo": 0.8,
+      "hi": 0.9,
+      "n": 4,
+      "mean_p": 0.87875,
+      "freq": 1.0
+     },
+     {
+      "lo": 0.9,
+      "hi": 1.0,
+      "n": 19,
+      "mean_p": 0.9552631578947368,
+      "freq": 0.9473684210526315
+     }
+    ]
+   },
+   "p_model": {
+    "logloss": 0.3941194748173446,
+    "brier": 0.1260839676956118,
+    "clipped": 0,
+    "reliability": [
+     {
+      "lo": 0.0,
+      "hi": 0.1,
+      "n": 17,
+      "mean_p": 0.031086318288856114,
+      "freq": 0.0
+     },
+     {
+      "lo": 0.1,
+      "hi": 0.2,
+      "n": 8,
+      "mean_p": 0.16237533307627233,
+      "freq": 0.125
+     },
+     {
+      "lo": 0.2,
+      "hi": 0.3,
+      "n": 7,
+      "mean_p": 0.23818477595217535,
+      "freq": 0.14285714285714285
+     },
+     {
+      "lo": 0.3,
+      "hi": 0.4,
+      "n": 3,
+      "mean_p": 0.33814862381092103,
+      "freq": 0.6666666666666666
+     },
+     {
+      "lo": 0.4,
+      "hi": 0.5,
+      "n": 9,
+      "mean_p": 0.4583379485724378,
+      "freq": 0.6666666666666666
+     },
+     {
+      "lo": 0.5,
+      "hi": 0.6,
+      "n": 5,
+      "mean_p": 0.5374412335416576,
+      "freq": 0.8
+     },
+     {
+      "lo": 0.6,
+      "hi": 0.7,
+      "n": 4,
+      "mean_p": 0.6416051285828015,
+      "freq": 1.0
+     },
+     {
+      "lo": 0.7,
+      "hi": 0.8,
+      "n": 7,
+      "mean_p": 0.760573959234008,
+      "freq": 0.7142857142857143
+     },
+     {
+      "lo": 0.8,
+      "hi": 0.9,
+      "n": 6,
+      "mean_p": 0.8416477216906503,
+      "freq": 1.0
+     },
+     {
+      "lo": 0.9,
+      "hi": 1.0,
+      "n": 7,
+      "mean_p": 0.9394191669808117,
+      "freq": 0.8571428571428571
+     }
+    ]
+   },
+   "p_blend": {
+    "logloss": 0.3247411100210351,
+    "brier": 0.09537215242799675,
+    "clipped": 0,
+    "reliability": [
+     {
+      "lo": 0.0,
+      "hi": 0.1,
+      "n": 14,
+      "mean_p": 0.031853477502647824,
+      "freq": 0.0
+     },
+     {
+      "lo": 0.1,
+      "hi": 0.2,
+      "n": 10,
+      "mean_p": 0.13814139662801453,
+      "freq": 0.1
+     },
+     {
+      "lo": 0.2,
+      "hi": 0.3,
+      "n": 8,
+      "mean_p": 0.251498594231781,
+      "freq": 0.0
+     },
+     {
+      "lo": 0.3,
+      "hi": 0.4,
+      "n": 3,
+      "mean_p": 0.3571509847173493,
+      "freq": 0.3333333333333333
+     },
+     {
+      "lo": 0.4,
+      "hi": 0.5,
+      "n": 3,
+      "mean_p": 0.47243093651710955,
+      "freq": 1.0
+     },
+     {
+      "lo": 0.5,
+      "hi": 0.6,
+      "n": 7,
+      "mean_p": 0.5667055383588075,
+      "freq": 0.7142857142857143
+     },
+     {
+      "lo": 0.6,
+      "hi": 0.7,
+      "n": 5,
+      "mean_p": 0.628087485958967,
+      "freq": 0.6
+     },
+     {
+      "lo": 0.7,
+      "hi": 0.8,
+      "n": 4,
+      "mean_p": 0.7437435266045427,
+      "freq": 1.0
+     },
+     {
+      "lo": 0.8,
+      "hi": 0.9,
+      "n": 11,
+      "mean_p": 0.8622794054174073,
+      "freq": 1.0
+     },
+     {
+      "lo": 0.9,
+      "hi": 1.0,
+      "n": 8,
+      "mean_p": 0.9491671215672399,
+      "freq": 0.875
+     }
+    ]
+   },
+   "coin_flip": {
+    "logloss": 0.6931471805599453,
+    "brier": 0.25
+   },
+   "market_minus_model": {
+    "logloss_diff": -0.1123227664943186,
+    "ci95_month_bootstrap": [
+     -0.1832048994004133,
+     -0.05168843575813362
+    ],
+    "beats_market": false
+   },
+   "market_minus_blend": {
+    "logloss_diff": -0.04294440169800917,
+    "ci95_month_bootstrap": [
+     -0.0728441355572597,
+     -0.01593969658208773
+    ],
+    "beats_market": false
+   },
+   "disagreements_over_0_2": [
+    {
+     "ticker": "KXCPI-26JUN-T-0.2",
+     "k": -0.2,
+     "nowcast": -0.0612913952296244,
+     "p_model": 0.7648,
+     "p_market": 0.5,
+     "y": 0
+    },
+    {
+     "ticker": "KXCPI-26APR-T0.6",
+     "k": 0.6,
+     "nowcast": 0.448127134166122,
+     "p_model": 0.0502,
+     "p_market": 0.255,
+     "y": 0
+    },
+    {
+     "ticker": "KXCPI-26MAR-T0.8",
+     "k": 0.8,
+     "nowcast": 0.844071623167513,
+     "p_model": 0.4808,
+     "p_market": 0.705,
+     "y": 1
+    },
+    {
+     "ticker": "KXCPI-26JUN-T-0.1",
+     "k": -0.1,
+     "nowcast": -0.0612913952296244,
+     "p_model": 0.4634,
+     "p_market": 0.12,
+     "y": 0
+    },
+    {
+     "ticker": "KXCPI-26MAY-T0.4",
+     "k": 0.4,
+     "nowcast": 0.459027462852829,
+     "p_model": 0.5293,
+     "p_market": 0.735,
+     "y": 1
+    },
+    {
+     "ticker": "KXCPI-26APR-T0.5",
+     "k": 0.5,
+     "nowcast": 0.448127134166122,
+     "p_model": 0.2036,
+     "p_market": 0.705,
+     "y": 1
+    },
+    {
+     "ticker": "KXCPI-26APR-T0.4",
+     "k": 0.4,
+     "nowcast": 0.448127134166122,
+     "p_model": 0.4939,
+     "p_market": 0.955,
+     "y": 1
+    },
+    {
+     "ticker": "KXCPI-26JAN-T0.2",
+     "k": 0.2,
+     "nowcast": 0.134978853983875,
+     "p_model": 0.1747,
+     "p_market": 0.46499999999999997,
+     "y": 0
+    },
+    {
+     "ticker": "KXCPI-26JAN-T0.1",
+     "k": 0.1,
+     "nowcast": 0.134978853983875,
+     "p_model": 0.4514,
+     "p_market": 0.785,
+     "y": 1
+    },
+    {
+     "ticker": "KXCPI-26JAN-T0.0",
+     "k": 0.0,
+     "nowcast": 0.134978853983875,
+     "p_model": 0.7553,
+     "p_market": 0.97,
+     "y": 1
+    },
+    {
+     "ticker": "KXCPI-25DEC-T0.3",
+     "k": 0.3,
+     "nowcast": 0.204578066144145,
+     "p_model": 0.1184,
+     "p_market": 0.425,
+     "y": 0
+    },
+    {
+     "ticker": "KXCPI-25DEC-T0.2",
+     "k": 0.2,
+     "nowcast": 0.204578066144145,
+     "p_model": 0.3559,
+     "p_market": 0.765,
+     "y": 1
+    },
+    {
+     "ticker": "KXCPI-25DEC-T0.1",
+     "k": 0.1,
+     "nowcast": 0.204578066144145,
+     "p_model": 0.6715,
+     "p_market": 0.965,
+     "y": 1
+    },
+    {
+     "ticker": "KXCPI-25NOV-T0.3",
+     "k": 0.3,
+     "nowcast": 0.321542190082161,
+     "p_model": 0.4084,
+     "p_market": 0.045000000000000005,
+     "y": 0
+    },
+    {
+     "ticker": "KXCPI-25NOV-T0.2",
+     "k": 0.2,
+     "nowcast": 0.321542190082161,
+     "p_model": 0.7197,
+     "p_market": 0.35,
+     "y": 0
+    },
+    {
+     "ticker": "KXCPI-25OCT-T0.1",
+     "k": 0.1,
+     "nowcast": 0.183254751516416,
+     "p_model": 0.6066,
+     "p_market": 0.915,
+     "y": 1
+    },
+    {
+     "ticker": "KXCPI-25JUL-T0.2",
+     "k": 0.2,
+     "nowcast": 0.160147286570225,
+     "p_model": 0.2324,
+     "p_market": 0.54,
+     "y": 0
+    },
+    {
+     "ticker": "KXCPI-25JUL-T0.1",
+     "k": 0.1,
+     "nowcast": 0.160147286570225,
+     "p_model": 0.5329,
+     "p_market": 0.9299999999999999,
+     "y": 1
+    },
+    {
+     "ticker": "KXCPI-25MAY-T0.1",
+     "k": 0.1,
+     "nowcast": 0.125107011900039,
+     "p_model": 0.4198,
+     "p_market": 0.67,
+     "y": 0
+    },
+    {
+     "ticker": "KXCPI-26SEP-T0.5",
+     "k": 0.5,
+     "nowcast": 0.530663236714369,
+     "p_model": 0.4375,
+     "p_market": 0.685,
+     "y": 1
+    }
+   ]
+  },
+  "trading_rule": {
+   "scored": false,
+   "reason": "development primary rule not passed"
+  },
+  "primary_model_beats_market_1h": false,
+  "secondary_blend_beats_market_1h": false
+ },
+ "settled_value_vs_cleveland_actual": [
+  {
+   "event": "KXCPI-26AUG",
+   "kalshi_value": 0.4,
+   "cleveland_actual": 0.396018184385816,
+   "cleveland_release_label": "09/11",
+   "one_decimal_matches": true
+  },
+  {
+   "event": "KXCPI-26JUL",
+   "kalshi_value": 0.1,
+   "cleveland_actual": 0.0736691443554482,
+   "cleveland_release_label": "08/12",
+   "one_decimal_matches": true
+  },
+  {
+   "event": "KXCPI-26JUN",
+   "kalshi_value": -0.4,
+   "cleveland_actual": -0.422481653038065,
+   "cleveland_release_label": "07/14",
+   "one_decimal_matches": true
+  },
+  {
+   "event": "KXCPI-26MAY",
+   "kalshi_value": 0.5,
+   "cleveland_actual": 0.472914228641397,
+   "cleveland_release_label": "06/10",
+   "one_decimal_matches": true
+  },
+  {
+   "event": "KXCPI-26APR",
+   "kalshi_value": 0.6,
+   "cleveland_actual": 0.64003778463364,
+   "cleveland_release_label": "05/12",
+   "one_decimal_matches": true
+  },
+  {
+   "event": "KXCPI-26MAR",
+   "kalshi_value": 0.9,
+   "cleveland_actual": 0.865143834361448,
+   "cleveland_release_label": "04/10",
+   "one_decimal_matches": true
+  },
+  {
+   "event": "KXCPI-26FEB",
+   "kalshi_value": 0.3,
+   "cleveland_actual": 0.267003074209704,
+   "cleveland_release_label": "03/11",
+   "one_decimal_matches": true
+  },
+  {
+   "event": "KXCPI-26JAN",
+   "kalshi_value": 0.2,
+   "cleveland_actual": 0.170842649932057,
+   "cleveland_release_label": "02/13",
+   "one_decimal_matches": true
+  },
+  {
+   "event": "KXCPI-25DEC",
+   "kalshi_value": 0.3,
+   "cleveland_actual": 0.307355298417678,
+   "cleveland_release_label": "01/13",
+   "one_decimal_matches": true
+  },
+  {
+   "event": "KXCPI-25SEP",
+   "kalshi_value": 0.3,
+   "cleveland_actual": 0.310486015759337,
+   "cleveland_release_label": "10/24",
+   "one_decimal_matches": true
+  },
+  {
+   "event": "KXCPI-25NOV",
+   "kalshi_value": 0.2,
+   "cleveland_actual": 0.0211040487848813,
+   "cleveland_release_label": "12/18",
+   "one_decimal_matches": false
+  },
+  {
+   "event": "KXCPI-25AUG",
+   "kalshi_value": 0.4,
+   "cleveland_actual": 0.382451914122162,
+   "cleveland_release_label": "09/11",
+   "one_decimal_matches": true
+  },
+  {
+   "event": "KXCPI-25JUL",
+   "kalshi_value": 0.2,
+   "cleveland_actual": 0.196578538102643,
+   "cleveland_release_label": "08/12",
+   "one_decimal_matches": true
+  },
+  {
+   "event": "KXCPI-25JUN",
+   "kalshi_value": 0.3,
+   "cleveland_actual": 0.286979849023639,
+   "cleveland_release_label": "07/15",
+   "one_decimal_matches": true
+  },
+  {
+   "event": "KXCPI-25MAY",
+   "kalshi_value": 0.1,
+   "cleveland_actual": 0.0808563909328264,
+   "cleveland_release_label": "06/11",
+   "one_decimal_matches": true
+  },
+  {
+   "event": "KXCPI-26OCT",
+   "kalshi_value": 0.4,
+   "cleveland_actual": 0.350284569042936,
+   "cleveland_release_label": "11/10",
+   "one_decimal_matches": true
+  },
+  {
+   "event": "KXCPI-26SEP",
+   "kalshi_value": 0.6,
+   "cleveland_actual": 0.648548024577189,
+   "cleveland_release_label": "10/14",
+   "one_decimal_matches": true
+  }
+ ]
+}
