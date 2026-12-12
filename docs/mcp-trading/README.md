@@ -1,5 +1,17 @@
 # MCP trading application: start here
 
+December 12 quant research program: the owner made the research lead responsible for
+the idea queue, test design and verdict interpretation, with Opus sessions building and
+running each pre-registered test and pushing completed records to `main`; the owner reads
+[the scoreboard](RESEARCH-SCOREBOARD.md) and decides only at named gates (new credentialed
+data, runtime deployment, live pilots, changes to pre-registered rules). Research
+standards added to the register: multiple-testing ledger, power before running, economic
+thresholds, sizing at the interval's lower bound, regime checks, and a two-stage
+screen/confirmation policy that treats overfitting as a discount rather than a veto. The
+same day's merges bring the L10 cross-market test (0 of 7 series), the intra-event
+consistency scan (no mispricing) and EH-001 (market beats the CPI nowcast) onto `main`.
+Next entry in design: EH-003 post-earnings drift. [Plan](QUANT-RESEARCH-PROGRAM.md).
+
 December 12 edge-hypothesis register (documentation only): the owner asked what
 comes after simple rules. The register requires a stated mechanism, counterparty,
 persistence reason, capacity, point-in-time data, costs and a falsification test
@@ -293,7 +305,9 @@ Direction change, October 18: the owner adopted a strategy/execution split. Ever
 | [M5 visual paper dashboard](M5-PAPER-DASHBOARD-EVIDENCE.md) | Owner and developer | Read-only forward-paper summary, opening-equity chart, executions, blockers, readiness and mobile verification |
 | [M5 experiment interface](M5-EXPERIMENT-UI-EVIDENCE.md) | Owner and developer | Guided research controls, scoped history, variant comparisons and actual simulated fill/position tables |
 | [Strategy experiment register](STRATEGY-EXPERIMENTS.md) | Owner and developer | Hypotheses, fixed comparisons, results, rejected/superseded evidence and next validation questions |
-| [Edge hypothesis register](EDGE-HYPOTHESIS-REGISTER.md) | Owner and developer | Mechanism-first gate for new strategy ideas, candidate/rejected hypotheses and the EH-001 CPI nowcast pre-registration |
+| [Edge hypothesis register](EDGE-HYPOTHESIS-REGISTER.md) | Owner and developer | Mechanism-first gate for new strategy ideas, candidate/rejected hypotheses research standards, and the EH-001 CPI nowcast pre-registration and results |
+| [Quant research program](QUANT-RESEARCH-PROGRAM.md) | Owner and developer | Roles, standing authorizations and gates, the research cycle and handoff brief, idea sourcing and ranking, the queue, model usage and Git policy |
+| [Research scoreboard](RESEARCH-SCOREBOARD.md) | Owner | Plain-language verdicts for every test, the multiple-testing ledger, open items and the decisions waiting for the owner |
 | [M5 multi-session quote replay](M5-MULTISESSION-REPLAY-EVIDENCE.md) | Owner and developer | Position carry, daily state/limits, complete-range archival and actual two-session results |
 | [M5 historical quote trial](M5-INTRADAY-REPLAY-EVIDENCE.md) | Owner and developer | Historical SIP quote sampling, exact chronological limit fills, first full-session trial and research assumptions |
 | [M5 signal sizing, costs and paper handoff](M5-SIGNAL-PAPER-HANDOFF-EVIDENCE.md) | Owner and developer | Owner-applied risk/cost versions, whole-share sizing, later-observation paper fills, next-day exits, concurrent handoff/recovery and activation limits |

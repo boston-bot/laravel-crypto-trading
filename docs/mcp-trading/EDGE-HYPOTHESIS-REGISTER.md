@@ -46,6 +46,55 @@ record; research computation may use floats but nothing here feeds a signal, siz
 order; no LLM call anywhere in collection, evaluation or decision; market data, model
 output and research text are untrusted inputs that cannot change policy.
 
+## Research standards (adopted December 12, 2026)
+
+These apply to every entry designed from this date. They were not in force for EH-001
+or the Kalshi tests; those records are not re-labelled. The operating plan that uses them
+is [the quant research program](QUANT-RESEARCH-PROGRAM.md).
+
+1. **Multiple-testing ledger.** The scoreboard keeps a running count of pre-registered
+   tests and survivors, with the number of survivors chance alone would produce. Each
+   entry states, before its data is read, how many tests precede it. A survivor is
+   "unproven" until an out-of-sample forward sample confirms it; a historical pass is
+   never more than a reason to capture forward.
+2. **Power before running.** Each entry states the smallest edge its sample could detect
+   with the pre-registered interval (the minimum detectable effect), computed from the
+   per-unit variance of an analogous test or from the sample itself before outcomes are
+   joined. If that is larger than the edge the mechanism could plausibly produce, the
+   entry is downgraded to a screen (below) or not run, and says so.
+3. **Economic threshold.** The pass rule carries a minimum edge after all costs, in
+   cents per contract or basis points per trade, below which a statistically clear
+   result is still "not worth it" for this account's capacity and operating risk. The
+   threshold is set from the capacity field, not from what the data later shows.
+4. **Sizing under uncertainty.** When an entry passes, its sizing note uses the lower
+   bound of the interval, not the point estimate, in a fractional Kelly with a hard cap
+   from owner policy, and states the expected length and depth of losing streaks a true
+   edge of that size produces. Nothing here sizes a live order; owner policy in code does.
+5. **Regime and decay.** Every result is also reported by half, by calendar year, and
+   under the fee schedule the account actually pays. A pass that rests on one period is
+   reported as such and ranks below one that does not.
+6. **Research log.** The queue in the program, with each idea's score and why it ranks
+   where it does, is the log. Ideas considered and not run are listed with the reason.
+
+**Overfitting: a discount, not a veto.** The owner's instruction is to look for history
+of an idea working, weigh the risk that the history is fitted, and not reject an idea
+for that risk alone. Two stages make that workable:
+
+- **Screen (exploratory, labelled).** A bounded exploration on development data only:
+  the number of variants tried is fixed in advance and recorded (default: at most five),
+  every variant's result is kept, and the best result is reported next to what the best
+  of that many null variants would show. A screen can rank ideas and choose the one
+  specification that goes to confirmation. It never produces a verdict and never touches
+  holdout data.
+- **Confirmation (pre-registered).** One specification, one pass rule, holdout computed
+  once. The pass rule's bar is raised by the screen's size: the entry states the
+  adjustment used (default: the interval must clear the economic threshold, not zero,
+  and the holdout must agree in sign and in rough size with development).
+
+A pattern with history but no mechanism may enter the screen; it enters confirmation only
+once its register entry has a mechanism. Holdout periods already viewed by any earlier
+test on the same data are named and are never re-used as holdout.
+
 ## Register
 
 | ID | Idea | Mechanism in one line | Status |

@@ -2,6 +2,22 @@
 
 All milestones below are initially **not implemented/verified by this documentation task**. Work in order. A green checkbox requires test evidence, not only code presence. Use [the implementation plan](IMPLEMENTATION-PLAN.md) as the specification.
 
+## Quant research program and scoreboard (December 12, documentation only)
+
+Owner instruction: the research lead owns the idea queue and test design without being
+prompted; Opus sessions implement and run; records are merged to `main` and pushed. Wrote
+[the program](QUANT-RESEARCH-PROGRAM.md) (roles, standing authorizations and gates, cycle,
+handoff template, ranking, queue, power note on the L10 forward capture, model usage, Git
+policy) and [the scoreboard](RESEARCH-SCOREBOARD.md) (every test in plain language, the
+ledger, open items, owner decisions). Added the research standards section to the
+register. No code, migration, gate, schedule, policy or order path changed; no tests apply.
+
+- [x] Program, scoreboard and standards written and linked from the index.
+- [x] Sibling research branches `claude/kalshi-l10-cross-market-f9522c` and
+  `claude/gallant-pare-63b4e2` merged here; `main` fast-forwarded and pushed.
+- [ ] Owner decisions on the scoreboard: L10 sample size; SEC EDGAR contact for EH-003.
+- [ ] EH-003 design (research lead), then implementer handoff.
+
 ## Edge hypothesis register and EH-001 CPI nowcast test (December 12, research only)
 
 Owner asked for the next phase beyond simple rules. Drafted [the register](EDGE-HYPOTHESIS-REGISTER.md):
