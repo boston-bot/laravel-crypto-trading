@@ -1,5 +1,14 @@
 # MCP trading application: start here
 
+December 12 edge-hypothesis register (documentation only): the owner asked what
+comes after simple rules. The register requires a stated mechanism, counterparty,
+persistence reason, capacity, point-in-time data, costs and a falsification test
+before any new backtest. Its first pre-registered entry, EH-001, tests a public CPI
+nowcast against Kalshi monthly CPI prices at 24 hours and 1 hour before close,
+development/holdout split at June 2025, one fitted parameter, month bootstrap. Not
+yet run; no data downloaded, no policy, gate or order change.
+[Gate, register and EH-001 protocol](EDGE-HYPOTHESIS-REGISTER.md).
+
 December 10, **16:49 UTC**: quote repair `ac75f58` and execution-contract follow-up
 **`6b7080a`** deployed; verified backup/restore, no migration. Fresh native readiness
 passed and owner-authorized automation **v12** is ON under unchanged policy **v5**.
@@ -269,6 +278,7 @@ Direction change, October 18: the owner adopted a strategy/execution split. Ever
 | [M5 visual paper dashboard](M5-PAPER-DASHBOARD-EVIDENCE.md) | Owner and developer | Read-only forward-paper summary, opening-equity chart, executions, blockers, readiness and mobile verification |
 | [M5 experiment interface](M5-EXPERIMENT-UI-EVIDENCE.md) | Owner and developer | Guided research controls, scoped history, variant comparisons and actual simulated fill/position tables |
 | [Strategy experiment register](STRATEGY-EXPERIMENTS.md) | Owner and developer | Hypotheses, fixed comparisons, results, rejected/superseded evidence and next validation questions |
+| [Edge hypothesis register](EDGE-HYPOTHESIS-REGISTER.md) | Owner and developer | Mechanism-first gate for new strategy ideas, candidate/rejected hypotheses and the EH-001 CPI nowcast pre-registration |
 | [M5 multi-session quote replay](M5-MULTISESSION-REPLAY-EVIDENCE.md) | Owner and developer | Position carry, daily state/limits, complete-range archival and actual two-session results |
 | [M5 historical quote trial](M5-INTRADAY-REPLAY-EVIDENCE.md) | Owner and developer | Historical SIP quote sampling, exact chronological limit fills, first full-session trial and research assumptions |
 | [M5 signal sizing, costs and paper handoff](M5-SIGNAL-PAPER-HANDOFF-EVIDENCE.md) | Owner and developer | Owner-applied risk/cost versions, whole-share sizing, later-observation paper fills, next-day exits, concurrent handoff/recovery and activation limits |

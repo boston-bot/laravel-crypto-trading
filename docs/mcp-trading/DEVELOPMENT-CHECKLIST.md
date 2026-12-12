@@ -2,6 +2,23 @@
 
 All milestones below are initially **not implemented/verified by this documentation task**. Work in order. A green checkbox requires test evidence, not only code presence. Use [the implementation plan](IMPLEMENTATION-PLAN.md) as the specification.
 
+## Edge hypothesis register and EH-001 pre-registration (December 12, documentation only)
+
+Owner asked for the next phase beyond simple rules. Drafted [the register](EDGE-HYPOTHESIS-REGISTER.md):
+a mechanism-first gate, a table of candidate/rejected hypotheses cross-referenced to
+existing results, and the EH-001 CPI nowcast protocol recorded at about 19:05 UTC
+before any nowcast input was downloaded. No code, migration, gate, schedule, policy
+or order path changed; no tests apply.
+
+- [x] Register gate and candidate table written; existing rejected lines recorded.
+- [x] EH-001 pre-registered: inputs, point-in-time rule, one-parameter model, split,
+  scores, bootstrap, primary/secondary/fail rules and known limits.
+- [ ] Owner accepts the Cleveland Fed nowcast as a public research input.
+- [ ] Step 1: download nowcast history, record hash, confirm vintage dates exist
+  (stop and record if not).
+- [ ] Steps 2–5: development results, one holdout computation, dated verdict.
+- [ ] Next register entries (EH-002 to EH-005) chosen by the owner.
+
 ## Robinhood quote contract review (December 10)
 
 - [x] Fresh catalog-only read confirms optional quote output `data.not_found`;
