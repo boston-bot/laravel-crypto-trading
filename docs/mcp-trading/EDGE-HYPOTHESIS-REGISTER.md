@@ -101,7 +101,7 @@ test on the same data are named and are never re-used as holdout.
 |---|---|---|---|
 | EH-001 | CPI nowcast versus Kalshi monthly CPI prices | A public, daily-updated inflation nowcast is incorporated late or incompletely by a thin retail market | **rejected** December 12, 2026: the market beat the single-input nowcast model and the blend in development and holdout ([results](#eh-001-results-computed-2026-12-12-after-the-pre-registration)); round-2 inputs not started |
 | EH-002 | Liquidity provision in thin Kalshi books | Resting orders earn the spread from impatient takers in markets too small for professional market makers | candidate; waits on the order-book capture running since December 8 |
-| EH-003 | Post-earnings announcement drift in small and mid caps | Under-reaction to earnings news persists in smaller names because of attention and mandate limits | **registered** December 12, 2026 ([protocol](#eh-003-post-earnings-announcement-drift-in-small-and-mid-caps)); **testing** December 13: data downloaded and coverage run; stopped before development on questions for the research lead ([note](#implementer-note-2026-12-13-stopped-after-coverage-before-any-outcome-was-joined)) |
+| EH-003 | Post-earnings announcement drift in small and mid caps | Under-reaction to earnings news persists in smaller names because of attention and mandate limits | **registered** December 12, 2026 ([protocol](#eh-003-post-earnings-announcement-drift-in-small-and-mid-caps)); **tested** December 13: primary and tradability rules failed in development and holdout, underpowered (MDE 2.9 / 2.7 points); [results](#eh-003-results-computed-2026-12-13-after-the-pre-registration); interpretation pending from the research lead |
 | EH-004 | Index addition and deletion flows | Forced buying and selling by index funds on known dates; the counterparty is constrained by mandate | candidate; no data source reviewed |
 | EH-005 | Calendar effects (turn of month, overnight) | Institutional flow timing and the closed-market risk premium | candidate; modest expected size, documented widely |
 | EH-L10 | BTC 15-minute long-shot (L10) | Favourites at 85–99 cents ten minutes before close settle slightly more often than priced; takers overpay for the long shot | forward paper since December 8; verdict not before February 6, 2027 |
@@ -682,7 +682,7 @@ sample for the coverage check.
   CIKs, one primary symbol each (answer 3), 4,495 with bars. Inactive symbols: 2,896, of
   which 105 (3.6%) map to an operating CIK and 2,766 (95.5%) have no CIK; 103 of the 105
   are reused tickers held by an active asset. The universe is the survivors as of the
-  download; no stock in a scored event stopped trading before its day +61 (0 early exits).
+  download; early exits: 0 in development, 1 in the holdout.
 - **Primary symbols named like non-common securities** (answer 3, descriptive): 36,
   mostly American depositary shares and partnership units, plus a few notes, a preferred,
   a SPAC unit and two trust/fund units; listed in `pead-coverage.json`. Not changed.
@@ -726,6 +726,40 @@ Long-side mean excess after costs by quintile (pts): Q1 -0.38 (n 2397); Q2 -0.37
 Q5 excess over SPY after costs: -2.61 points, interval -6.36 to +0.48 (n 2438). Q5 excess over the benchmark before costs: +0.35 points.
 Counts: 11669 scored events (2021-05-18 to 2023-12-22, 32 months); intraday acceptances 531 (131 in Q1/Q5); early exits 0 (0 in Q1/Q5); events with a single-session move above +300% or below −80% between day −1 and exit: 4 (1 in Q1/Q5): KOD (2022-02-23, Q1), KYNB (2023-05-09, Q3), ACRS (2023-11-06, Q4), OKUR (2023-11-14, Q3).
 Rules in this period: primary not met; tradability not met.
+
+### Holdout (computed once, 2026-12-13 17:27 UTC)
+
+| Slice | Q5 / Q1 events | Months | Q5−Q1 mean (pts) | 95% interval | Q5 mean (pts) | 95% interval | Q5 hit rate | Q1 short hit rate |
+|---|---|---|---|---|---|---|---|---|
+| **Main (exit day +61)** | 2780 / 2847 | 33 | +0.32 | -1.27 to +1.97 | +0.23 | -1.06 to +1.58 | 45.5% | 55.7% |
+| First half (day 0 before 2025-05-09) | 1403 / 1452 | 17 | +1.79 | -0.29 to +3.54 | +0.12 | -1.44 to +1.70 | 45.7% | 56.8% |
+| Second half | 1377 / 1395 | 17 | -1.21 | -3.31 to +1.01 | +0.34 | -1.46 to +2.72 | 45.4% | 54.6% |
+| 2024 | 963 / 974 | 12 | +2.87 | +0.82 to +4.28 | +0.30 | -1.57 to +1.81 | 46.5% | 57.7% |
+| 2025 | 1047 / 1047 | 12 | -0.16 | -2.18 to +2.21 | +0.37 | -2.19 to +3.55 | 44.3% | 55.6% |
+| 2026 | 770 / 826 | 9 | -2.09 | -4.70 to +0.95 | -0.05 | -1.56 to +2.33 | 46.0% | 53.5% |
+| Bucket $1B-5B | 1672 / 1547 | 33 | -0.06 | -2.02 to +2.14 | -0.12 | -1.10 to +0.91 | 45.8% | 55.6% |
+| Bucket $100M-1B | 1108 / 1300 | 33 | +0.89 | -1.73 to +3.42 | +0.76 | -1.61 to +3.16 | 45.2% | 55.8% |
+| Doubled costs | 2780 / 2847 | 33 | -0.53 | -2.12 to +1.12 | -0.19 | -1.47 to +1.16 | 44.9% | 54.7% |
+| Exit day +21 | 2780 / 2847 | 33 | -0.33 | -1.37 to +0.74 | -0.28 | -0.92 to +0.37 | 45.4% | 53.5% |
+| Exit day +41 | 2780 / 2847 | 33 | +0.15 | -1.28 to +1.66 | +0.39 | -0.71 to +1.53 | 46.1% | 54.7% |
+
+Long-side mean excess after costs by quintile (pts): Q1 -0.97 (n 2847); Q2 -1.21 (n 2744); Q3 -1.20 (n 2778); Q4 -0.83 (n 2726); Q5 +0.23 (n 2780).
+Q5 excess over SPY after costs: -1.02 points, interval -2.90 to +0.95 (n 2780). Q5 excess over the benchmark before costs: +0.65 points.
+Counts: 13875 scored events (2024-01-02 to 2026-09-15, 33 months); intraday acceptances 456 (112 in Q1/Q5); early exits 1 (1 in Q1/Q5); events with a single-session move above +300% or below −80% between day −1 and exit: 16 (6 in Q1/Q5): AMLX (2024-02-22, Q5), JBIO (2024-03-26, Q4), JBIO (2024-05-14, Q5), SRRK (2024-08-08, Q3), FLNA (2024-11-07, Q3), NMRA (2024-11-12, Q1), TVRD (2025-08-15, Q4), RZLT (2025-09-18, Q3), RZLT (2025-11-07, Q4), CAPR (2025-11-11, Q4), ENGN (2026-03-09, Q1), SION (2026-05-12, Q2), TENX (2026-05-12, Q3), TENX (2026-07-31, Q2), EYPT (2026-08-05, Q5), SION (2026-08-06, Q5).
+Rules in this period: primary not met; tradability not met.
+
+A second `holdout` run was refused by the script, as designed.
+
+### Verdict against the fixed rules
+
+| Rule (both periods required) | Development | Holdout | Verdict |
+|---|---|---|---|
+| **Primary:** Q5−Q1 after costs, 95% lower bound above zero and mean ≥ +1.0 point | −0.55, interval −2.85 to +1.69: not met | +0.32, interval −1.27 to +1.97: not met | **Fail** |
+| **Tradability:** Q5 after costs over the equal-weighted benchmark, lower bound above zero and mean ≥ +0.5 point | −0.06, interval −1.69 to +1.54: not met | +0.23, interval −1.06 to +1.58: not met | **Fail** |
+
+Both periods are labelled underpowered (MDE 2.91 and 2.70 points against the 2.5-point
+line). Under the entry's primary rule, a fail ends the EAR-drift line in small and mid
+caps. The interpretation and the effect on the queue are left to the research lead.
 
 ## Owner inputs that cannot be inferred
 

@@ -20,10 +20,10 @@ register. No code, migration, gate, schedule, policy or order path changed; no t
   trailing quintiles, +2 to +61 holding, size-bucket costs, split at 2024-01-01, MDE
   estimate 1.5–1.8 points, +1.0-point threshold, primary and tradability rules, limits,
   implementer brief). No data downloaded.
-- [ ] EH-003 step 1: owner sets `SEC_EDGAR_USER_AGENT`; then the implementer runs
-  coverage, development, holdout once, and records.
+- [x] EH-003 step 1: owner set `SEC_EDGAR_USER_AGENT`; the implementer ran coverage,
+  development and holdout once on December 13 (section above).
 
-## EH-003 post-earnings drift: data and coverage (December 13, research only)
+## EH-003 post-earnings drift: data, coverage, development and holdout (December 13, research only)
 
 Implementer run of [EH-003](EDGE-HYPOTHESIS-REGISTER.md#eh-003-post-earnings-announcement-drift-in-small-and-mid-caps)
 on branch `claude/research-eh-003-pead-4f1054` (pre-registration commit `ee2e50d`).
@@ -43,10 +43,21 @@ committed (checked by searching every script, result and log for the values).
   (103 of 105 are reused tickers, so the universe is effectively survivors); inactive bar
   coverage 15/20 and 18/20; development 11,669 scored events (Q1 2,383, Q5 2,446), holdout
   13,875 (Q1 2,855, Q5 2,763); literal MDE 30.2 / 28.0 points (underpowered).
-- [ ] Research lead answers the dated implementer questions in the entry (benchmark
-  contaminated by same-ticker security changes; raw prices for filters; one symbol per
-  company; ranking pool; holding-window benchmark; remaining conventions).
-- [ ] Steps 4–6: development, written down; holdout once; verdict; scoreboard row.
+- [x] Research lead answered the seven implementer questions (recorded verbatim, commit
+  `4439c9c`, before any outcome): benchmark = primary symbols passing all three formation
+  filters at the window's first session; raw prices for the filters; the provisional
+  conventions confirmed. Coverage rerun: development SD of 60-session excess returns
+  25.8%, MDE 2.91 / 2.70 points (underpowered); development 11,669 scored events (Q1 2,397,
+  Q5 2,438), holdout 13,875 (Q1 2,847, Q5 2,780).
+- [x] Step 4: `pead_test.py dev` at 17:25 UTC, written down in the register (commit
+  `7cfbfb7`) before the holdout: Q5−Q1 −0.55 points after costs (−2.85 to +1.69); Q5
+  −0.06 (−1.69 to +1.54).
+- [x] Step 5: `pead_test.py holdout` once at 17:27 UTC; a second run is refused. Q5−Q1
+  +0.32 (−1.27 to +1.97); Q5 +0.23 (−1.06 to +1.58).
+- [x] Verdict recorded against the fixed rules: **primary fail, tradability fail**; regime
+  tables (halves, years, size buckets, doubled costs, exits +21/+41, Q5 over SPY, intraday
+  and early-exit counts, extreme-print counts) in the register. Draft scoreboard row added.
+- [ ] Research lead: interpretation, scoreboard ledger and queue; merge to `main` and push.
 
 ## Edge hypothesis register and EH-001 CPI nowcast test (December 12, research only)
 
