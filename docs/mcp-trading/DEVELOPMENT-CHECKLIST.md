@@ -23,6 +23,21 @@ register. No code, migration, gate, schedule, policy or order path changed; no t
 - [x] EH-003 step 1: owner set `SEC_EDGAR_USER_AGENT`; the implementer ran coverage,
   development and holdout once on December 13 (section above).
 
+## EH-S01 held-data anomaly screen pre-registered (December 13, documentation only)
+
+Research lead pre-registered a five-candidate exploratory screen on the equity bars
+EH-003 already downloaded: overnight premium and turn of the month on SPY, one-month
+reversal, 12-1 momentum and 52-week-high proximity on the EH-003 benchmark set, all with
+fixed definitions, EH-003's cost schedule, development sessions only (nothing from 2024
+onward is read), month-block bootstraps, recorded minimum detectable effects, and a
+promotion rule (economic threshold and z > 2.6, at most one candidate) to a separate
+confirmation entry that alone touches the holdout. Implementer brief in the register. No
+code, data, gate, schedule, policy or order path changed.
+
+- [x] EH-S01 entry written with candidates, definitions, MDEs, promotion rule and brief.
+- [ ] Implementer run and record; research lead reads the ranking and either
+  pre-registers the confirmation entry or closes the five lines.
+
 ## EH-003 post-earnings drift: data, coverage, development and holdout (December 13, research only)
 
 Implementer run of [EH-003](EDGE-HYPOTHESIS-REGISTER.md#eh-003-post-earnings-announcement-drift-in-small-and-mid-caps)
@@ -57,7 +72,10 @@ committed (checked by searching every script, result and log for the values).
 - [x] Verdict recorded against the fixed rules: **primary fail, tradability fail**; regime
   tables (halves, years, size buckets, doubled costs, exits +21/+41, Q5 over SPY, intraday
   and early-exit counts, extreme-print counts) in the register. Draft scoreboard row added.
-- [ ] Research lead: interpretation, scoreboard ledger and queue; merge to `main` and push.
+- [x] Research lead: interpretation written (real but tiny gross drift below the cost
+  floor; regime-dependent; line closed), scoreboard row 11 final, ledger at 11 tests,
+  queue updated, EH-003 marked rejected. Branch fast-forwarded into
+  `claude/hopeful-taussig-83bb74`; owner pushes to `main`.
 
 ## Edge hypothesis register and EH-001 CPI nowcast test (December 12, research only)
 
