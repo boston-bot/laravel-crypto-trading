@@ -17,6 +17,7 @@ import json
 import math
 import os
 import random
+import re
 import sys
 import zipfile
 from zoneinfo import ZoneInfo
@@ -59,13 +60,13 @@ CONVENTIONS = {
     "formation_prices": "the $5 and market-cap filters use the unadjusted (raw) SIP close of day +1; returns and EAR use split-adjusted closes",
     "shares_outstanding": "dei:EntityCommonStockSharesOutstanding facts filed strictly before day +1's date; the latest filed date, then the latest period end; ties take the last listed",
     "dollar_volume": "median of raw close x raw volume over the 60 sessions ending at day +1 inclusive; fewer than 60 bars in that span excludes the event",
-    "ear_and_benchmark": "equal-weighted benchmark over sessions a..b = mean of adj(b)/adj(a)-1 over universe primary symbols with bars on both a and b",
+    "ear_and_benchmark": "equal-weighted benchmark over sessions a..b = mean of adj(b)/adj(a)-1 over universe primary symbols that pass all three formation filters at session a (research lead answer 1, 2026-12-13) and have bars on both a and b; EAR uses a = day -1, holding uses a = entry (day +2); no trimming or winsorizing",
     "ranking_pool": "events passing the formation filters whose day +1 lies in the 252 sessions ending at this event's day +1 (inclusive, same-day events included); quintile = min(5, floor(5 x share of pool EARs strictly below this EAR) + 1); scored only if day 0 is at or after session 252 and the pool holds at least 300 events",
     "exit": "close of day +61, or the last split-adjusted bar on or before day +61 (an early exit if that is not day +61); the benchmark uses the same entry and exit sessions",
-    "missing_bars": "an event without a bar on day -1, day +1 or day +2 is excluded and counted",
+    "missing_bars": "an event without a bar on day -1, day +1 or day +2 is excluded and counted; an event whose EAR benchmark set is empty (day -1 in the first 59 sessions, before any stock has 60 bars of volume history) has an unknown EAR and is excluded and counted",
     "costs": "per side by market-cap bucket at formation ($1B-$5B: 15 bp; $100M-$1B: 30 bp), charged at entry and exit; Q5 net = excess - 2c; Q1 short net = -excess - 2c; Q5-Q1 = mean(Q5 net) + mean(Q1 short net)",
     "bootstrap": "calendar months of day 0 resampled with replacement (as many draws as months), 2,000 resamples, random.Random(20261212) per statistic, interval = sorted values at int(0.025n) and int(0.975n)-1",
-    "mde": "1.96 x 2 (month clustering) x sd x sqrt(1/n_Q5 + 1/n_Q1), sd = development-period standard deviation of 60-session excess returns over all universe primary-symbol stock-dates (start session in development, window inside the data)",
+    "mde": "1.96 x 2 (month clustering) x sd x sqrt(1/n_Q5 + 1/n_Q1), sd = development-period standard deviation of 60-session excess returns over the answer-1 benchmark stock-dates (start session in development, window inside the data)",
     "halves": "descriptive: each period split at the calendar midpoint between its first and last scored day 0",
 }
 
@@ -187,15 +188,51 @@ class Study:
         self.symbols = sorted(set(self.primary.values()))
         self.adj = load_bars("bars", self.symbols + ["SPY"], self.n, self.sidx)
         self.raw = load_bars("bars-raw", self.symbols, self.n, self.sidx)
-        self.univ = [s for s in self.symbols if s in self.adj]
-        self.univ_closes = [self.adj[s][0] for s in self.univ]
+        self.univ = [s for s in self.symbols if s in self.adj and s in self.raw]
+        self.sym_cik = {v: k for k, v in self.primary.items()}
+        self.shares = shares_facts(sorted(self.primary))
+        self.elig = self.benchmark_sets()
         self._ew = {}
+
+    def benchmark_sets(self):
+        """Research lead answer 1 (2026-12-13): per session a, the universe primary symbols
+        passing all three formation filters at a (raw close >= $5; market cap $100M-$5B from
+        the latest shares fact filed strictly before a's date times the raw close; median raw
+        dollar volume over the 60 sessions ending at a >= $1M, all 60 bars required).
+        Returns a list (per session) of (symbol, split-adjusted close array)."""
+        elig = [[] for _ in range(self.n)]
+        for sym in self.univ:
+            rc, rv = self.raw[sym]
+            facts = self.shares.get(self.sym_cik[sym], [])
+            valid = [0] * (self.n + 1)
+            for i in range(self.n):
+                valid[i + 1] = valid[i] + (1 if rc[i] == rc[i] and rv[i] == rv[i] else 0)
+            ptr, sh = 0, None
+            adj = self.adj[sym][0]
+            for a in range(self.n):
+                day = self.sessions[a]
+                while ptr < len(facts) and facts[ptr][0] < day:
+                    sh = facts[ptr][3]
+                    ptr += 1
+                price = rc[a]
+                if not (price == price and price >= MIN_PRICE) or not sh:
+                    continue
+                cap = sh * price
+                if cap < CAP_LO or cap > CAP_HI:
+                    continue
+                if a < VOLUME_SESSIONS - 1 or valid[a + 1] - valid[a + 1 - VOLUME_SESSIONS] < VOLUME_SESSIONS:
+                    continue
+                dv = sorted(rc[i] * rv[i] for i in range(a - VOLUME_SESSIONS + 1, a + 1))
+                if (dv[29] + dv[30]) / 2 < MIN_DOLLAR_VOLUME:
+                    continue
+                elig[a].append((sym, adj))
+        return elig
 
     def ew(self, a, b):
         key = (a, b)
         if key not in self._ew:
             tot, k = 0.0, 0
-            for c in self.univ_closes:
+            for _, c in self.elig[a]:
                 x, y = c[a], c[b]
                 if x == x and y == y and x > 0:
                     tot += y / x - 1
@@ -228,7 +265,7 @@ class Study:
         index = load_json("sec-index.json")
         ciks = sorted(self.primary)
         raw, self.acceptance_check = raw_events(ciks, index)
-        shares = shares_facts(ciks)
+        shares = self.shares
         ex = collections.Counter()
         counts = collections.Counter()
         timing = collections.Counter()
@@ -294,6 +331,11 @@ class Study:
                     ex["median_dollar_volume_below_1M"] += 1
                     continue
                 ear = (c1 / c0 - 1) - self.ew(s - 1, s + 1)
+                if not ear == ear:
+                    # No benchmark stock passes the formation filters at day -1 (the first 59
+                    # sessions lack 60 bars of volume history): the EAR is unknown, not zero.
+                    ex["ear_unknown_empty_benchmark_at_day_minus1"] += 1
+                    continue
                 e.update(day0=self.sessions[s], formation=f, cap=cap, bucket="1B-5B" if cap >= CAP_MID else "100M-1B",
                          dollar_volume=med, ear=ear)
                 timing[e["timing"]] += 1
@@ -331,40 +373,39 @@ class Study:
         return sel
 
     def mde_sd(self):
-        """Development sd of 60-session excess returns over all universe stock-dates, plus a
-        descriptive diagnostic of the same returns restricted to raw close >= $5 at the start."""
-        last_dev = self.next_session(SPLIT, inclusive=True)
-        acc = {"all": [0.0, 0.0, 0], "raw_close_ge_5_at_start": [0.0, 0.0, 0]}
-        huge = collections.Counter()
-        for a in range(0, last_dev):
+        """Development sd of 60-session excess returns over the answer-1 benchmark stock-dates
+        (start session in development), plus descriptive counts of benchmark stock-dates with a
+        60-session split-adjusted return above +300%, for development and holdout starts."""
+        split = self.next_session(SPLIT, inclusive=True)
+        tot = tot2 = 0.0
+        k = 0
+        big = {"dev": collections.Counter(), "holdout": collections.Counter()}
+        dates = {"dev": 0, "holdout": 0}
+        ew_means = []
+        for a in range(0, self.n - 60):
             b = a + 60
-            if b >= self.n:
-                break
+            per = "dev" if a < split else "holdout"
             bench = self.ew(a, b)
-            for sym, c in zip(self.univ, self.univ_closes):
+            if per == "dev" and bench == bench:
+                ew_means.append(bench)
+            for sym, c in self.elig[a]:
                 x, y = c[a], c[b]
                 if x == x and y == y and x > 0:
-                    r = y / x - 1 - bench
-                    keys = ["all"]
-                    rc = self.raw[sym][0][a] if sym in self.raw else NAN
-                    if rc == rc and rc >= MIN_PRICE:
-                        keys.append("raw_close_ge_5_at_start")
-                    for key in keys:
-                        t = acc[key]
-                        t[0] += r
-                        t[1] += r * r
-                        t[2] += 1
-                    if y / x - 1 > 10:
-                        huge[sym] += 1
-        out = {}
-        for key, (tot, tot2, k) in acc.items():
-            m = tot / k
-            out[key] = {"sd": math.sqrt(tot2 / k - m * m), "mean": m, "stock_dates": k}
-        out["stock_dates_with_raw_return_above_1000pct"] = sum(huge.values())
-        out["symbols_with_raw_return_above_1000pct"] = dict(huge.most_common(20))
-        ew_means = [self.ew(a, a + 60) for a in range(0, last_dev) if a + 60 < self.n]
-        out["ew_benchmark_60_session_mean_min_max"] = [mean(ew_means), min(ew_means), max(ew_means)]
-        return out
+                    dates[per] += 1
+                    if y / x - 1 > 3:
+                        big[per][sym] += 1
+                    if per == "dev":
+                        r = y / x - 1 - bench
+                        tot += r
+                        tot2 += r * r
+                        k += 1
+        m = tot / k
+        diag = {"benchmark_stock_dates": dates,
+                "ew_benchmark_60_session_mean_min_max_dev": [mean(ew_means), min(ew_means), max(ew_means)]}
+        for per in big:
+            diag[f"stock_dates_above_300pct_{per}"] = sum(big[per].values())
+            diag[f"symbols_above_300pct_{per}"] = dict(sorted(big[per].items()))
+        return math.sqrt(tot2 / k - m * m), k, m, diag
 
     def outcome(self, e, horizon):
         sym = e["symbol"]
@@ -377,8 +418,16 @@ class Study:
                 break
         r = c[b] / c[a] - 1
         spy = self.adj["SPY"][0]
+        # Descriptive (answer 1): a single-session split-adjusted move above +300% or below -80%
+        # between day -1 and the exit, comparing consecutive available closes.
+        extreme, prev = False, None
+        for i in range(e["s"] - 1, b + 1):
+            if c[i] == c[i]:
+                if prev is not None and prev > 0 and (c[i] / prev > 4.0 or c[i] / prev < 0.2):
+                    extreme = True
+                prev = c[i]
         return {"ret": r, "bench": self.ew(a, b), "excess": r - self.ew(a, b), "spy": spy[b] / spy[a] - 1,
-                "early": b < target, "exit_session": b}
+                "early": b < target, "exit_session": b, "extreme_print": extreme}
 
 
 # --------------------------------------------------------------------------- statistics
@@ -494,9 +543,7 @@ def coverage(st):
             meta = json.load(f)
         all_sample = sample_coverage(st, meta["symbols"], folder="inactive-sample")
         all_sample["pool"] = meta["pool"]
-    diag = st.mde_sd()
-    sd, k = diag["all"]["sd"], diag["all"]["stock_dates"]
-    sd5 = diag["raw_close_ge_5_at_start"]["sd"]
+    sd, k, sd_mean, diag = st.mde_sd()
     periods = {}
     for p in ("dev", "holdout"):
         ev = st.period_events(p)
@@ -510,9 +557,15 @@ def coverage(st):
                       "by_bucket": dict(collections.Counter(e["bucket"] for e in ev)),
                       "intraday_acceptances": sum(1 for e in ev if e["timing"] == "intraday"),
                       "mde_points": mde * 100, "underpowered": bool(mde > UNDERPOWERED_ABOVE),
-                      "diagnostic_mde_points_with_sd_raw_close_ge_5": (MDE_Z * MDE_CLUSTER_FACTOR * sd5 * math.sqrt(1 / n5 + 1 / n1) * 100) if n5 and n1 else NAN,
                       "estimate_per_quintile": [3000, 4000] if p == "dev" else [2500, 3500],
                       "below_half_of_estimate": bool(min(n5, n1) < (1500 if p == "dev" else 1250))}
+    pat = re.compile(r"\b(warrants?|units?|rights?|preferred|pref|depositary|notes?)\b", re.I)
+    names = collections.defaultdict(set)
+    for a in load_json("alpaca-assets.json"):
+        if a.get("symbol") in st.primary.values() and a.get("name"):
+            names[a["symbol"]].add(a["name"])
+    flagged = sorted({sym: sorted(nm) for sym in st.symbols for nm in [names.get(sym, set())]
+                      if any(pat.search(x) for x in nm)}.items())
     warm = sum(1 for e in st.events if e["q"] is None)
     holdout_beyond = sum(1 for e in st.events if e["q"] is not None and e["day0"] >= SPLIT and e["s"] + EXIT >= st.n)
     return {
@@ -527,14 +580,19 @@ def coverage(st):
                      "inactive_mapped_symbols_whose_ticker_is_also_an_active_asset": sum(1 for s in inactive_mapped if s in active_syms),
                      "inactive_mapped_symbols": len(inactive_mapped),
                      "operating_ciks": len(st.primary), "ciks_with_several_symbols": st.multi_symbol_ciks,
-                     "primary_symbols": len(st.symbols), "primary_symbols_with_bars": len(st.univ)},
+                     "primary_symbols": len(st.symbols), "primary_symbols_with_bars": len(st.univ),
+                     "primary_symbols_named_like_non_common": {
+                         "rule": "Alpaca asset name contains, as a whole word, case-insensitive: Warrant(s), Unit(s), Right(s), Preferred, Pref, Depositary, Note(s) (research lead answer 3, descriptive)",
+                         "count": len(flagged), "symbols": dict(flagged)},
+                     "benchmark_set_size_per_session_min_median_max": sorted(len(x) for x in st.elig)[0:1] + [sorted(len(x) for x in st.elig)[st.n // 2], max(len(x) for x in st.elig)]},
         "inactive_bar_coverage": {"sample_of_universe_inactive_symbols": sample_coverage(st, sample_u),
                                   "sample_of_all_inactive_listed_symbols": all_sample},
         "acceptance_time_check": st.acceptance_check,
         "event_counts": {"steps": st.counts, "exclusions": st.exclusions, "timing_of_filtered_events": st.timing,
                          "warmup_or_pool_under_300": warm, "holdout_day61_beyond_data": holdout_beyond,
                          "periods": periods},
-        "mde": {"sd_60_session_excess_dev": sd, "stock_dates": k, "formula": CONVENTIONS["mde"], "diagnostic": diag,
+        "mde": {"sd_60_session_excess_dev": sd, "mean_60_session_excess_dev": sd_mean, "stock_dates": k,
+                "formula": CONVENTIONS["mde"], "benchmark_diagnostic": diag,
                 "underpowered_threshold_points": UNDERPOWERED_ABOVE * 100},
         "conventions": CONVENTIONS,
     }
@@ -569,6 +627,11 @@ def evaluate(st, period):
                      "early_exits": sum(1 for e in ev if outcomes[id(e)]["early"]),
                      "early_exits_q1_q5": sum(1 for e in ev if outcomes[id(e)]["early"] and e["q"] in (1, 5)),
                      "months": len({e["day0"][:7] for e in ev}), "first_day0": first, "last_day0": last}
+    ext = [e for e in ev if outcomes[id(e)]["extreme_print"]]
+    res["extreme_single_session_prints"] = {
+        "rule": "split-adjusted close-to-close move above +300% or below -80% between day -1 and the day +61 exit; descriptive, all events stay in the verdict",
+        "events": len(ext), "events_q1_q5": sum(1 for e in ext if e["q"] in (1, 5)),
+        "detail": sorted([{"symbol": e["symbol"], "day0": e["day0"], "q": e["q"]} for e in ext], key=lambda x: (x["day0"], x["symbol"]))}
     rows = [dict({k: e[k] for k in ("cik", "symbol", "accn", "accepted_et", "timing", "day0", "cap", "bucket",
                                     "dollar_volume", "ear", "pool", "q")}, **{k: outcomes[id(e)][k] for k in ("ret", "bench", "excess", "spy", "early")})
             for e in ev]

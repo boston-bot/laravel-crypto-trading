@@ -1,7 +1,7 @@
 {
  "hypothesis": "EH-003",
  "mode": "coverage",
- "computed_utc": "2026-12-13T17:14:28Z",
+ "computed_utc": "2026-12-13T17:23:12Z",
  "manifest": {
   "company_tickers.json": {
    "bytes": 791148,
@@ -57,7 +57,126 @@
   "operating_ciks": 4496,
   "ciks_with_several_symbols": 535,
   "primary_symbols": 4496,
-  "primary_symbols_with_bars": 4495
+  "primary_symbols_with_bars": 4495,
+  "primary_symbols_named_like_non_common": {
+   "rule": "Alpaca asset name contains, as a whole word, case-insensitive: Warrant(s), Unit(s), Right(s), Preferred, Pref, Depositary, Note(s) (research lead answer 3, descriptive)",
+   "count": 36,
+   "symbols": {
+    "ARLP": [
+     "Alliance Resource Partners, L.P. Common Units representing Limited Partners Interests"
+    ],
+    "ASPCU": [
+     "A SPAC III Acquisition Corp. Unit"
+    ],
+    "AUTL": [
+     "Autolus Therapeutics plc American Depositary Share"
+    ],
+    "BCYC": [
+     "Bicycle Therapeutics plc American Depositary Shares"
+    ],
+    "CAPL": [
+     "CrossAmerica Partners LP Common units representing limited partner interests"
+    ],
+    "CHSCL": [
+     "CHS Inc Class B Cumulative Redeemable Preferred Stock, Series 4"
+    ],
+    "CMMB": [
+     "Chemomab Therapeutics Ltd. American Depositary Share"
+    ],
+    "CTGG": [
+     "Qwest Corporation 6.500% Senior Notes due 2051"
+    ],
+    "DBVT": [
+     "DBV Technologies S.A. American Depositary Shares"
+    ],
+    "DMLP": [
+     "Dorchester Minerals, L.P. Common Units Representing Limited Partnership Interests"
+    ],
+    "FOCL": [
+     "EDAP TMS S.A. American Depositary Shares"
+    ],
+    "GAVA": [
+     "Grayscale Avalanche Staking ETF Common Units of Fractional Undivided Beneficial Interest"
+    ],
+    "GHI": [
+     "Greystone Housing Impact Investors LP Beneficial Unit Certificates representing assignments of limited partnership interests"
+    ],
+    "GPCR": [
+     "Structure Therapeutics Inc. American Depositary Shares"
+    ],
+    "GPJA": [
+     "Georgia Power Company Series 2017A 5.00 Percent Junior Subordinated Notes due October 1, 2077"
+    ],
+    "IMCR": [
+     "Immunocore Holdings plc American Depositary Shares"
+    ],
+    "KRP": [
+     "Kimbell Royalty Partners, LP Common Units representing Limited Partner Interests"
+    ],
+    "KZIA": [
+     "Kazia Therapeutics Limited American Depositary Shares"
+    ],
+    "MARPS": [
+     "Marine Petroleum Trust Units of Beneficial Interest"
+    ],
+    "MNR": [
+     "Mach Natural Resources LP Common Units representing Limited Partner Interests"
+    ],
+    "MREO": [
+     "Mereo BioPharma Group plc American Depositary Shares"
+    ],
+    "NNDM": [
+     "Nano Dimension Ltd. American Depositary Shares"
+    ],
+    "NRUC": [
+     "National Rural Utilities Cooperative Finance Corporation 5.500% Subordinated Notes due 2064 (Subordinated Deferrable Interest Notes)"
+    ],
+    "OBTC": [
+     "Osprey Bitcoin Trust Common Units of Beneficial Interest"
+    ],
+    "ONC": [
+     "BeOne Medicines Ltd. American Depositary Shares"
+    ],
+    "OZ": [
+     "Belpointe PREP, LLC Class A Units"
+    ],
+    "PAA": [
+     "Plains All American Pipeline, L.P. Common Units representing Limited Partner Interests"
+    ],
+    "PAGP": [
+     "Plains GP Holdings, L.P. Class A Units representing Limited Partner Interests"
+    ],
+    "PRT": [
+     "PermRock Royalty Trust Trust Unit"
+    ],
+    "QNRX": [
+     "Quoin Pharmaceuticals, Ltd. American Depositary Shares"
+    ],
+    "SCNI": [
+     "Scinai Immunotherapeutics Ltd. American Depositary Shares"
+    ],
+    "SGU": [
+     "Star Group, L.P. Common Units Representing Limited Partner Interest"
+    ],
+    "SIFY": [
+     "Sify Technologies Limited American Depositary Shares"
+    ],
+    "TPTS": [
+     "Terra Property Trust, Inc. 7.00% Senior Secured Notes due 2029"
+    ],
+    "UNG": [
+     "United States Natural Gas Fund, LP Unit"
+    ],
+    "ZLAB": [
+     "Zai Lab Limited American Depositary Shares"
+    ]
+   }
+  },
+  "benchmark_set_size_per_session_min_median_max": [
+   0,
+   1211,
+   1467
+  ]
  },
  "inactive_bar_coverage": {
   "sample_of_universe_inactive_symbols": {
@@ -345,7 +464,7 @@
   "steps": {
    "filings_in_window": 89222,
    "after_dedup": 84925,
-   "passed_filters": 30321
+   "passed_filters": 30265
   },
   "exclusions": {
    "price_below_5": 15246,
@@ -354,27 +473,28 @@
    "market_cap_outside_100M_5B": 24124,
    "fewer_than_60_volume_sessions": 1385,
    "no_shares_outstanding_before_day_plus1": 7328,
+   "ear_unknown_empty_benchmark_at_day_minus1": 56,
    "no_bar_day_minus1_or_plus1": 951,
    "window_edge_no_day_minus1_or_day_plus2": 47,
    "day0_after_last_session": 2
   },
   "timing_of_filtered_events": {
-   "after_close": 18222,
-   "pre_open": 10899,
-   "intraday": 1197,
+   "after_close": 18191,
+   "pre_open": 10876,
+   "intraday": 1195,
    "non_session_day": 3
   },
-  "warmup_or_pool_under_300": 3454,
+  "warmup_or_pool_under_300": 3398,
   "holdout_day61_beyond_data": 1323,
   "periods": {
    "dev": {
     "scored_events": 11669,
     "per_quintile": {
-     "1": 2383,
-     "2": 2328,
-     "3": 2209,
-     "4": 2303,
-     "5": 2446
+     "1": 2397,
+     "2": 2313,
+     "3": 2220,
+     "4": 2301,
+     "5": 2438
     },
     "months": 32,
     "first_day0": "2021-05-18",
@@ -384,9 +504,8 @@
      "100M-1B": 4219
     },
     "intraday_acceptances": 531,
-    "mde_points": 30.1916683565991,
+    "mde_points": 2.9136769920431353,
     "underpowered": true,
-    "diagnostic_mde_points_with_sd_raw_close_ge_5": 2.764496659111186,
     "estimate_per_quintile": [
      3000,
      4000
@@ -396,11 +515,11 @@
    "holdout": {
     "scored_events": 13875,
     "per_quintile": {
-     "1": 2855,
-     "2": 2750,
-     "3": 2758,
-     "4": 2749,
-     "5": 2763
+     "1": 2847,
+     "2": 2744,
+     "3": 2778,
+     "4": 2726,
+     "5": 2780
     },
     "months": 33,
     "first_day0": "2024-01-02",
@@ -410,9 +529,8 @@
      "1B-5B": 8402
     },
     "intraday_acceptances": 456,
-    "mde_points": 27.992786112686474,
+    "mde_points": 2.700948846021131,
     "underpowered": true,
-    "diagnostic_mde_points_with_sd_raw_close_ge_5": 2.563156258001928,
     "estimate_per_quintile": [
      2500,
      3500
@@ -422,48 +540,83 @@
   }
  },
  "mde": {
-  "sd_60_session_excess_dev": 2.6758557026409937,
-  "stock_dates": 3128574,
-  "formula": "1.96 x 2 (month clustering) x sd x sqrt(1/n_Q5 + 1/n_Q1), sd = development-period standard deviation of 60-session excess returns over all universe primary-symbol stock-dates (start session in development, window inside the data)",
-  "diagnostic": {
-   "all": {
-    "sd": 2.6758557026409937,
-    "mean": -1.1340614704801115e-19,
-    "stock_dates": 3128574
+  "sd_60_session_excess_dev": 0.2584091966908169,
+  "mean_60_session_excess_dev": 2.0037275791246235e-18,
+  "stock_dates": 1011625,
+  "formula": "1.96 x 2 (month clustering) x sd x sqrt(1/n_Q5 + 1/n_Q1), sd = development-period standard deviation of 60-session excess returns over the answer-1 benchmark stock-dates (start session in development, window inside the data)",
+  "benchmark_diagnostic": {
+   "benchmark_stock_dates": {
+    "dev": 1011625,
+    "holdout": 885755
    },
-   "raw_close_ge_5_at_start": {
-    "sd": 0.2450144212914212,
-    "mean": -0.028167432511454177,
-    "stock_dates": 2544113
+   "ew_benchmark_60_session_mean_min_max_dev": [
+    0.02434666561151993,
+    -0.22003340211746833,
+    0.42325481609491
+   ],
+   "stock_dates_above_300pct_dev": 403,
+   "symbols_above_300pct_dev": {
+    "ACRS": 13,
+    "AEHR": 10,
+    "ALT": 1,
+    "ANVS": 16,
+    "ARVN": 5,
+    "ATOM": 7,
+    "BEEM": 8,
+    "BLNK": 41,
+    "CLSK": 1,
+    "DDD": 29,
+    "EYPT": 20,
+    "FCEL": 1,
+    "FLGT": 4,
+    "FLNA": 47,
+    "GME": 52,
+    "IBRX": 7,
+    "MARA": 16,
+    "MDGL": 35,
+    "MGNI": 17,
+    "NEGG": 4,
+    "NVAX": 1,
+    "RIOT": 22,
+    "SRRK": 3,
+    "TLRY": 6,
+    "UPST": 9,
+    "VERI": 17,
+    "VKTX": 11
    },
-   "stock_dates_with_raw_return_above_1000pct": 941,
-   "symbols_with_raw_return_above_1000pct": {
-    "PARA": 60,
-    "VII": 60,
-    "AAC": 60,
-    "GPOR": 60,
-    "PMTS": 60,
-    "DXLG": 60,
-    "CBL": 60,
-    "ASTI": 60,
-    "SN": 60,
-    "DBD": 60,
-    "CRC": 53,
-    "BNGO": 47,
-    "CORZ": 45,
-    "OCGN": 32,
-    "JAGX": 29,
-    "GME": 17,
-    "CENN": 14,
-    "CABA": 14,
-    "GEVO": 13,
-    "MARA": 11
-   },
-   "ew_benchmark_60_session_mean_min_max": [
-    0.05391672605075193,
-    -0.21596044101799353,
-    0.4973530841264625
-   ]
+   "stock_dates_above_300pct_holdout": 376,
+   "symbols_above_300pct_holdout": {
+    "AAOI": 15,
+    "AEVA": 14,
+    "AGL": 3,
+    "AXTI": 23,
+    "BKSY": 1,
+    "CAPR": 28,
+    "CAR": 2,
+    "CELC": 39,
+    "FCEL": 5,
+    "HYMC": 30,
+    "IONQ": 29,
+    "MXL": 50,
+    "NKTR": 9,
+    "NUTX": 1,
+    "NVAX": 1,
+    "OKLO": 1,
+    "OLMA": 8,
+    "OUST": 5,
+    "PACS": 1,
+    "PENG": 1,
+    "PRAX": 38,
+    "PSIX": 1,
+    "QURE": 18,
+    "RKLB": 4,
+    "SEZL": 11,
+    "SRRK": 25,
+    "TNXP": 3,
+    "TSSI": 5,
+    "VKTX": 4,
+    "WOLF": 1
+   }
   },
   "underpowered_threshold_points": 2.5
  },
@@ -476,13 +629,13 @@
   "formation_prices": "the $5 and market-cap filters use the unadjusted (raw) SIP close of day +1; returns and EAR use split-adjusted closes",
   "shares_outstanding": "dei:EntityCommonStockSharesOutstanding facts filed strictly before day +1's date; the latest filed date, then the latest period end; ties take the last listed",
   "dollar_volume": "median of raw close x raw volume over the 60 sessions ending at day +1 inclusive; fewer than 60 bars in that span excludes the event",
-  "ear_and_benchmark": "equal-weighted benchmark over sessions a..b = mean of adj(b)/adj(a)-1 over universe primary symbols with bars on both a and b",
+  "ear_and_benchmark": "equal-weighted benchmark over sessions a..b = mean of adj(b)/adj(a)-1 over universe primary symbols that pass all three formation filters at session a (research lead answer 1, 2026-12-13) and have bars on both a and b; EAR uses a = day -1, holding uses a = entry (day +2); no trimming or winsorizing",
   "ranking_pool": "events passing the formation filters whose day +1 lies in the 252 sessions ending at this event's day +1 (inclusive, same-day events included); quintile = min(5, floor(5 x share of pool EARs strictly below this EAR) + 1); scored only if day 0 is at or after session 252 and the pool holds at least 300 events",
   "exit": "close of day +61, or the last split-adjusted bar on or before day +61 (an early exit if that is not day +61); the benchmark uses the same entry and exit sessions",
-  "missing_bars": "an event without a bar on day -1, day +1 or day +2 is excluded and counted",
+  "missing_bars": "an event without a bar on day -1, day +1 or day +2 is excluded and counted; an event whose EAR benchmark set is empty (day -1 in the first 59 sessions, before any stock has 60 bars of volume history) has an unknown EAR and is excluded and counted",
   "costs": "per side by market-cap bucket at formation ($1B-$5B: 15 bp; $100M-$1B: 30 bp), charged at entry and exit; Q5 net = excess - 2c; Q1 short net = -excess - 2c; Q5-Q1 = mean(Q5 net) + mean(Q1 short net)",
   "bootstrap": "calendar months of day 0 resampled with replacement (as many draws as months), 2,000 resamples, random.Random(20261212) per statistic, interval = sorted values at int(0.025n) and int(0.975n)-1",
-  "mde": "1.96 x 2 (month clustering) x sd x sqrt(1/n_Q5 + 1/n_Q1), sd = development-period standard deviation of 60-session excess returns over all universe primary-symbol stock-dates (start session in development, window inside the data)",
+  "mde": "1.96 x 2 (month clustering) x sd x sqrt(1/n_Q5 + 1/n_Q1), sd = development-period standard deviation of 60-session excess returns over the answer-1 benchmark stock-dates (start session in development, window inside the data)",
   "halves": "descriptive: each period split at the calendar midpoint between its first and last scored day 0"
  }
 }
