@@ -522,6 +522,25 @@ every excess return (both rules) and the MDE.
    run still runs; confirm that development and holdout should proceed once 1–6 are
    answered.
 
+### Research lead answers, 2026-12-13
+
+Received from the research lead session on 2026-12-13, before any outcome was joined;
+recorded verbatim.
+
+1. Benchmark universe: restrict. The benchmark set on any window is the universe primary symbols that pass all three formation filters at the window's FIRST session (raw close ≥ $5; market cap $100M–$5B from the latest shares fact filed strictly before that date times the raw close; median raw dollar volume over the 60 sessions ending at that session ≥ $1M, all 60 bars required). Reason: the comparison set should be the investable set the strategy itself trades, and the ticker-join contamination lives almost entirely in sub-$5 prints. Use the same rule for the EAR benchmark (first session = day −1), the holding-window benchmark (first session = entry, day +2) and the MDE standard deviation. No outlier trimming or winsorizing anywhere. Descriptive only: report the count of benchmark stock-dates with a 60-session split-adjusted return above +300% and the symbols involved, and the count of scored events whose stock prints a single-session split-adjusted return above +300% or below −80% between day −1 and exit, with their tickers; the verdict uses all events regardless.
+
+2. Formation prices: confirmed as provisional. Raw (unadjusted) SIP close of day +1 for the $5 and market-cap filters and for dollar volume; split-adjusted closes for EAR, holding returns and the benchmark. Record the adjustment=raw download in the manifest and in the results section as a step-2 addition made 2026-12-13 before any outcome was joined.
+
+3. One symbol per company: confirmed as provisional (first ticker in company_tickers.json order, then submissions tickers order; only primary symbols in events and benchmark). Descriptive only: count the chosen primary symbols whose Alpaca asset name contains Warrant, Unit, Right, Preferred, Pref, Depositary or Note, and list them; do not change the choice in this round.
+
+4. Ranking pool: confirmed as provisional. Events that pass the formation filters, whose day +1 lies in the 252 sessions ending at this event's day +1 inclusive, same-day events included; at least 300 in the pool; quintile = min(5, floor(5 × share of pool EARs strictly below this EAR) + 1); scored only if day 0 is at or after session 252.
+
+5. Holding-window benchmark: confirmed as provisional, with the benchmark set from answer 1. Mean of each benchmark stock's buy-and-hold return from the entry session to the event's actual exit session, over stocks with bars on both sessions; no daily rebalancing.
+
+6. Remaining conventions: all confirmed as listed in pead-coverage.json (UTC acceptance converted to Eastern; SPY bars define sessions; exact form 8-K, 8-K/A excluded; dedup before filters; shares fact latest filed strictly before day +1 then latest period end; 60-bar median dollar volume; missing day −1/+1/+2 bar excludes; early exit at last bar on or before +61 with the benchmark on the same sessions; costs 15 bp and 30 bp per side by bucket at entry and exit, Q5 net = excess − 2c, Q1 short net = −excess − 2c, Q5−Q1 = mean(Q5 net) + mean(Q1 short net); month bootstrap as written; halves at the calendar midpoint; MDE formula as written, now on the answer-1 set).
+
+7. Proceed. The survivorship finding (universe is the survivors as of the download; 103 of 105 inactive mapped symbols are reused tickers) is the known limit realized: record the numbers in the results section as a limit, change nothing. The run is labelled underpowered if the recomputed MDE on the answer-1 benchmark set exceeds 2.5 points, as the entry says, and still runs. Primary, tradability and regime reports are unchanged.
+
 ## EH-001 results (computed 2026-12-12, after the pre-registration)
 
 Script: `research/kalshi/cpi_nowcast_test.py` (`dev`, then `holdout` once). Reports:
