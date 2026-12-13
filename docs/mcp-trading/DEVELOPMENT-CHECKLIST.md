@@ -23,6 +23,31 @@ register. No code, migration, gate, schedule, policy or order path changed; no t
 - [ ] EH-003 step 1: owner sets `SEC_EDGAR_USER_AGENT`; then the implementer runs
   coverage, development, holdout once, and records.
 
+## EH-003 post-earnings drift: data and coverage (December 13, research only)
+
+Implementer run of [EH-003](EDGE-HYPOTHESIS-REGISTER.md#eh-003-post-earnings-announcement-drift-in-small-and-mid-caps)
+on branch `claude/research-eh-003-pead-4f1054` (pre-registration commit `ee2e50d`).
+Research scripts and public/keyed read-only downloads only: no application code,
+migration, gate, schedule, policy or order path changed; no LLM call; no PHPUnit tests
+apply. Credentials read from the main checkout's `.env` at run time, never printed or
+committed (checked by searching every script, result and log for the values).
+
+- [x] Step 2: `research/pead/fetch.py` (resumable, SEC one request per 150 ms with the
+  owner's User-Agent, Alpaca 100 symbols and at most 100 requests per minute) downloaded
+  `company_tickers.json`, `submissions.zip` (1,585,130,406 bytes), `companyfacts.zip`
+  (1,431,965,201 bytes), the Alpaca assets list (paper host) and SIP daily bars for 5,463
+  symbols, split-adjusted and raw, 2020-05-18 to 2026-12-11; every file in `MANIFEST.json`
+  with URL, bytes, SHA-256 and UTC time.
+- [x] Step 3: `python3 -I research/pead/pead_test.py coverage` →
+  `research/pead/results/pead-coverage.json`: inactive symbols with an operating CIK 3.6%
+  (103 of 105 are reused tickers, so the universe is effectively survivors); inactive bar
+  coverage 15/20 and 18/20; development 11,669 scored events (Q1 2,383, Q5 2,446), holdout
+  13,875 (Q1 2,855, Q5 2,763); literal MDE 30.2 / 28.0 points (underpowered).
+- [ ] Research lead answers the dated implementer questions in the entry (benchmark
+  contaminated by same-ticker security changes; raw prices for filters; one symbol per
+  company; ranking pool; holding-window benchmark; remaining conventions).
+- [ ] Steps 4–6: development, written down; holdout once; verdict; scoreboard row.
+
 ## Edge hypothesis register and EH-001 CPI nowcast test (December 12, research only)
 
 Owner asked for the next phase beyond simple rules. Drafted [the register](EDGE-HYPOTHESIS-REGISTER.md):

@@ -101,7 +101,7 @@ test on the same data are named and are never re-used as holdout.
 |---|---|---|---|
 | EH-001 | CPI nowcast versus Kalshi monthly CPI prices | A public, daily-updated inflation nowcast is incorporated late or incompletely by a thin retail market | **rejected** December 12, 2026: the market beat the single-input nowcast model and the blend in development and holdout ([results](#eh-001-results-computed-2026-12-12-after-the-pre-registration)); round-2 inputs not started |
 | EH-002 | Liquidity provision in thin Kalshi books | Resting orders earn the spread from impatient takers in markets too small for professional market makers | candidate; waits on the order-book capture running since December 8 |
-| EH-003 | Post-earnings announcement drift in small and mid caps | Under-reaction to earnings news persists in smaller names because of attention and mandate limits | **registered** December 12, 2026 ([protocol](#eh-003-post-earnings-announcement-drift-in-small-and-mid-caps)); waits on the owner's SEC EDGAR contact before step 1 |
+| EH-003 | Post-earnings announcement drift in small and mid caps | Under-reaction to earnings news persists in smaller names because of attention and mandate limits | **registered** December 12, 2026 ([protocol](#eh-003-post-earnings-announcement-drift-in-small-and-mid-caps)); **testing** December 13: data downloaded and coverage run; stopped before development on questions for the research lead ([note](#implementer-note-2026-12-13-stopped-after-coverage-before-any-outcome-was-joined)) |
 | EH-004 | Index addition and deletion flows | Forced buying and selling by index funds on known dates; the counterparty is constrained by mandate | candidate; no data source reviewed |
 | EH-005 | Calendar effects (turn of month, overnight) | Institutional flow timing and the closed-market risk premium | candidate; modest expected size, documented widely |
 | EH-L10 | BTC 15-minute long-shot (L10) | Favourites at 85–99 cents ten minutes before close settle slightly more often than priced; takers overpay for the long shot | forward paper since December 8; verdict not before February 6, 2027 |
@@ -425,6 +425,102 @@ Record: dated results heading in the register (sample, exclusions, coverage, MDE
 Stop and record if: the owner's User-Agent is not set; Alpaca refuses SIP history; inactive-symbol bar coverage is below 50%; event counts are under half the estimate.
 Do not: place orders, touch gates, schedules, policy or application code, call any LLM, change any threshold, window, split or cost after seeing results, or print any credential.
 ```
+
+### Implementer note, 2026-12-13: stopped after coverage, before any outcome was joined
+
+Steps 2 and 3 are done; development and holdout have **not** run. The implementer
+stopped because the data differ from what the entry assumes on a point that changes every
+excess return, and because several mechanical readings change numbers. The research lead
+answers the questions below (a dated line per answer is enough); the implementer then
+runs `dev` and `holdout` without further changes. No return over any holding window has
+been computed for any event.
+
+**Data (step 2).** Manifest at `storage/app/private/research/pead/MANIFEST.json`
+(git-ignored), User-Agent and Alpaca keys read from the main checkout's `.env`, never
+printed. Free disk 25 GiB before, 22 GiB after.
+
+| File | Bytes | SHA-256 | Retrieved (UTC) |
+|---|---|---|---|
+| `company_tickers.json` | 791,148 | `9686b680…e3f186` | 2026-12-13 16:51 |
+| `submissions.zip` | 1,585,130,406 | `6afb3649…5f31` | 2026-12-13 16:52 |
+| `companyfacts.zip` | 1,431,965,201 | `81279ea2…ab82` | 2026-12-13 16:52 |
+| Alpaca assets (`status=all`, `us_equity`), paper host, not refused | 15,712,581 (33,623 assets) | `187236be…32f8` | 2026-12-13 16:51 |
+| Alpaca SIP daily bars, `adjustment=split`, 5,463 symbols incl. SPY | 55 batch files | per file in manifest | 2026-12-13 |
+| Alpaca SIP daily bars, `adjustment=raw`, same symbols (see question 2) | 55 batch files | per file in manifest | 2026-12-13 |
+| Alpaca SIP daily bars, 20 random inactive listed symbols (seed 20261212) | 1 batch file | `ffdccb64…a5f9` | 2026-12-13 17:09 |
+
+Bars: 2020-05-18 (2,400 days before the download) to 2026-12-11, 1,652 sessions. Alpaca
+did not refuse SIP history. `sec-index.json` (registrant type and tickers) is derived
+locally from `submissions.zip`.
+
+**Coverage (step 3)**, `research/pead/results/pead-coverage.json`, computed under the
+provisional conventions listed in that file:
+
+- **Universe.** 16,154 listed `us_equity` assets: 13,258 active (5,460 with an operating
+  CIK) and 2,896 inactive. Inactive with an operating CIK: 105 (3.6%); without any CIK:
+  2,766 (95.5%). Of the 105, **103 are tickers an active asset holds today**, so they map
+  to the ticker's current registrant, not the delisted company. The universe therefore
+  contains essentially no company that stopped trading; it is the survivors as of the
+  download, as the known-limits section anticipated. 4,496 operating CIKs; 535 have more
+  than one listed symbol.
+- **Inactive bar coverage.** 20 sampled from the universe's inactive symbols: 15 have bars
+  (but these are mostly reused tickers). 20 sampled from all 2,302 plain-ticker inactive
+  listed symbols: 18 have bars. Above the 50% stop line either way.
+- **Acceptance time.** `acceptanceDateTime` is UTC: of filings accepted at or after 17:30
+  Eastern after conversion, 11,034 carry the next filing date and 626 the same; before
+  17:30, 203,838 the same and 76 another. Converted to Eastern for the day-0 rule.
+- **Events.** 89,222 8-K Item 2.02 filings in the window; 84,925 after the 20-session
+  rule (and 2 with day 0 after the last session); 30,321 pass the formation filters
+  (exclusions: market cap 24,124; price 15,246; no shares fact 7,328; dollar volume 5,523;
+  under 60 volume sessions 1,385; missing day −1/+1 bar 951; window edge 47). Warm-up or pool under 300: 3,454. Development: 11,669 scored
+  events, Q1 2,383 and Q5 2,446, 32 months (day 0 2021-05-18 to 2023-12-22), 531 intraday
+  acceptances. Holdout: 13,875 scored, Q1 2,855 and Q5 2,763, 33 months (2024-01-02 to
+  2026-09-15), 456 intraday; 1,323 more have day +61 beyond the data. Development counts
+  are below the 3,000–4,000 estimate but above half of it.
+- **MDE.** The development-period standard deviation of 60-session excess returns over all
+  universe stock-dates is **267.6%**, not the roughly 20% assumed, so the literal MDE is
+  30.2 points (development) and 28.0 (holdout): **underpowered**. Restricted to stock-dates
+  whose unadjusted close was at least $5 at the window start (descriptive only), the
+  standard deviation is 24.5% and the MDE 2.76 and 2.56 points, still above 2.5.
+
+**Why it stopped: the benchmark.** Alpaca's history for one ticker can join two different
+securities: an old equity printing near $0.10 for months and the new equity after a
+bankruptcy reorganization or similar event at $30–70 (GPOR, CBL, DBD, CRC, SN, PARA, AAC,
+VII and others). That produces 60-session returns above +1,000% on 941 development
+stock-dates, and the literal equal-weighted universe benchmark's 60-session mean ranges
+from −22% to +50% across development start dates. The benchmark enters the EAR (signal),
+every excess return (both rules) and the MDE.
+
+**Questions for the research lead** (the provisional answer is what `coverage` used):
+
+1. **Benchmark universe.** Keep "all universe stocks with bars on those sessions"
+   literally, or restrict it, for example to universe stocks whose unadjusted close is at
+   least $5 at the window's first session, or to stocks passing all formation filters
+   then? The same choice sets the MDE's standard deviation. *Provisional: literal.*
+2. **Prices for the $5 and market-cap filters.** Split-adjusted closes are not the price
+   available at day +1 (a later reverse split multiplies earlier prices). *Provisional:*
+   the unadjusted close of day +1, from a second download of the same bars endpoint with
+   `adjustment=raw` (not listed in step 2); returns and EAR stay split-adjusted.
+3. **One symbol per company.** 535 CIKs have several listed symbols (units, warrants,
+   rights, preferreds, second share classes, ETNs). *Provisional:* the first of the CIK's
+   tickers in `company_tickers.json` order, then the submissions `tickers` order,
+   represents the company in events and in the benchmark; other symbols are left out.
+4. **Ranking pool.** "All events in the trailing 252 sessions": events that pass the
+   formation filters, or every event with an EAR? *Provisional: filtered events,* window
+   = day +1 in the 252 sessions ending at this event's day +1, same-day events included.
+5. **Holding-window benchmark.** *Provisional:* the mean of each universe stock's
+   buy-and-hold return from entry to the event's actual exit session (stocks with bars on
+   both), mirroring the EAR definition, rather than a daily-rebalanced compounded mean.
+6. **Remaining mechanical conventions** (8-K/A excluded; dedup before filters; shares
+   fact = latest filed strictly before day +1's date, then latest period end; median
+   dollar volume over the 60 sessions ending at day +1 with all 60 bars required; missing
+   day −1, +1 or +2 bar excludes the event; early exit = last bar on or before day +61;
+   costs subtracted per leg; halves split at the calendar midpoint): listed in full under
+   `conventions` in `pead-coverage.json`. Confirm or amend.
+7. **Survivorship and power.** The universe is effectively survivors and the run is
+   underpowered under either standard deviation above. The entry says an underpowered
+   run still runs; confirm that development and holdout should proceed once 1–6 are
+   answered.
 
 ## EH-001 results (computed 2026-12-12, after the pre-registration)
 

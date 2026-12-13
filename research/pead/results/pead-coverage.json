@@ -1,0 +1,488 @@
+{
+ "hypothesis": "EH-003",
+ "mode": "coverage",
+ "computed_utc": "2026-12-13T17:14:28Z",
+ "manifest": {
+  "company_tickers.json": {
+   "bytes": 791148,
+   "sha256": "9686b6800610bd6b4543eddc010a08b78dba37ee2ea87d6533e5ab3091e3f186",
+   "retrieved_utc": "2026-12-13T16:51:37Z"
+  },
+  "alpaca-assets.json": {
+   "bytes": 15712581,
+   "sha256": "187236be8864e19dde8a674a4f997f855dfbd0111bbac9afe270dae5d70232f8",
+   "retrieved_utc": "2026-12-13T16:51:39Z"
+  },
+  "submissions.zip": {
+   "bytes": 1585130406,
+   "sha256": "6afb3649c235d1d68e58e407c8221dd935b0c01888b09cb743f3281409195f31",
+   "retrieved_utc": "2026-12-13T16:52:11Z"
+  },
+  "companyfacts.zip": {
+   "bytes": 1431965201,
+   "sha256": "81279ea28b4f397dae415679ebc7d4e1ef4060b4137621266ec316ef62ddab82",
+   "retrieved_utc": "2026-12-13T16:52:43Z"
+  }
+ },
+ "bar_batches": {
+  "bars": 55,
+  "bars-raw": 55,
+  "inactive-sample": 1
+ },
+ "sessions": {
+  "first": "2020-05-18",
+  "last": "2026-12-11",
+  "count": 1652
+ },
+ "universe": {
+  "alpaca": {
+   "assets_on_listed_exchanges": 16154,
+   "active": {
+    "symbols": 13258,
+    "with_any_cik": 7082,
+    "with_operating_cik": 5460,
+    "without_cik": 6176
+   },
+   "inactive": {
+    "symbols": 2896,
+    "with_any_cik": 130,
+    "with_operating_cik": 105,
+    "without_cik": 2766
+   }
+  },
+  "inactive_share_with_operating_cik": 0.036256906077348064,
+  "inactive_share_without_any_cik": 0.955110497237569,
+  "inactive_mapped_symbols_whose_ticker_is_also_an_active_asset": 103,
+  "inactive_mapped_symbols": 105,
+  "operating_ciks": 4496,
+  "ciks_with_several_symbols": 535,
+  "primary_symbols": 4496,
+  "primary_symbols_with_bars": 4495
+ },
+ "inactive_bar_coverage": {
+  "sample_of_universe_inactive_symbols": {
+   "symbols": 20,
+   "with_any_bars": 15,
+   "share_with_bars": 0.75,
+   "detail": [
+    {
+     "symbol": "APC",
+     "bars": 210,
+     "first": "2026-02-12",
+     "last": "2026-12-11",
+     "share_of_sessions_in_span": 1.0
+    },
+    {
+     "symbol": "BITA",
+     "bars": 245,
+     "first": "2020-05-18",
+     "last": "2026-12-11",
+     "share_of_sessions_in_span": 0.1483
+    },
+    {
+     "symbol": "BRBR",
+     "bars": 1652,
+     "first": "2020-05-18",
+     "last": "2026-12-11",
+     "share_of_sessions_in_span": 1.0
+    },
+    {
+     "symbol": "CART",
+     "bars": 1652,
+     "first": "2020-05-18",
+     "last": "2026-12-11",
+     "share_of_sessions_in_span": 1.0
+    },
+    {
+     "symbol": "COR",
+     "bars": 1652,
+     "first": "2020-05-18",
+     "last": "2026-12-11",
+     "share_of_sessions_in_span": 1.0
+    },
+    {
+     "symbol": "EE",
+     "bars": 1171,
+     "first": "2022-04-13",
+     "last": "2026-12-11",
+     "share_of_sessions_in_span": 1.0
+    },
+    {
+     "symbol": "FLY",
+     "bars": 645,
+     "first": "2020-05-18",
+     "last": "2026-12-11",
+     "share_of_sessions_in_span": 0.3904
+    },
+    {
+     "symbol": "FRSH",
+     "bars": 1312,
+     "first": "2021-09-22",
+     "last": "2026-12-11",
+     "share_of_sessions_in_span": 1.0
+    },
+    {
+     "symbol": "FWDI",
+     "bars": 1652,
+     "first": "2020-05-18",
+     "last": "2026-12-11",
+     "share_of_sessions_in_span": 1.0
+    },
+    {
+     "symbol": "INR",
+     "bars": 1652,
+     "first": "2020-05-18",
+     "last": "2026-12-11",
+     "share_of_sessions_in_span": 1.0
+    },
+    {
+     "symbol": "MRLN",
+     "bars": 509,
+     "first": "2024-12-02",
+     "last": "2026-12-11",
+     "share_of_sessions_in_span": 1.0
+    },
+    {
+     "symbol": "NEWTI",
+     "bars": 0
+    },
+    {
+     "symbol": "P",
+     "bars": 1652,
+     "first": "2020-05-18",
+     "last": "2026-12-11",
+     "share_of_sessions_in_span": 1.0
+    },
+    {
+     "symbol": "PTACU",
+     "bars": 0
+    },
+    {
+     "symbol": "RILYZ",
+     "bars": 0
+    },
+    {
+     "symbol": "S",
+     "bars": 1370,
+     "first": "2021-06-30",
+     "last": "2026-12-11",
+     "share_of_sessions_in_span": 1.0
+    },
+    {
+     "symbol": "SOLS",
+     "bars": 289,
+     "first": "2025-10-20",
+     "last": "2026-12-11",
+     "share_of_sessions_in_span": 1.0
+    },
+    {
+     "symbol": "TMTSU",
+     "bars": 0
+    },
+    {
+     "symbol": "TVACU",
+     "bars": 0
+    },
+    {
+     "symbol": "VISN",
+     "bars": 1652,
+     "first": "2020-05-18",
+     "last": "2026-12-11",
+     "share_of_sessions_in_span": 1.0
+    }
+   ]
+  },
+  "sample_of_all_inactive_listed_symbols": {
+   "symbols": 20,
+   "with_any_bars": 18,
+   "share_with_bars": 0.9,
+   "detail": [
+    {
+     "symbol": "ALACU",
+     "bars": 445,
+     "first": "2020-05-18",
+     "last": "2022-02-18",
+     "share_of_sessions_in_span": 1.0
+    },
+    {
+     "symbol": "CHFW.U",
+     "bars": 178,
+     "first": "2020-11-19",
+     "last": "2021-08-05",
+     "share_of_sessions_in_span": 1.0
+    },
+    {
+     "symbol": "CPL",
+     "bars": 0
+    },
+    {
+     "symbol": "CPSR.U",
+     "bars": 388,
+     "first": "2020-07-02",
+     "last": "2022-01-13",
+     "share_of_sessions_in_span": 1.0
+    },
+    {
+     "symbol": "DRYS",
+     "bars": 0
+    },
+    {
+     "symbol": "EQLT",
+     "bars": 1652,
+     "first": "2020-05-18",
+     "last": "2026-12-11",
+     "share_of_sessions_in_span": 1.0
+    },
+    {
+     "symbol": "HBMD",
+     "bars": 425,
+     "first": "2020-05-18",
+     "last": "2022-01-21",
+     "share_of_sessions_in_span": 1.0
+    },
+    {
+     "symbol": "IR",
+     "bars": 1652,
+     "first": "2020-05-18",
+     "last": "2026-12-11",
+     "share_of_sessions_in_span": 1.0
+    },
+    {
+     "symbol": "JPN",
+     "bars": 455,
+     "first": "2020-05-18",
+     "last": "2022-03-07",
+     "share_of_sessions_in_span": 1.0
+    },
+    {
+     "symbol": "KSU",
+     "bars": 398,
+     "first": "2020-05-18",
+     "last": "2021-12-13",
+     "share_of_sessions_in_span": 1.0
+    },
+    {
+     "symbol": "LION",
+     "bars": 1652,
+     "first": "2020-05-18",
+     "last": "2026-12-11",
+     "share_of_sessions_in_span": 1.0
+    },
+    {
+     "symbol": "NXU.U",
+     "bars": 259,
+     "first": "2021-02-04",
+     "last": "2022-02-11",
+     "share_of_sessions_in_span": 1.0
+    },
+    {
+     "symbol": "ONDK",
+     "bars": 103,
+     "first": "2020-05-18",
+     "last": "2020-10-12",
+     "share_of_sessions_in_span": 1.0
+    },
+    {
+     "symbol": "RUHN",
+     "bars": 232,
+     "first": "2020-05-18",
+     "last": "2021-04-19",
+     "share_of_sessions_in_span": 1.0
+    },
+    {
+     "symbol": "SPAQ.U",
+     "bars": 462,
+     "first": "2020-05-18",
+     "last": "2022-03-16",
+     "share_of_sessions_in_span": 1.0
+    },
+    {
+     "symbol": "TCO",
+     "bars": 156,
+     "first": "2020-05-18",
+     "last": "2020-12-28",
+     "share_of_sessions_in_span": 1.0
+    },
+    {
+     "symbol": "THGA",
+     "bars": 87,
+     "first": "2020-05-18",
+     "last": "2020-09-18",
+     "share_of_sessions_in_span": 1.0
+    },
+    {
+     "symbol": "TZACU",
+     "bars": 147,
+     "first": "2020-05-18",
+     "last": "2020-12-14",
+     "share_of_sessions_in_span": 1.0
+    },
+    {
+     "symbol": "WIFI",
+     "bars": 262,
+     "first": "2020-05-18",
+     "last": "2021-06-01",
+     "share_of_sessions_in_span": 1.0
+    },
+    {
+     "symbol": "XEC",
+     "bars": 347,
+     "first": "2020-05-18",
+     "last": "2021-09-30",
+     "share_of_sessions_in_span": 1.0
+    }
+   ],
+   "pool": 2302
+  }
+ },
+ "acceptance_time_check": {
+  "before_1730_et_same_filing_date": 203838,
+  "after_1730_et_other_filing_date": 11034,
+  "after_1730_et_same_filing_date": 626,
+  "before_1730_et_other_filing_date": 76
+ },
+ "event_counts": {
+  "steps": {
+   "filings_in_window": 89222,
+   "after_dedup": 84925,
+   "passed_filters": 30321
+  },
+  "exclusions": {
+   "price_below_5": 15246,
+   "median_dollar_volume_below_1M": 5523,
+   "dedup_within_20_sessions": 4295,
+   "market_cap_outside_100M_5B": 24124,
+   "fewer_than_60_volume_sessions": 1385,
+   "no_shares_outstanding_before_day_plus1": 7328,
+   "no_bar_day_minus1_or_plus1": 951,
+   "window_edge_no_day_minus1_or_day_plus2": 47,
+   "day0_after_last_session": 2
+  },
+  "timing_of_filtered_events": {
+   "after_close": 18222,
+   "pre_open": 10899,
+   "intraday": 1197,
+   "non_session_day": 3
+  },
+  "warmup_or_pool_under_300": 3454,
+  "holdout_day61_beyond_data": 1323,
+  "periods": {
+   "dev": {
+    "scored_events": 11669,
+    "per_quintile": {
+     "1": 2383,
+     "2": 2328,
+     "3": 2209,
+     "4": 2303,
+     "5": 2446
+    },
+    "months": 32,
+    "first_day0": "2021-05-18",
+    "last_day0": "2023-12-22",
+    "by_bucket": {
+     "1B-5B": 7450,
+     "100M-1B": 4219
+    },
+    "intraday_acceptances": 531,
+    "mde_points": 30.1916683565991,
+    "underpowered": true,
+    "diagnostic_mde_points_with_sd_raw_close_ge_5": 2.764496659111186,
+    "estimate_per_quintile": [
+     3000,
+     4000
+    ],
+    "below_half_of_estimate": false
+   },
+   "holdout": {
+    "scored_events": 13875,
+    "per_quintile": {
+     "1": 2855,
+     "2": 2750,
+     "3": 2758,
+     "4": 2749,
+     "5": 2763
+    },
+    "months": 33,
+    "first_day0": "2024-01-02",
+    "last_day0": "2026-09-15",
+    "by_bucket": {
+     "100M-1B": 5473,
+     "1B-5B": 8402
+    },
+    "intraday_acceptances": 456,
+    "mde_points": 27.992786112686474,
+    "underpowered": true,
+    "diagnostic_mde_points_with_sd_raw_close_ge_5": 2.563156258001928,
+    "estimate_per_quintile": [
+     2500,
+     3500
+    ],
+    "below_half_of_estimate": false
+   }
+  }
+ },
+ "mde": {
+  "sd_60_session_excess_dev": 2.6758557026409937,
+  "stock_dates": 3128574,
+  "formula": "1.96 x 2 (month clustering) x sd x sqrt(1/n_Q5 + 1/n_Q1), sd = development-period standard deviation of 60-session excess returns over all universe primary-symbol stock-dates (start session in development, window inside the data)",
+  "diagnostic": {
+   "all": {
+    "sd": 2.6758557026409937,
+    "mean": -1.1340614704801115e-19,
+    "stock_dates": 3128574
+   },
+   "raw_close_ge_5_at_start": {
+    "sd": 0.2450144212914212,
+    "mean": -0.028167432511454177,
+    "stock_dates": 2544113
+   },
+   "stock_dates_with_raw_return_above_1000pct": 941,
+   "symbols_with_raw_return_above_1000pct": {
+    "PARA": 60,
+    "VII": 60,
+    "AAC": 60,
+    "GPOR": 60,
+    "PMTS": 60,
+    "DXLG": 60,
+    "CBL": 60,
+    "ASTI": 60,
+    "SN": 60,
+    "DBD": 60,
+    "CRC": 53,
+    "BNGO": 47,
+    "CORZ": 45,
+    "OCGN": 32,
+    "JAGX": 29,
+    "GME": 17,
+    "CENN": 14,
+    "CABA": 14,
+    "GEVO": 13,
+    "MARA": 11
+   },
+   "ew_benchmark_60_session_mean_min_max": [
+    0.05391672605075193,
+    -0.21596044101799353,
+    0.4973530841264625
+   ]
+  },
+  "underpowered_threshold_points": 2.5
+ },
+ "conventions": {
+  "acceptance_time_zone": "acceptanceDateTime is UTC (verified: after-17:30 Eastern acceptances carry the next filingDate); converted to America/New_York for the day-0 rule",
+  "session_calendar": "sessions are the dates with an SPY SIP daily bar in the download window",
+  "primary_symbol_per_cik": "a CIK with several listed Alpaca symbols (units, warrants, rights, preferreds, second classes, ETNs) is represented by the first of its tickers in company_tickers.json order, then submissions `tickers` order; only primary symbols form the universe and the equal-weighted benchmark",
+  "event_form": "form exactly '8-K' (8-K/A excluded); items split on ',' include '2.02'",
+  "dedup": "per CIK, events sorted by day 0 then acceptance time; an event whose day 0 is fewer than 20 sessions after the last kept event's day 0 is dropped; applied before the formation filters; filings before the bar window are not seen",
+  "formation_prices": "the $5 and market-cap filters use the unadjusted (raw) SIP close of day +1; returns and EAR use split-adjusted closes",
+  "shares_outstanding": "dei:EntityCommonStockSharesOutstanding facts filed strictly before day +1's date; the latest filed date, then the latest period end; ties take the last listed",
+  "dollar_volume": "median of raw close x raw volume over the 60 sessions ending at day +1 inclusive; fewer than 60 bars in that span excludes the event",
+  "ear_and_benchmark": "equal-weighted benchmark over sessions a..b = mean of adj(b)/adj(a)-1 over universe primary symbols with bars on both a and b",
+  "ranking_pool": "events passing the formation filters whose day +1 lies in the 252 sessions ending at this event's day +1 (inclusive, same-day events included); quintile = min(5, floor(5 x share of pool EARs strictly below this EAR) + 1); scored only if day 0 is at or after session 252 and the pool holds at least 300 events",
+  "exit": "close of day +61, or the last split-adjusted bar on or before day +61 (an early exit if that is not day +61); the benchmark uses the same entry and exit sessions",
+  "missing_bars": "an event without a bar on day -1, day +1 or day +2 is excluded and counted",
+  "costs": "per side by market-cap bucket at formation ($1B-$5B: 15 bp; $100M-$1B: 30 bp), charged at entry and exit; Q5 net = excess - 2c; Q1 short net = -excess - 2c; Q5-Q1 = mean(Q5 net) + mean(Q1 short net)",
+  "bootstrap": "calendar months of day 0 resampled with replacement (as many draws as months), 2,000 resamples, random.Random(20261212) per statistic, interval = sorted values at int(0.025n) and int(0.975n)-1",
+  "mde": "1.96 x 2 (month clustering) x sd x sqrt(1/n_Q5 + 1/n_Q1), sd = development-period standard deviation of 60-session excess returns over all universe primary-symbol stock-dates (start session in development, window inside the data)",
+  "halves": "descriptive: each period split at the calendar midpoint between its first and last scored day 0"
+ }
+}
