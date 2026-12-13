@@ -657,6 +657,76 @@ which biased the comparison toward the model and still did not help it. Candles 
 size. 47 scored months is small, but the direction is the same in every cell of the table
 above.
 
+## EH-003 results (computed 2026-12-13, after the pre-registration)
+
+Implementer record, mechanical only; the research lead adds what it means. Branch
+`claude/research-eh-003-pead-4f1054`; pre-registration `ee2e50d`; implementer questions
+and the research lead's answers are dated in the entry above and were recorded before any
+holding-window return was computed. Scripts `research/pead/fetch.py`,
+`research/pead/universe.py`, `research/pead/pead_test.py`; results in
+`research/pead/results/` (`pead-coverage.json`, `pead-dev.json`, `pead-holdout.json`);
+per-event rows in the git-ignored research storage. All figures are percentage points of
+excess return per event after the size-bucket costs unless stated.
+
+### Data and the step-2 addition
+
+The downloads are listed in the implementer note above. **Step-2 addition, 2026-12-13,
+before any outcome was joined:** SIP daily bars with `adjustment=raw` for the same 5,463
+symbols (55 batch files, in `MANIFEST.json` under `bars-raw/` and `step2_additions`), used
+only for the $5, market-cap and dollar-volume filters (answer 2); a 20-symbol inactive
+sample for the coverage check.
+
+### Sample, exclusions and coverage
+
+- **Universe (known limit realized).** 16,154 listed `us_equity` assets; 4,496 operating
+  CIKs, one primary symbol each (answer 3), 4,495 with bars. Inactive symbols: 2,896, of
+  which 105 (3.6%) map to an operating CIK and 2,766 (95.5%) have no CIK; 103 of the 105
+  are reused tickers held by an active asset. The universe is the survivors as of the
+  download; no stock in a scored event stopped trading before its day +61 (0 early exits).
+- **Primary symbols named like non-common securities** (answer 3, descriptive): 36,
+  mostly American depositary shares and partnership units, plus a few notes, a preferred,
+  a SPAC unit and two trust/fund units; listed in `pead-coverage.json`. Not changed.
+- **Inactive bar coverage:** 15 of 20 universe inactive symbols and 18 of 20 of all
+  inactive listed symbols have bars.
+- **Benchmark set** (answer 1): universe primary symbols passing all three formation
+  filters at the window's first session; size per session median 1,211, maximum 1,467
+  (empty for the first 59 sessions, which lack 60 bars of volume history). Benchmark
+  stock-dates with a 60-session split-adjusted return above +300%: 403 in development
+  starts (27 symbols, led by GME, FLNA, BLNK, MDGL, DDD) and 376 in holdout starts (30
+  symbols, led by MXL, CELC, PRAX, HYMC, IONQ); kept, as answered.
+- **Events.** 89,222 8-K Item 2.02 filings in the window; 2 with day 0 after the last
+  session; 4,295 dropped by the 20-session rule; 84,925 events. Excluded at formation:
+  market cap 24,124; price 15,246; no shares fact before day +1 7,328; dollar volume
+  5,523; under 60 volume sessions 1,385; missing day −1/+1 bar 951; EAR unknown because the
+  benchmark set at day −1 is empty 56; window edge 47. 30,265 pass; 3,398 are warm-up or
+  have a pool under 300; 1,323 holdout-period events have day +61 beyond the data.
+  Scored: development 11,669 (Q1 2,397, Q5 2,438; 32 months; day 0 2021-05-18 to
+  2023-12-22); holdout 13,875 (Q1 2,847, Q5 2,780; 33 months; 2024-01-02 to 2026-09-15).
+- **Power.** Development standard deviation of 60-session excess returns over the
+  answer-1 benchmark stock-dates: 25.8% (1,011,625 stock-dates). MDE 2.91 points
+  (development) and 2.70 (holdout), above 2.5: **underpowered**, run as the entry says.
+
+### Development (computed 2026-12-13 17:25 UTC)
+
+| Slice | Q5 / Q1 events | Months | Q5−Q1 mean (pts) | 95% interval | Q5 mean (pts) | 95% interval | Q5 hit rate | Q1 short hit rate |
+|---|---|---|---|---|---|---|---|---|
+| **Main (exit day +61)** | 2438 / 2397 | 32 | -0.55 | -2.85 to +1.69 | -0.06 | -1.69 to +1.54 | 46.6% | 52.0% |
+| First half (day 0 before 2022-09-04) | 1261 / 1254 | 17 | -1.10 | -3.21 to +1.58 | -1.17 | -3.51 to +1.32 | 45.8% | 52.6% |
+| Second half | 1177 / 1143 | 16 | +0.04 | -3.71 to +3.53 | +1.13 | -0.72 to +2.81 | 47.3% | 51.4% |
+| 2021 | 495 / 483 | 8 | +0.77 | -2.63 to +4.80 | -1.33 | -5.77 to +4.14 | 46.9% | 55.5% |
+| 2022 | 1028 / 1054 | 12 | -3.79 | -6.19 to -1.27 | -1.00 | -2.56 to +0.46 | 45.1% | 48.5% |
+| 2023 | 915 / 860 | 12 | +2.57 | -0.86 to +5.33 | +1.67 | -0.47 to +3.62 | 48.0% | 54.4% |
+| Bucket $1B-5B | 1523 / 1344 | 32 | -0.82 | -3.12 to +1.41 | +0.07 | -1.39 to +1.47 | 49.4% | 51.0% |
+| Bucket $100M-1B | 915 / 1053 | 32 | -0.25 | -3.37 to +3.00 | -0.29 | -2.98 to +2.51 | 41.9% | 53.4% |
+| Doubled costs | 2438 / 2397 | 32 | -1.39 | -3.70 to +0.85 | -0.48 | -2.10 to +1.13 | 45.9% | 51.1% |
+| Exit day +21 | 2438 / 2397 | 32 | +0.10 | -0.67 to +0.87 | +0.36 | -0.36 to +1.03 | 50.2% | 49.6% |
+| Exit day +41 | 2438 / 2397 | 32 | -0.48 | -2.11 to +1.09 | +0.06 | -1.29 to +1.36 | 48.0% | 49.9% |
+
+Long-side mean excess after costs by quintile (pts): Q1 -0.38 (n 2397); Q2 -0.37 (n 2313); Q3 +0.54 (n 2220); Q4 +0.41 (n 2301); Q5 -0.06 (n 2438).
+Q5 excess over SPY after costs: -2.61 points, interval -6.36 to +0.48 (n 2438). Q5 excess over the benchmark before costs: +0.35 points.
+Counts: 11669 scored events (2021-05-18 to 2023-12-22, 32 months); intraday acceptances 531 (131 in Q1/Q5); early exits 0 (0 in Q1/Q5); events with a single-session move above +300% or below −80% between day −1 and exit: 4 (1 in Q1/Q5): KOD (2022-02-23, Q1), KYNB (2023-05-09, Q3), ACRS (2023-11-06, Q4), OKUR (2023-11-14, Q3).
+Rules in this period: primary not met; tradability not met.
+
 ## Owner inputs that cannot be inferred
 
 - ~~Whether the Cleveland Fed nowcast is an acceptable third-party input for research
