@@ -123,20 +123,24 @@ mechanism or data a veto:
 | Cost realism | Costs known and small relative to the expected edge | Edge within one spread of zero |
 | Time to verdict | Historical test in days, or forward sample within a quarter | Years of forward data |
 
-## The queue (December 12, 2026)
+## The queue (December 13, 2026)
 
 | Rank | Entry | Score | Why here | Blocker |
 |---|---|---|---|---|
-| 1 | EH-003 post-earnings announcement drift, small and mid caps | 12 | Mechanism (attention and mandate limits) and data (EDGAR 8-K and XBRL bulk files, Alpaca SIP daily bars) are free or already held; historical test runs in days; capacity fits | Designed and pre-registered December 12. Step 1 waits on the owner's SEC EDGAR contact string. |
-| 2 | EH-005 overnight versus intraday return split on the app's liquid universe | 11 | Cheap to test on held data; mechanism is the closed-market risk premium and institutional flow at the open; the live equity track already trades this universe | Costs: two crossings a day against a few basis points of edge. Design must show the threshold is reachable or stop. |
+| 1 | EH-S01 held-data anomaly screen (overnight premium, turn of month, one-month reversal, 12-1 momentum, 52-week high) | 13 | Zero data cost on the EH-003 bars; each candidate has a mechanism; answers in days which, if any, standard anomalies clear the measured cost floor | None. Pre-registered December 13; implementer brief in the register. |
+| 2 | Confirmation entry for the promoted EH-S01 candidate, if any | — | Inherits the screen's specification; the only thing that reads 2024–2026 | Depends on the screen |
 | 3 | EH-002 liquidity provision in thin Kalshi books | 10 now, likely 13 later | The capture is the only depth history of these books anyone holds; the mechanism is paid inventory risk | Needs roughly eight more weeks of depth and a design for adverse selection; design opens in February 2027 |
 | 4 | EH-004 index addition and deletion flows | 9 | Strong mechanism; forced counterparty | No free point-in-time announcement history reviewed; data review first |
 | 5 | EH-006 Kalshi macro-release markets versus futures-implied probabilities (Fed decisions) | 8 | Cross-market consistency with a deep reference market | Reference data (CME) is not free historically; may be prospective only |
 
+EH-003 (post-earnings drift) was rejected December 13: the effect is a few tenths of a
+point gross after a two-day delay, below the 30–60 bp round-trip cost. EH-005 is folded
+into the screen as candidates S1 and S2.
+
 Rejected lines are not re-queued without a new mechanism: trend rules on large caps
 (DAILY-002 to 004), the fixed-volatility BTC model, weather forecasts, 15-minute versus
-ladder arbitrage, intra-event consistency, L10 on non-BTC series, and the single-input
-CPI nowcast.
+ladder arbitrage, intra-event consistency, L10 on non-BTC series, the single-input CPI
+nowcast, and post-earnings announcement-return drift in small and mid caps.
 
 ## A power check on the one open item
 

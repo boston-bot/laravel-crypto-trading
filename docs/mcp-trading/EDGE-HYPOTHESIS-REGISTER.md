@@ -101,9 +101,10 @@ test on the same data are named and are never re-used as holdout.
 |---|---|---|---|
 | EH-001 | CPI nowcast versus Kalshi monthly CPI prices | A public, daily-updated inflation nowcast is incorporated late or incompletely by a thin retail market | **rejected** December 12, 2026: the market beat the single-input nowcast model and the blend in development and holdout ([results](#eh-001-results-computed-2026-12-12-after-the-pre-registration)); round-2 inputs not started |
 | EH-002 | Liquidity provision in thin Kalshi books | Resting orders earn the spread from impatient takers in markets too small for professional market makers | candidate; waits on the order-book capture running since December 8 |
-| EH-003 | Post-earnings announcement drift in small and mid caps | Under-reaction to earnings news persists in smaller names because of attention and mandate limits | **registered** December 12, 2026 ([protocol](#eh-003-post-earnings-announcement-drift-in-small-and-mid-caps)); **tested** December 13: primary and tradability rules failed in development and holdout, underpowered (MDE 2.9 / 2.7 points); [results](#eh-003-results-computed-2026-12-13-after-the-pre-registration); interpretation pending from the research lead |
+| EH-003 | Post-earnings announcement drift in small and mid caps | Under-reaction to earnings news persists in smaller names because of attention and mandate limits | **rejected** December 13, 2026: fail on both rules in both periods; the drift after a two-day delay is a few tenths of a point before costs, smaller than the cost of trading it ([results](#eh-003-results-computed-2026-12-13-after-the-pre-registration)) |
 | EH-004 | Index addition and deletion flows | Forced buying and selling by index funds on known dates; the counterparty is constrained by mandate | candidate; no data source reviewed |
-| EH-005 | Calendar effects (turn of month, overnight) | Institutional flow timing and the closed-market risk premium | candidate; modest expected size, documented widely |
+| EH-005 | Calendar effects (turn of month, overnight) | Institutional flow timing and the closed-market risk premium | folded into the EH-S01 screen (candidates S1 and S2), December 13, 2026 |
+| EH-S01 | Held-data anomaly screen: five published anomalies on the bars already downloaded for EH-003 | Each candidate's mechanism is stated in its row; the screen ranks them on development data only and promotes at most one to a confirmation entry | **registered** December 13, 2026 ([protocol](#eh-s01-held-data-anomaly-screen)); exploratory, no verdict |
 | EH-L10 | BTC 15-minute long-shot (L10) | Favourites at 85–99 cents ten minutes before close settle slightly more often than priced; takers overpay for the long shot | forward paper since December 8; verdict not before February 6, 2027 |
 | EH-R01 | Trend breakout/pullback on liquid large caps | None stated; pure pattern | rejected as a source of edge (DAILY-002 to DAILY-004); the live track continues as an execution proof, not a return source |
 | EH-R02 | Fixed-volatility BTC model, weather forecasts, 15-minute/hourly ladder arbitrage | None stated; public data already in the price | rejected (Kalshi rounds 1 and 3) |
@@ -541,6 +542,36 @@ recorded verbatim.
 
 7. Proceed. The survivorship finding (universe is the survivors as of the download; 103 of 105 inactive mapped symbols are reused tickers) is the known limit realized: record the numbers in the results section as a limit, change nothing. The run is labelled underpowered if the recomputed MDE on the answer-1 benchmark set exceeds 2.5 points, as the entry says, and still runs. Primary, tradability and regime reports are unchanged.
 
+### Research lead interpretation (2026-12-13)
+
+**What the numbers say.** The verdict is a fail, and it is not only a power problem.
+The point estimates are far below the economic bar in both periods: long minus short
+−0.55 and +0.32 points per event against a +1.0 bar, long leg −0.06 and +0.23 against
++0.5. Even with a sample large enough to shrink the intervals to nothing, this effect
+would not have been worth trading. Before costs the long leg did drift a little (+0.35
+and +0.65 points over 60 sessions), so a faint under-reaction may exist; the 30 to 60
+basis point round trip the account would pay is the same size, and it takes all of it.
+The year rows show why the literature's averages do not carry over: 2022 was a reversal
+year (−3.8 points long minus short) and 2024 a drift year (+2.9); the effect is a regime
+variable, not a persistent premium. The universe is survivors, which flatters the long
+leg; it failed anyway.
+
+**What it does to the queue.** The EAR-drift line in small and mid caps is closed, as
+pre-registered. The lesson is the cost floor: a cross-sectional equity idea in this
+universe must show at least a point of gross edge per holding period before it is worth a
+confirmation run, because the round trip costs 30 to 60 basis points. That rules out
+anything with a daily turnover on single stocks and points the next cycle at two places:
+anomalies with monthly holding periods where the historical gross edge is a percent or
+more, and market-level timing on SPY where the round trip is a basis point or two. Both
+can be screened on the bars already downloaded, at no data cost, which is what EH-S01
+below does.
+
+**What it says about the program.** This was the first entry designed under the
+standards. The power estimate was wrong by a factor of thirteen before the benchmark
+question was caught, and the implementer's stop-and-ask on the ticker-join contamination
+is exactly the behaviour the program wants. The answers were recorded before any outcome
+was joined, so the result stands as pre-registered.
+
 ## EH-001 results (computed 2026-12-12, after the pre-registration)
 
 Script: `research/kalshi/cpi_nowcast_test.py` (`dev`, then `holdout` once). Reports:
@@ -657,6 +688,106 @@ which biased the comparison toward the model and still did not help it. Candles 
 size. 47 scored months is small, but the direction is the same in every cell of the table
 above.
 
+## EH-S01: held-data anomaly screen
+
+**Pre-registration recorded 2026-12-13, before any of the five candidates was computed.**
+This is a **screen** under the research standards: exploratory, development data only,
+fixed list of five candidates, every result kept, no verdict and no holdout. Its output is
+a ranking and at most one specification promoted to a confirmation entry, which is
+pre-registered separately and is the only thing that touches the holdout. Fourteen
+pre-registered tests precede it (eleven prediction-market and equity tests under the
+register and three equity experiments).
+
+### Why a screen, and why these five
+
+EH-003 established the cost floor for single-stock ideas in this universe: 30 to 60 basis
+points per round trip. The bars already downloaded (5,463 symbols, split-adjusted and raw,
+2020-05-18 to 2026-12-11, with SPY) can answer, at no data cost, which published anomalies
+clear that floor on development data. Each candidate has a stated mechanism; none has been
+looked at on this data. Five is the fixed count; the best of five null results is reported
+beside the best observed result so the reader can see what luck alone would show.
+
+| Candidate | Mechanism | Universe | Signal and portfolio | Holding | Costs per side |
+|---|---|---|---|---|---|
+| S1 overnight premium | The closed-market risk premium and institutional selling at the open | SPY only | Hold SPY from each close to the next open (overnight only) versus buy-and-hold | Daily | 1 bp half-spread + 0.5 bp slippage, two sides per day |
+| S2 turn of the month | Month-end institutional flows and pay-cycle inflows | SPY only | Hold SPY from the close of the second-to-last session of each month to the close of the third session of the next month; cash otherwise | 4 sessions a month | Same as S1, two sides per month |
+| S3 short-term reversal | Liquidity provision to one-month price pressure | EH-003 benchmark set | Rank by the prior 21-session return; long bottom quintile, short top quintile | 21 sessions, formed on the last session of each month | EH-003 schedule: 15 bp ($1B–$5B) or 30 bp ($100M–$1B) |
+| S4 12-1 momentum | Under-reaction and flow persistence | EH-003 benchmark set | Rank by the return from session −252 to session −21; long top quintile, short bottom | 21 sessions, monthly | EH-003 schedule |
+| S5 52-week-high proximity | Anchoring: investors sell near the prior high, delaying good news | EH-003 benchmark set | Rank by close divided by the maximum close of the prior 252 sessions; long top quintile, short bottom | 21 sessions, monthly | EH-003 schedule |
+
+### Fixed definitions
+
+- **Development data only:** sessions from 2020-05-18 to **2023-12-29**. No session in
+  2024 or later is read by the screen. (That holdout was used by EH-003 for a different
+  signal and is named here; a confirmation entry will say so again.)
+- **Benchmark set and filters** (S3–S5): exactly EH-003's answer-1 set at the formation
+  session: primary symbol per operating CIK, raw close ≥ $5, market cap $100M–$5B from
+  the latest shares fact filed strictly before the formation date, median raw dollar volume
+  ≥ $1M over the 60 sessions ending at formation with all 60 bars present. Quintiles are
+  formed within the set at each formation session (cross-sectional, so no warm-up beyond
+  the signal's own lookback). Equal weights within a quintile.
+- **Returns:** split-adjusted closes (and opens for S1), dividends excluded on both sides.
+  S3–S5 excess return = quintile return minus the equal-weighted return of the benchmark
+  set over the same 21 sessions, mirroring EH-003. S1 and S2 are measured against SPY
+  buy-and-hold over the same period.
+- **Costs** are charged at every entry and exit as listed; for S3–S5 the per-stock bucket
+  at formation decides the rate; stocks held across consecutive formations are treated as
+  sold and re-bought (an upper bound on cost, recorded as such).
+- **Statistics.** For S3–S5: mean net excess return per stock-month for the long leg and
+  for long minus short, with a 95% block bootstrap over formation months (2,000 resamples,
+  seed 20261213). For S1 and S2: annualized net return of the strategy minus annualized
+  SPY buy-and-hold return, with the same bootstrap over calendar months, plus maximum
+  drawdown of each. Each candidate also reports its gross figure and its result under
+  doubled costs.
+- **Minimum detectable effects**, recorded before running: S3–S5 about 0.5 points per
+  stock-month for the long leg and 0.7 for long minus short (about 9,000 stock-months per
+  quintile, 12% monthly dispersion, clustering factor 2); S1 and S2 about 4 to 6 points
+  annualized (43 months of daily SPY data). S1 and S2 are therefore screens for a large
+  effect only, and are labelled so.
+
+### Reading the screen (fixed before running)
+
+- **Promotion rule.** A candidate is promoted to a confirmation entry only if its net
+  figure clears the economic threshold **and** its bootstrap z-score exceeds 2.6 (the
+  level at which the best of five independent null results would appear about 5% of the
+  time). Thresholds: S3–S5 long-only net ≥ +0.3 points per stock-month **or** long minus
+  short ≥ +0.5; S1 and S2 net annualized excess over buy-and-hold ≥ +2.0 points with no
+  deeper drawdown than buy-and-hold. At most one candidate is promoted: the one with the
+  highest z-score among those that clear. The confirmation entry inherits this exact
+  specification and computes the 2024–2026 holdout once, with the pass rule that the
+  holdout clears the same threshold with its lower bound above zero.
+- **No promotion** is a complete and useful outcome: it says that none of the five
+  standard anomalies survives this universe's costs on recent data, and the queue moves to
+  EH-002 and EH-004 without revisiting them.
+- **Nothing is tuned.** Lookbacks, holding periods, quintile cut-offs and cost rates are
+  as written. A candidate that looks promising at a different horizon is noted as an idea
+  for a new register entry, never re-run here.
+
+### Steps
+
+1. Branch `research/eh-s01-screen` from `main` (after the EH-003 record is pushed) or
+   from the research lead's branch. `research/screen/anomaly_screen.py` reusing
+   `research/pead/common.py`, `universe.py` and the formation-filter code in
+   `pead_test.py`; results to `research/screen/results/anomaly-screen-dev.json`; per
+   stock-month rows stay private.
+2. Assert at start that no bar dated 2024-01-01 or later is loaded.
+3. Run once; append results under a dated heading here (one row per candidate: gross,
+   net, doubled-cost net, interval, z, drawdowns for S1/S2, MDE) and the promotion
+   outcome against the rule above; checklist section; draft scoreboard row.
+
+### Implementer brief
+
+```
+Entry: EH-S01 held-data anomaly screen — docs/mcp-trading/EDGE-HYPOTHESIS-REGISTER.md#eh-s01-held-data-anomaly-screen
+Branch: research/eh-s01-screen
+Read first: AGENTS.md; QUANT-RESEARCH-PROGRAM.md; the EH-S01 entry; research/pead/common.py, universe.py, pead_test.py (reuse the benchmark-set and filter code; do not change EH-003's files)
+Data: already downloaded under storage/app/private/research/pead/ (bars-split, bars-raw, SPY, sec-index, companyfacts shares facts). No new download. Assert no session from 2024-01-01 onward is read.
+Build: research/screen/anomaly_screen.py, one run, five candidates exactly as specified; results JSON to research/screen/results/anomaly-screen-dev.json
+Record: dated results heading in the register with the candidate table and the promotion outcome against the fixed rule; checklist section; draft scoreboard row. No interpretation.
+Stop and record if: any candidate's specification is ambiguous on a point that changes a number; the benchmark-set code cannot be reused without modification; fewer than 30 formation months are available.
+Do not: read 2024+ bars, tune any parameter, add a sixth candidate, place orders, touch gates/schedules/policy/application code, call any LLM, print credentials.
+```
+
 ## EH-003 results (computed 2026-12-13, after the pre-registration)
 
 Implementer record, mechanical only; the research lead adds what it means. Branch
@@ -769,9 +900,9 @@ caps. The interpretation and the effect on the queue are left to the research le
   strategy and testing it" was taken as acceptance of this public, credential-free
   input, and round 1 ran the same day (results below). No other third-party input is
   accepted by this; each new one is a separate owner decision.
-- Which of EH-002 to EH-005 to fill in next. EH-002 cannot be designed until the
-  order-book capture has several weeks of depth; EH-003 is the nearest equity
-  candidate because its data pipeline exists.
+- ~~Which of EH-002 to EH-005 to fill in next.~~ Resolved December 12, 2026 by
+  [the quant research program](QUANT-RESEARCH-PROGRAM.md): the research lead ranks and
+  chooses; the owner reads the scoreboard.
 - Whether the live equity track should keep its current size as an execution proof,
   or pause new entries until a registered equity hypothesis passes. This register
   takes no position; it only records that EH-R01 is not expected to produce return.
