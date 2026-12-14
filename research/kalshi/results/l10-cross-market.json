@@ -1,0 +1,2184 @@
+{
+ "rule": "L10",
+ "cut_offs": [
+  0.15,
+  0.85
+ ],
+ "life_fraction": "2/3",
+ "fee": "0.07 x multiplier x P x (1-P)",
+ "pass_rule": "mean net > 0 and day-block bootstrap 95% CI low > 0 in both chronological halves",
+ "sample_caps": {
+  "KXETH15M": 10000,
+  "KXSOL15M": 10000,
+  "KXXRP15M": 10000,
+  "KXDOGE15M": 10000,
+  "KXGOLD15M": null,
+  "KXWTI15M": null,
+  "KXEURUSD15M": null
+ },
+ "discovery": [
+  {
+   "series": "KXAUDUSD15M",
+   "title": "15-minute AUDUSD",
+   "category": "Financials",
+   "frequency": "fifteen_min",
+   "fee_type": "quadratic",
+   "fee_multiplier": 1,
+   "settled_markets": 4301,
+   "count_capped": false,
+   "first_close": "2026-10-07T21:45:00Z",
+   "last_close": "2026-12-10T16:00:00Z",
+   "life_seconds_mode": 900,
+   "life_values": 1,
+   "markets_per_event": 1.0
+  },
+  {
+   "series": "KXBNB15M",
+   "title": "BNB 15 min",
+   "category": "Crypto",
+   "frequency": "fifteen_min",
+   "fee_type": "quadratic",
+   "fee_multiplier": 1,
+   "settled_markets": 25163,
+   "count_capped": false,
+   "first_close": "2026-03-07T00:30:00Z",
+   "last_close": "2026-12-10T16:00:00Z",
+   "life_seconds_mode": 900,
+   "life_values": 1,
+   "markets_per_event": 1.0
+  },
+  {
+   "series": "KXBRENT15M",
+   "title": "Brent 15-minute",
+   "category": "Commodities",
+   "frequency": "fifteen_min",
+   "fee_type": "quadratic",
+   "fee_multiplier": 1,
+   "settled_markets": 3539,
+   "count_capped": false,
+   "first_close": "2026-10-21T20:30:00Z",
+   "last_close": "2026-12-10T16:00:00Z",
+   "life_seconds_mode": 900,
+   "life_values": 1,
+   "markets_per_event": 1.0
+  },
+  {
+   "series": "KXBTC15M",
+   "title": "BTC 15 min",
+   "category": "Crypto",
+   "frequency": "fifteen_min",
+   "fee_type": "quadratic",
+   "fee_multiplier": 1,
+   "settled_markets": 34142,
+   "count_capped": false,
+   "first_close": "2025-12-10T22:00:00Z",
+   "last_close": "2026-12-10T16:00:00Z",
+   "life_seconds_mode": 900,
+   "life_values": 1,
+   "markets_per_event": 1.0
+  },
+  {
+   "series": "KXCOPPER15M",
+   "title": "Copper 15-minute",
+   "category": "Commodities",
+   "frequency": "fifteen_min",
+   "fee_type": "quadratic",
+   "fee_multiplier": 1,
+   "settled_markets": 6909,
+   "count_capped": false,
+   "first_close": "2026-08-27T20:45:00Z",
+   "last_close": "2026-12-10T16:00:00Z",
+   "life_seconds_mode": 900,
+   "life_values": 1,
+   "markets_per_event": 1.0
+  },
+  {
+   "series": "KXCRYPTOLEAD15M",
+   "title": "Coin Race 15 minutes",
+   "category": "Crypto",
+   "frequency": "fifteen_min",
+   "fee_type": "quadratic",
+   "fee_multiplier": 1,
+   "settled_markets": 51730,
+   "count_capped": false,
+   "first_close": "2026-08-20T16:15:00Z",
+   "last_close": "2026-12-10T16:00:00Z",
+   "life_seconds_mode": 900,
+   "life_values": 1,
+   "markets_per_event": 4.99
+  },
+  {
+   "series": "KXDOGE15M",
+   "title": "DOGE 15 min",
+   "category": "Crypto",
+   "frequency": "fifteen_min",
+   "fee_type": "quadratic",
+   "fee_multiplier": 1,
+   "settled_markets": 25162,
+   "count_capped": false,
+   "first_close": "2026-03-18T20:15:00Z",
+   "last_close": "2026-12-10T16:00:00Z",
+   "life_seconds_mode": 900,
+   "life_values": 1,
+   "markets_per_event": 1.0
+  },
+  {
+   "series": "KXETH15M",
+   "title": "ETH 15 min",
+   "category": "Crypto",
+   "frequency": "fifteen_min",
+   "fee_type": "quadratic",
+   "fee_multiplier": 1,
+   "settled_markets": 34129,
+   "count_capped": false,
+   "first_close": "2025-12-10T22:00:00Z",
+   "last_close": "2026-12-10T16:00:00Z",
+   "life_seconds_mode": 900,
+   "life_values": 1,
+   "markets_per_event": 1.0
+  },
+  {
+   "series": "KXEURUSD15M",
+   "title": "15-minute EURUSD",
+   "category": "Financials",
+   "frequency": "fifteen_min",
+   "fee_type": "quadratic",
+   "fee_multiplier": 1,
+   "settled_markets": 5240,
+   "count_capped": false,
+   "first_close": "2026-09-23T22:30:00Z",
+   "last_close": "2026-12-10T16:00:00Z",
+   "life_seconds_mode": 900,
+   "life_values": 1,
+   "markets_per_event": 1.0
+  },
+  {
+   "series": "KXGBPUSD15M",
+   "title": "15-minute GBPUSD",
+   "category": "Financials",
+   "frequency": "fifteen_min",
+   "fee_type": "quadratic",
+   "fee_multiplier": 1,
+   "settled_markets": 5240,
+   "count_capped": false,
+   "first_close": "2026-09-23T22:30:00Z",
+   "last_close": "2026-12-10T16:00:00Z",
+   "life_seconds_mode": 900,
+   "life_values": 1,
+   "markets_per_event": 1.0
+  },
+  {
+   "series": "KXGOLD15M",
+   "title": "Gold 15-minute",
+   "category": "Commodities",
+   "frequency": "fifteen_min",
+   "fee_type": "quadratic",
+   "fee_multiplier": 1,
+   "settled_markets": 8933,
+   "count_capped": false,
+   "first_close": "2026-07-31T18:15:00Z",
+   "last_close": "2026-12-10T16:00:00Z",
+   "life_seconds_mode": 900,
+   "life_values": 3,
+   "markets_per_event": 1.0
+  },
+  {
+   "series": "KXHYPE15M",
+   "title": "HYPE 15 min",
+   "category": "Crypto",
+   "frequency": "fifteen_min",
+   "fee_type": "quadratic",
+   "fee_multiplier": 1,
+   "settled_markets": 25162,
+   "count_capped": false,
+   "first_close": "2026-03-18T20:15:00Z",
+   "last_close": "2026-12-10T16:00:00Z",
+   "life_seconds_mode": 900,
+   "life_values": 1,
+   "markets_per_event": 1.0
+  },
+  {
+   "series": "KXNATGAS15M",
+   "title": "Natural Gas 15-minute",
+   "category": "Commodities",
+   "frequency": "fifteen_min",
+   "fee_type": "quadratic",
+   "fee_multiplier": 1,
+   "settled_markets": 7413,
+   "count_capped": false,
+   "first_close": "2026-08-27T20:45:00Z",
+   "last_close": "2026-12-10T16:00:00Z",
+   "life_seconds_mode": 900,
+   "life_values": 1,
+   "markets_per_event": 1.0
+  },
+  {
+   "series": "KXNEAR15M",
+   "title": "NEAR 15m",
+   "category": "Crypto",
+   "frequency": "fifteen_min",
+   "fee_type": "quadratic",
+   "fee_multiplier": 1,
+   "settled_markets": 15443,
+   "count_capped": false,
+   "first_close": "2026-06-30T17:30:00Z",
+   "last_close": "2026-12-10T16:00:00Z",
+   "life_seconds_mode": 900,
+   "life_values": 1,
+   "markets_per_event": 1.0
+  },
+  {
+   "series": "KXPALLADIUM15M",
+   "title": "Palladium 15-minute",
+   "category": "Commodities",
+   "frequency": "fifteen_min",
+   "fee_type": "quadratic",
+   "fee_multiplier": 1,
+   "settled_markets": 5320,
+   "count_capped": false,
+   "first_close": "2026-09-17T23:30:00Z",
+   "last_close": "2026-12-10T16:00:00Z",
+   "life_seconds_mode": 900,
+   "life_values": 1,
+   "markets_per_event": 1.0
+  },
+  {
+   "series": "KXPLATINUM15M",
+   "title": "Platinum 15-minute",
+   "category": "Commodities",
+   "frequency": "fifteen_min",
+   "fee_type": "quadratic",
+   "fee_multiplier": 1,
+   "settled_markets": 5320,
+   "count_capped": false,
+   "first_close": "2026-09-17T23:30:00Z",
+   "last_close": "2026-12-10T16:00:00Z",
+   "life_seconds_mode": 900,
+   "life_values": 1,
+   "markets_per_event": 1.0
+  },
+  {
+   "series": "KXSILVER15M",
+   "title": "Silver 15-minute",
+   "category": "Commodities",
+   "frequency": "fifteen_min",
+   "fee_type": "quadratic",
+   "fee_multiplier": 1,
+   "settled_markets": 8774,
+   "count_capped": false,
+   "first_close": "2026-07-31T18:15:00Z",
+   "last_close": "2026-12-10T16:00:00Z",
+   "life_seconds_mode": 900,
+   "life_values": 1,
+   "markets_per_event": 1.0
+  },
+  {
+   "series": "KXSOL15M",
+   "title": "SOL 15 min",
+   "category": "Crypto",
+   "frequency": "fifteen_min",
+   "fee_type": "quadratic",
+   "fee_multiplier": 1,
+   "settled_markets": 31765,
+   "count_capped": false,
+   "first_close": "2026-01-09T00:45:00Z",
+   "last_close": "2026-12-10T16:00:00Z",
+   "life_seconds_mode": 900,
+   "life_values": 1,
+   "markets_per_event": 1.0
+  },
+  {
+   "series": "KXUSDCAD15M",
+   "title": "15-minute USDCAD",
+   "category": "Financials",
+   "frequency": "fifteen_min",
+   "fee_type": "quadratic",
+   "fee_multiplier": 1,
+   "settled_markets": 4301,
+   "count_capped": false,
+   "first_close": "2026-10-07T21:45:00Z",
+   "last_close": "2026-12-10T16:00:00Z",
+   "life_seconds_mode": 900,
+   "life_values": 1,
+   "markets_per_event": 1.0
+  },
+  {
+   "series": "KXUSDJPY15M",
+   "title": "Fifteen-min USDJPY",
+   "category": "Financials",
+   "frequency": "fifteen_min",
+   "fee_type": "quadratic",
+   "fee_multiplier": 1,
+   "settled_markets": 5240,
+   "count_capped": false,
+   "first_close": "2026-09-23T22:30:00Z",
+   "last_close": "2026-12-10T16:00:00Z",
+   "life_seconds_mode": 900,
+   "life_values": 1,
+   "markets_per_event": 1.0
+  },
+  {
+   "series": "KXWTI15M",
+   "title": "WTI 15-minute",
+   "category": "Commodities",
+   "frequency": "fifteen_min",
+   "fee_type": "quadratic",
+   "fee_multiplier": 1,
+   "settled_markets": 9278,
+   "count_capped": false,
+   "first_close": "2026-07-31T18:15:00Z",
+   "last_close": "2026-12-10T16:00:00Z",
+   "life_seconds_mode": 900,
+   "life_values": 1,
+   "markets_per_event": 1.0
+  },
+  {
+   "series": "KXXRP15M",
+   "title": "XRP 15 min",
+   "category": "Crypto",
+   "frequency": "fifteen_min",
+   "fee_type": "quadratic",
+   "fee_multiplier": 1,
+   "settled_markets": 28546,
+   "count_capped": false,
+   "first_close": "2026-02-11T05:15:00Z",
+   "last_close": "2026-12-10T16:00:00Z",
+   "life_seconds_mode": 900,
+   "life_values": 1,
+   "markets_per_event": 1.0
+  },
+  {
+   "series": "KXZEC15M",
+   "title": "Zcash 15min",
+   "category": "Crypto",
+   "frequency": "fifteen_min",
+   "fee_type": "quadratic",
+   "fee_multiplier": 1,
+   "settled_markets": 15443,
+   "count_capped": false,
+   "first_close": "2026-06-30T17:30:00Z",
+   "last_close": "2026-12-10T16:00:00Z",
+   "life_seconds_mode": 900,
+   "life_values": 1,
+   "markets_per_event": 1.0
+  },
+  {
+   "series": "KX10YRRATEH",
+   "title": "US 10Y Treasury yield hourly",
+   "category": "Financials",
+   "frequency": "hourly",
+   "fee_type": "quadratic",
+   "fee_multiplier": 1,
+   "settled_markets": 14960,
+   "count_capped": false,
+   "first_close": "2026-10-09T15:59:00Z",
+   "last_close": "2026-12-10T14:59:00Z",
+   "life_seconds_mode": 3540,
+   "life_values": 531,
+   "markets_per_event": 27.0
+  },
+  {
+   "series": "KX2YRRATEH",
+   "title": "US 2Y Treasury yield hourly",
+   "category": "Financials",
+   "frequency": "hourly",
+   "fee_type": "quadratic",
+   "fee_multiplier": 1,
+   "settled_markets": 14899,
+   "count_capped": false,
+   "first_close": "2026-10-09T15:59:00Z",
+   "last_close": "2026-12-10T14:59:00Z",
+   "life_seconds_mode": 3540,
+   "life_values": 450,
+   "markets_per_event": 26.94
+  },
+  {
+   "series": "KX30YRRATEH",
+   "title": "US 30Y Treasury yield hourly",
+   "category": "Financials",
+   "frequency": "hourly",
+   "fee_type": "quadratic",
+   "fee_multiplier": 1,
+   "settled_markets": 13567,
+   "count_capped": false,
+   "first_close": "2026-10-09T15:59:00Z",
+   "last_close": "2026-12-10T14:59:00Z",
+   "life_seconds_mode": 3540,
+   "life_values": 469,
+   "markets_per_event": 24.49
+  },
+  {
+   "series": "KX5YRRATEH",
+   "title": "US 5Y Treasury yield hourly",
+   "category": "Financials",
+   "frequency": "hourly",
+   "fee_type": "quadratic",
+   "fee_multiplier": 1,
+   "settled_markets": 15387,
+   "count_capped": false,
+   "first_close": "2026-10-09T15:59:00Z",
+   "last_close": "2026-12-10T14:59:00Z",
+   "life_seconds_mode": 3540,
+   "life_values": 469,
+   "markets_per_event": 27.77
+  },
+  {
+   "series": "KX7YRRATEH",
+   "title": "US 7Y Treasury yield hourly",
+   "category": "Financials",
+   "frequency": "hourly",
+   "fee_type": "quadratic",
+   "fee_multiplier": 1,
+   "settled_markets": 15257,
+   "count_capped": false,
+   "first_close": "2026-10-09T15:59:00Z",
+   "last_close": "2026-12-10T14:59:00Z",
+   "life_seconds_mode": 3540,
+   "life_values": 492,
+   "markets_per_event": 27.54
+  },
+  {
+   "series": "KXBNB",
+   "title": "BNB",
+   "category": "Crypto",
+   "frequency": "hourly",
+   "fee_type": "quadratic",
+   "fee_multiplier": 1,
+   "settled_markets": 80000,
+   "count_capped": true,
+   "first_close": "2026-09-17T18:00:00Z",
+   "last_close": "2026-12-10T15:00:00Z",
+   "life_seconds_mode": 3600,
+   "life_values": 3,
+   "markets_per_event": 73.6
+  },
+  {
+   "series": "KXBNBD",
+   "title": "BNB Directional",
+   "category": "Crypto",
+   "frequency": "hourly",
+   "fee_type": "quadratic",
+   "fee_multiplier": 1,
+   "settled_markets": 80000,
+   "count_capped": true,
+   "first_close": "2026-09-17T19:00:00Z",
+   "last_close": "2026-12-10T16:00:00Z",
+   "life_seconds_mode": 3600,
+   "life_values": 8,
+   "markets_per_event": 73.66
+  },
+  {
+   "series": "KXBTC",
+   "title": "Bitcoin range",
+   "category": "Crypto",
+   "frequency": "hourly",
+   "fee_type": "quadratic",
+   "fee_multiplier": 1,
+   "settled_markets": 80000,
+   "count_capped": true,
+   "first_close": "2026-10-01T16:00:00Z",
+   "last_close": "2026-12-10T16:00:00Z",
+   "life_seconds_mode": 3600,
+   "life_values": 3,
+   "markets_per_event": 183.91
+  },
+  {
+   "series": "KXBTCD",
+   "title": "Bitcoin price Above/below",
+   "category": "Crypto",
+   "frequency": "hourly",
+   "fee_type": "quadratic",
+   "fee_multiplier": 1,
+   "settled_markets": 80000,
+   "count_capped": true,
+   "first_close": "2026-10-01T16:00:00Z",
+   "last_close": "2026-12-10T16:00:00Z",
+   "life_seconds_mode": 3600,
+   "life_values": 10,
+   "markets_per_event": 185.19
+  },
+  {
+   "series": "KXDJI",
+   "title": "DJI Hourly",
+   "category": "Financials",
+   "frequency": "hourly",
+   "fee_type": "quadratic",
+   "fee_multiplier": 1,
+   "settled_markets": 32136,
+   "count_capped": false,
+   "first_close": "2026-07-14T14:00:00Z",
+   "last_close": "2026-12-09T20:59:00Z",
+   "life_seconds_mode": 3600,
+   "life_values": 207,
+   "markets_per_event": 60.98
+  },
+  {
+   "series": "KXDOGE",
+   "title": "Dogecoin range",
+   "category": "Crypto",
+   "frequency": "hourly",
+   "fee_type": "quadratic",
+   "fee_multiplier": 1,
+   "settled_markets": 80000,
+   "count_capped": true,
+   "first_close": "2026-09-08T20:00:00Z",
+   "last_close": "2026-12-10T15:00:00Z",
+   "life_seconds_mode": 3600,
+   "life_values": 3,
+   "markets_per_event": 50.0
+  },
+  {
+   "series": "KXDOGED",
+   "title": "Dogecoin price Above/below",
+   "category": "Crypto",
+   "frequency": "hourly",
+   "fee_type": "quadratic",
+   "fee_multiplier": 1,
+   "settled_markets": 80000,
+   "count_capped": true,
+   "first_close": "2026-09-08T20:00:00Z",
+   "last_close": "2026-12-10T15:00:00Z",
+   "life_seconds_mode": 3600,
+   "life_values": 3,
+   "markets_per_event": 50.0
+  },
+  {
+   "series": "KXETH",
+   "title": "Ethereum range",
+   "category": "Crypto",
+   "frequency": "hourly",
+   "fee_type": "quadratic",
+   "fee_multiplier": 1,
+   "settled_markets": 80000,
+   "count_capped": true,
+   "first_close": "2026-10-05T01:00:00Z",
+   "last_close": "2026-12-10T16:00:00Z",
+   "life_seconds_mode": 3600,
+   "life_values": 2,
+   "markets_per_event": 289.86
+  },
+  {
+   "series": "KXETHD",
+   "title": "Ethereum price Above/below",
+   "category": "Crypto",
+   "frequency": "hourly",
+   "fee_type": "quadratic",
+   "fee_multiplier": 1,
+   "settled_markets": 80000,
+   "count_capped": true,
+   "first_close": "2026-10-05T01:00:00Z",
+   "last_close": "2026-12-10T16:00:00Z",
+   "life_seconds_mode": 3600,
+   "life_values": 2,
+   "markets_per_event": 289.86
+  },
+  {
+   "series": "KXEURUSDH",
+   "title": "EUR/USD over/under",
+   "category": "Financials",
+   "frequency": "hourly",
+   "fee_type": "quadratic",
+   "fee_multiplier": 1,
+   "settled_markets": 40000,
+   "count_capped": true,
+   "first_close": "2025-11-24T15:00:00Z",
+   "last_close": "2026-01-30T19:00:00Z",
+   "life_seconds_mode": 86400,
+   "life_values": 1,
+   "markets_per_event": 100.0
+  },
+  {
+   "series": "KXGOLDH",
+   "title": "Gold Hourly",
+   "category": "Commodities",
+   "frequency": "hourly",
+   "fee_type": "quadratic",
+   "fee_multiplier": 1,
+   "settled_markets": 80000,
+   "count_capped": true,
+   "first_close": "2026-08-12T12:00:00Z",
+   "last_close": "2026-12-10T16:00:00Z",
+   "life_seconds_mode": 7200,
+   "life_values": 53,
+   "markets_per_event": 52.53
+  },
+  {
+   "series": "KXHYPE",
+   "title": "Hype ",
+   "category": "Crypto",
+   "frequency": "hourly",
+   "fee_type": "quadratic",
+   "fee_multiplier": 1,
+   "settled_markets": 80000,
+   "count_capped": true,
+   "first_close": "2026-10-05T01:00:00Z",
+   "last_close": "2026-12-10T16:00:00Z",
+   "life_seconds_mode": 3600,
+   "life_values": 2,
+   "markets_per_event": 289.86
+  },
+  {
+   "series": "KXHYPED",
+   "title": "Hype Directional",
+   "category": "Crypto",
+   "frequency": "hourly",
+   "fee_type": "quadratic",
+   "fee_multiplier": 1,
+   "settled_markets": 80000,
+   "count_capped": true,
+   "first_close": "2026-10-05T01:00:00Z",
+   "last_close": "2026-12-10T16:00:00Z",
+   "life_seconds_mode": 3600,
+   "life_values": 2,
+   "markets_per_event": 289.86
+  },
+  {
+   "series": "KXINXU",
+   "title": "S&P 500 above/below",
+   "category": "Financials",
+   "frequency": "hourly",
+   "fee_type": "quadratic",
+   "fee_multiplier": 1,
+   "settled_markets": 62634,
+   "count_capped": true,
+   "first_close": "2026-06-26T18:00:00Z",
+   "last_close": "2026-12-10T16:00:00Z",
+   "life_seconds_mode": 64800,
+   "life_values": 358,
+   "markets_per_event": 77.61
+  },
+  {
+   "series": "KXNASDAQ100U",
+   "title": "Nasdaq above/below",
+   "category": "Financials",
+   "frequency": "hourly",
+   "fee_type": "quadratic",
+   "fee_multiplier": 1,
+   "settled_markets": 80000,
+   "count_capped": true,
+   "first_close": "2026-09-21T14:00:00Z",
+   "last_close": "2026-12-10T16:00:00Z",
+   "life_seconds_mode": 86400,
+   "life_values": 31,
+   "markets_per_event": 400.0
+  },
+  {
+   "series": "KXNKY",
+   "title": "NKY Hourly",
+   "category": "Financials",
+   "frequency": "hourly",
+   "fee_type": "quadratic",
+   "fee_multiplier": 1,
+   "settled_markets": 18820,
+   "count_capped": false,
+   "first_close": "2026-08-04T01:00:00Z",
+   "last_close": "2026-10-21T06:30:00Z",
+   "life_seconds_mode": 3540,
+   "life_values": 10,
+   "markets_per_event": 60.32
+  },
+  {
+   "series": "KXPALLADIUMH",
+   "title": "Palladium Hourly",
+   "category": "Commodities",
+   "frequency": "hourly",
+   "fee_type": "quadratic",
+   "fee_multiplier": 1,
+   "settled_markets": 80000,
+   "count_capped": true,
+   "first_close": "2026-08-21T10:00:00Z",
+   "last_close": "2026-12-10T16:00:00Z",
+   "life_seconds_mode": 7200,
+   "life_values": 84,
+   "markets_per_event": 67.57
+  },
+  {
+   "series": "KXPLATINUMH",
+   "title": "Platinum Hourly",
+   "category": "Commodities",
+   "frequency": "hourly",
+   "fee_type": "quadratic",
+   "fee_multiplier": 1,
+   "settled_markets": 80000,
+   "count_capped": true,
+   "first_close": "2026-09-01T18:00:00Z",
+   "last_close": "2026-12-10T16:00:00Z",
+   "life_seconds_mode": 7200,
+   "life_values": 99,
+   "markets_per_event": 86.77
+  },
+  {
+   "series": "KXSILVERH",
+   "title": "Silver Hourly",
+   "category": "Commodities",
+   "frequency": "hourly",
+   "fee_type": "quadratic",
+   "fee_multiplier": 1,
+   "settled_markets": 80000,
+   "count_capped": true,
+   "first_close": "2026-08-10T20:00:00Z",
+   "last_close": "2026-12-10T16:00:00Z",
+   "life_seconds_mode": 7200,
+   "life_values": 61,
+   "markets_per_event": 50.51
+  },
+  {
+   "series": "KXSOLD",
+   "title": "SOL Directional",
+   "category": "Crypto",
+   "frequency": "hourly",
+   "fee_type": "quadratic",
+   "fee_multiplier": 1,
+   "settled_markets": 80000,
+   "count_capped": true,
+   "first_close": "2026-10-05T01:00:00Z",
+   "last_close": "2026-12-10T16:00:00Z",
+   "life_seconds_mode": 3600,
+   "life_values": 2,
+   "markets_per_event": 289.86
+  },
+  {
+   "series": "KXSOLE",
+   "title": "SOL Range",
+   "category": "Crypto",
+   "frequency": "hourly",
+   "fee_type": "quadratic",
+   "fee_multiplier": 1,
+   "settled_markets": 80000,
+   "count_capped": true,
+   "first_close": "2026-10-05T01:00:00Z",
+   "last_close": "2026-12-10T16:00:00Z",
+   "life_seconds_mode": 3600,
+   "life_values": 2,
+   "markets_per_event": 289.86
+  },
+  {
+   "series": "KXTEMPAUSH",
+   "title": "Hourly Directional Austin Temperature",
+   "category": "Climate and Weather",
+   "frequency": "hourly",
+   "fee_type": "quadratic",
+   "fee_multiplier": 1,
+   "settled_markets": 15234,
+   "count_capped": false,
+   "first_close": "2026-07-08T22:00:00Z",
+   "last_close": "2026-09-10T14:00:00Z",
+   "life_seconds_mode": 3600,
+   "life_values": 12,
+   "markets_per_event": 10.1
+  },
+  {
+   "series": "KXTEMPCHIH",
+   "title": "Hourly Directional Chicago Temperature",
+   "category": "Climate and Weather",
+   "frequency": "hourly",
+   "fee_type": "quadratic",
+   "fee_multiplier": 1,
+   "settled_markets": 15533,
+   "count_capped": false,
+   "first_close": "2026-04-16T23:00:00Z",
+   "last_close": "2026-09-10T14:00:00Z",
+   "life_seconds_mode": 3600,
+   "life_values": 13,
+   "markets_per_event": 10.17
+  },
+  {
+   "series": "KXTEMPCHIHS",
+   "title": "Hourly Directional Chicago Metro Temperature",
+   "category": "Climate and Weather",
+   "frequency": "hourly",
+   "fee_type": "quadratic",
+   "fee_multiplier": 1,
+   "settled_markets": 21658,
+   "count_capped": false,
+   "first_close": "2026-09-10T15:00:00Z",
+   "last_close": "2026-12-10T15:00:00Z",
+   "life_seconds_mode": 3600,
+   "life_values": 11,
+   "markets_per_event": 10.06
+  },
+  {
+   "series": "KXTEMPDCH",
+   "title": "Hourly Directional DC Temperature",
+   "category": "Climate and Weather",
+   "frequency": "hourly",
+   "fee_type": "quadratic",
+   "fee_multiplier": 1,
+   "settled_markets": 15530,
+   "count_capped": false,
+   "first_close": "2026-04-16T23:00:00Z",
+   "last_close": "2026-09-10T14:00:00Z",
+   "life_seconds_mode": 3600,
+   "life_values": 16,
+   "markets_per_event": 10.18
+  },
+  {
+   "series": "KXTEMPLAXH",
+   "title": "Hourly Directional Los Angeles Temperature",
+   "category": "Climate and Weather",
+   "frequency": "hourly",
+   "fee_type": "quadratic",
+   "fee_multiplier": 1,
+   "settled_markets": 15325,
+   "count_capped": false,
+   "first_close": "2026-07-08T22:00:00Z",
+   "last_close": "2026-09-10T14:00:00Z",
+   "life_seconds_mode": 3600,
+   "life_values": 22,
+   "markets_per_event": 10.11
+  },
+  {
+   "series": "KXTEMPLAXHS",
+   "title": "Hourly Directional Coastal LA Temperature",
+   "category": "Climate and Weather",
+   "frequency": "hourly",
+   "fee_type": "quadratic",
+   "fee_multiplier": 1,
+   "settled_markets": 21707,
+   "count_capped": false,
+   "first_close": "2026-09-10T15:00:00Z",
+   "last_close": "2026-12-10T15:00:00Z",
+   "life_seconds_mode": 3600,
+   "life_values": 14,
+   "markets_per_event": 10.11
+  },
+  {
+   "series": "KXTEMPMIAH",
+   "title": "Hourly Directional Miami Temperature",
+   "category": "Climate and Weather",
+   "frequency": "hourly",
+   "fee_type": "quadratic",
+   "fee_multiplier": 1,
+   "settled_markets": 27889,
+   "count_capped": false,
+   "first_close": "2026-04-16T23:00:00Z",
+   "last_close": "2026-12-10T15:00:00Z",
+   "life_seconds_mode": 3600,
+   "life_values": 6,
+   "markets_per_event": 10.05
+  },
+  {
+   "series": "KXTEMPNYCH",
+   "title": "Hourly Directional NYC Temperature",
+   "category": "Climate and Weather",
+   "frequency": "hourly",
+   "fee_type": "quadratic",
+   "fee_multiplier": 1,
+   "settled_markets": 40000,
+   "count_capped": true,
+   "first_close": "2026-05-19T11:00:00Z",
+   "last_close": "2026-09-10T14:00:00Z",
+   "life_seconds_mode": 3600,
+   "life_values": 9,
+   "markets_per_event": 15.69
+  },
+  {
+   "series": "KXTEMPNYCHS",
+   "title": "Hourly Directional NYC Temperature",
+   "category": "Climate and Weather",
+   "frequency": "hourly",
+   "fee_type": "quadratic",
+   "fee_multiplier": 1,
+   "settled_markets": 21316,
+   "count_capped": false,
+   "first_close": "2026-09-10T15:00:00Z",
+   "last_close": "2026-12-10T15:00:00Z",
+   "life_seconds_mode": 3600,
+   "life_values": 12,
+   "markets_per_event": 10.06
+  },
+  {
+   "series": "KXUSDCNHAH",
+   "title": "USDCNH Hourly",
+   "category": "Financials",
+   "frequency": "hourly",
+   "fee_type": "quadratic",
+   "fee_multiplier": 1,
+   "settled_markets": 3080,
+   "count_capped": false,
+   "first_close": "2026-12-01T01:59:00Z",
+   "last_close": "2026-12-10T14:59:00Z",
+   "life_seconds_mode": 3540,
+   "life_values": 1,
+   "markets_per_event": 20.0
+  },
+  {
+   "series": "KXUSDCZKAH",
+   "title": "USDCZK Hourly",
+   "category": "Financials",
+   "frequency": "hourly",
+   "fee_type": "quadratic",
+   "fee_multiplier": 1,
+   "settled_markets": 3340,
+   "count_capped": false,
+   "first_close": "2026-12-01T01:59:00Z",
+   "last_close": "2026-12-10T14:59:00Z",
+   "life_seconds_mode": 3540,
+   "life_values": 1,
+   "markets_per_event": 20.0
+  },
+  {
+   "series": "KXUSDHKDAH",
+   "title": "USDHKD Hourly",
+   "category": "Financials",
+   "frequency": "hourly",
+   "fee_type": "quadratic",
+   "fee_multiplier": 1,
+   "settled_markets": 3220,
+   "count_capped": false,
+   "first_close": "2026-12-01T01:59:00Z",
+   "last_close": "2026-12-10T14:59:00Z",
+   "life_seconds_mode": 3540,
+   "life_values": 1,
+   "markets_per_event": 20.0
+  },
+  {
+   "series": "KXUSDHUFAH",
+   "title": "USDHUF Hourly",
+   "category": "Financials",
+   "frequency": "hourly",
+   "fee_type": "quadratic",
+   "fee_multiplier": 1,
+   "settled_markets": 3340,
+   "count_capped": false,
+   "first_close": "2026-12-01T01:59:00Z",
+   "last_close": "2026-12-10T14:59:00Z",
+   "life_seconds_mode": 3540,
+   "life_values": 1,
+   "markets_per_event": 20.0
+  },
+  {
+   "series": "KXUSDIDRAH",
+   "title": "USDIDR Hourly",
+   "category": "Financials",
+   "frequency": "hourly",
+   "fee_type": "quadratic",
+   "fee_multiplier": 1,
+   "settled_markets": 3100,
+   "count_capped": false,
+   "first_close": "2026-12-01T01:59:00Z",
+   "last_close": "2026-12-10T14:59:00Z",
+   "life_seconds_mode": 3540,
+   "life_values": 1,
+   "markets_per_event": 20.0
+  },
+  {
+   "series": "KXUSDJPYH",
+   "title": "USD/JPY daily over/under",
+   "category": "Financials",
+   "frequency": "hourly",
+   "fee_type": "quadratic",
+   "fee_multiplier": 1,
+   "settled_markets": 40000,
+   "count_capped": true,
+   "first_close": "2025-11-24T15:00:00Z",
+   "last_close": "2026-01-30T19:00:00Z",
+   "life_seconds_mode": 86400,
+   "life_values": 1,
+   "markets_per_event": 100.0
+  },
+  {
+   "series": "KXUSDKRWAH",
+   "title": "USDKRW Hourly",
+   "category": "Financials",
+   "frequency": "hourly",
+   "fee_type": "quadratic",
+   "fee_multiplier": 1,
+   "settled_markets": 3040,
+   "count_capped": false,
+   "first_close": "2026-12-01T01:59:00Z",
+   "last_close": "2026-12-10T13:59:00Z",
+   "life_seconds_mode": 3540,
+   "life_values": 1,
+   "markets_per_event": 20.0
+  },
+  {
+   "series": "KXUSDMXNAH",
+   "title": "USDMXN Hourly",
+   "category": "Financials",
+   "frequency": "hourly",
+   "fee_type": "quadratic",
+   "fee_multiplier": 1,
+   "settled_markets": 2100,
+   "count_capped": false,
+   "first_close": "2026-11-20T13:59:00Z",
+   "last_close": "2026-12-10T14:59:00Z",
+   "life_seconds_mode": 3540,
+   "life_values": 1,
+   "markets_per_event": 20.0
+  },
+  {
+   "series": "KXUSDMYRAH",
+   "title": "USDMYR Hourly",
+   "category": "Financials",
+   "frequency": "hourly",
+   "fee_type": "quadratic",
+   "fee_multiplier": 1,
+   "settled_markets": 3220,
+   "count_capped": false,
+   "first_close": "2026-12-01T01:59:00Z",
+   "last_close": "2026-12-10T14:59:00Z",
+   "life_seconds_mode": 3540,
+   "life_values": 1,
+   "markets_per_event": 20.0
+  },
+  {
+   "series": "KXUSDPHPAH",
+   "title": "USDPHP Hourly",
+   "category": "Financials",
+   "frequency": "hourly",
+   "fee_type": "quadratic",
+   "fee_multiplier": 1,
+   "settled_markets": 3080,
+   "count_capped": false,
+   "first_close": "2026-12-01T01:59:00Z",
+   "last_close": "2026-12-10T14:59:00Z",
+   "life_seconds_mode": 3540,
+   "life_values": 1,
+   "markets_per_event": 20.0
+  },
+  {
+   "series": "KXUSDPLNAH",
+   "title": "USDPLN Hourly",
+   "category": "Financials",
+   "frequency": "hourly",
+   "fee_type": "quadratic",
+   "fee_multiplier": 1,
+   "settled_markets": 3340,
+   "count_capped": false,
+   "first_close": "2026-12-01T01:59:00Z",
+   "last_close": "2026-12-10T14:59:00Z",
+   "life_seconds_mode": 3540,
+   "life_values": 1,
+   "markets_per_event": 20.0
+  },
+  {
+   "series": "KXUSDSGDAH",
+   "title": "USDSGD Hourly",
+   "category": "Financials",
+   "frequency": "hourly",
+   "fee_type": "quadratic",
+   "fee_multiplier": 1,
+   "settled_markets": 3220,
+   "count_capped": false,
+   "first_close": "2026-12-01T01:59:00Z",
+   "last_close": "2026-12-10T14:59:00Z",
+   "life_seconds_mode": 3540,
+   "life_values": 1,
+   "markets_per_event": 20.0
+  },
+  {
+   "series": "KXUSDTHBAH",
+   "title": "USDTHB Hourly",
+   "category": "Financials",
+   "frequency": "hourly",
+   "fee_type": "quadratic",
+   "fee_multiplier": 1,
+   "settled_markets": 3240,
+   "count_capped": false,
+   "first_close": "2026-12-01T01:59:00Z",
+   "last_close": "2026-12-10T14:59:00Z",
+   "life_seconds_mode": 3540,
+   "life_values": 1,
+   "markets_per_event": 20.0
+  },
+  {
+   "series": "KXUSDTRYAH",
+   "title": "USDTRY Hourly",
+   "category": "Financials",
+   "frequency": "hourly",
+   "fee_type": "quadratic",
+   "fee_multiplier": 1,
+   "settled_markets": 3180,
+   "count_capped": false,
+   "first_close": "2026-12-01T01:59:00Z",
+   "last_close": "2026-12-10T14:59:00Z",
+   "life_seconds_mode": 3540,
+   "life_values": 1,
+   "markets_per_event": 20.0
+  },
+  {
+   "series": "KXUSDTWDAH",
+   "title": "USDTWD Hourly",
+   "category": "Financials",
+   "frequency": "hourly",
+   "fee_type": "quadratic",
+   "fee_multiplier": 1,
+   "settled_markets": 3080,
+   "count_capped": false,
+   "first_close": "2026-12-01T01:59:00Z",
+   "last_close": "2026-12-10T14:59:00Z",
+   "life_seconds_mode": 3540,
+   "life_values": 1,
+   "markets_per_event": 20.0
+  },
+  {
+   "series": "KXUSDZARAH",
+   "title": "USDZAR Hourly",
+   "category": "Financials",
+   "frequency": "hourly",
+   "fee_type": "quadratic",
+   "fee_multiplier": 1,
+   "settled_markets": 3200,
+   "count_capped": false,
+   "first_close": "2026-12-01T01:59:00Z",
+   "last_close": "2026-12-10T14:59:00Z",
+   "life_seconds_mode": 3540,
+   "life_values": 1,
+   "markets_per_event": 20.0
+  },
+  {
+   "series": "KXWTIH",
+   "title": "WTI Hourly",
+   "category": "Commodities",
+   "frequency": "hourly",
+   "fee_type": "quadratic",
+   "fee_multiplier": 1,
+   "settled_markets": 80000,
+   "count_capped": true,
+   "first_close": "2026-08-13T01:00:00Z",
+   "last_close": "2026-12-10T16:00:00Z",
+   "life_seconds_mode": 7200,
+   "life_values": 56,
+   "markets_per_event": 50.28
+  },
+  {
+   "series": "KXXRP",
+   "title": "XRP Range",
+   "category": "Crypto",
+   "frequency": "hourly",
+   "fee_type": "quadratic",
+   "fee_multiplier": 1,
+   "settled_markets": 80000,
+   "count_capped": true,
+   "first_close": "2026-09-17T18:00:00Z",
+   "last_close": "2026-12-10T15:00:00Z",
+   "life_seconds_mode": 3600,
+   "life_values": 3,
+   "markets_per_event": 73.33
+  },
+  {
+   "series": "KXXRPD",
+   "title": "XRP Price above/below",
+   "category": "Crypto",
+   "frequency": "hourly",
+   "fee_type": "quadratic",
+   "fee_multiplier": 1,
+   "settled_markets": 80000,
+   "count_capped": true,
+   "first_close": "2026-09-17T19:00:00Z",
+   "last_close": "2026-12-10T15:00:00Z",
+   "life_seconds_mode": 3600,
+   "life_values": 10,
+   "markets_per_event": 73.39
+  }
+ ],
+ "series": {
+  "KXETH15M": {
+   "markets": 10000,
+   "first_close": "2026-08-27T04:15:00Z",
+   "last_close": "2026-12-10T16:00:00Z",
+   "exclusions": {},
+   "all": {
+    "trades": 5381,
+    "days": 106,
+    "hit_rate": 0.950566809143282,
+    "mean_price": 0.9456205166325962,
+    "mean_fee": 0.003483134097751348,
+    "mean_gross": 0.004946292510685753,
+    "mean_net": 0.0014631584129344058,
+    "net_95ci_day_bootstrap": [
+     -0.0045617457393577225,
+     0.007140408651997049
+    ],
+    "maker_sensitivity_mean_gross_at_mid": 0.006836275785170042
+   },
+   "halves": {
+    "split_at_close": "2026-10-18T22:15:00Z",
+    "first": {
+     "trades": 2733,
+     "days": 53,
+     "hit_rate": 0.9476765459202342,
+     "mean_price": 0.9442528357116722,
+     "mean_fee": 0.0035757545737285044,
+     "mean_gross": 0.0034237102085620274,
+     "mean_net": -0.00015204436516647634,
+     "net_95ci_day_bootstrap": [
+      -0.008300665618594428,
+      0.008519163487179494
+     ],
+     "maker_sensitivity_mean_gross_at_mid": 0.005439443834613977
+    },
+    "second": {
+     "trades": 2648,
+     "days": 54,
+     "hit_rate": 0.9535498489425982,
+     "mean_price": 0.9470320996978852,
+     "mean_fee": 0.0033875405324773422,
+     "mean_gross": 0.006517749244712998,
+     "mean_net": 0.003130208712235656,
+     "net_95ci_day_bootstrap": [
+      -0.005887367535399917,
+      0.011783117294596602
+     ],
+     "maker_sensitivity_mean_gross_at_mid": 0.008277945619335344
+    }
+   },
+   "yes_longshot_buy_no": {
+    "trades": 2706,
+    "days": 106,
+    "hit_rate": 0.950480413895048,
+    "mean_price": 0.9451533628972654,
+    "mean_fee": 0.0035137990798226174,
+    "mean_gross": 0.005327050997782713,
+    "mean_net": 0.0018132519179600965,
+    "net_95ci_day_bootstrap": [
+     -0.005973833674502704,
+     0.00960305308670521
+    ],
+    "maker_sensitivity_mean_gross_at_mid": 0.00723300073909829
+   },
+   "no_longshot_buy_yes": {
+    "trades": 2675,
+    "days": 106,
+    "hit_rate": 0.9506542056074766,
+    "mean_price": 0.9460930841121495,
+    "mean_fee": 0.0034521137457943934,
+    "mean_gross": 0.004561121495327109,
+    "mean_net": 0.0011090077495327165,
+    "net_95ci_day_bootstrap": [
+     -0.0076025231602209874,
+     0.00916653382589613
+    ],
+    "maker_sensitivity_mean_gross_at_mid": 0.006434953271028044
+   },
+   "passed": false,
+   "net_by_month": {
+    "2026-08": -0.0114,
+    "2026-09": -0.0017,
+    "2026-10": 0.0017,
+    "2026-11": 0.0002,
+    "2026-12": 0.0213
+   },
+   "net_by_price_2c_bin": {
+    "86": [
+     396,
+     0.0104
+    ],
+    "88": [
+     445,
+     -0.0157
+    ],
+    "90": [
+     668,
+     0.0061
+    ],
+    "92": [
+     583,
+     0.0074
+    ],
+    "94": [
+     758,
+     0.0046
+    ],
+    "96": [
+     1028,
+     -0.0035
+    ],
+    "98": [
+     1503,
+     0.0017
+    ]
+   }
+  },
+  "KXSOL15M": {
+   "markets": 10000,
+   "first_close": "2026-08-27T04:15:00Z",
+   "last_close": "2026-12-10T16:00:00Z",
+   "exclusions": {},
+   "all": {
+    "trades": 5463,
+    "days": 106,
+    "hit_rate": 0.9474647629507597,
+    "mean_price": 0.9469650375251693,
+    "mean_fee": 0.003400778901702362,
+    "mean_gross": 0.0004997254255903415,
+    "mean_net": -0.00290105347611202,
+    "net_95ci_day_bootstrap": [
+     -0.00846495295157429,
+     0.0026178914283067865
+    ],
+    "maker_sensitivity_mean_gross_at_mid": 0.0028550247116968684
+   },
+   "halves": {
+    "split_at_close": "2026-10-18T22:15:00Z",
+    "first": {
+     "trades": 2784,
+     "days": 53,
+     "hit_rate": 0.9486350574712644,
+     "mean_price": 0.9460280172413794,
+     "mean_fee": 0.003463167931034484,
+     "mean_gross": 0.002607040229885065,
+     "mean_net": -0.0008561277011494179,
+     "net_95ci_day_bootstrap": [
+      -0.008010204855045864,
+      0.00614922254188949
+     ],
+     "maker_sensitivity_mean_gross_at_mid": 0.005270653735632184
+    },
+    "second": {
+     "trades": 2679,
+     "days": 54,
+     "hit_rate": 0.9462486002239642,
+     "mean_price": 0.9479387831280328,
+     "mean_fee": 0.0033359446136618145,
+     "mean_gross": -0.0016901829040686768,
+     "mean_net": -0.005026127517730491,
+     "net_95ci_day_bootstrap": [
+      -0.013765507324981573,
+      0.0033832624248120364
+     ],
+     "maker_sensitivity_mean_gross_at_mid": 0.00034471817842478237
+    }
+   },
+   "yes_longshot_buy_no": {
+    "trades": 2746,
+    "days": 106,
+    "hit_rate": 0.9428259286234523,
+    "mean_price": 0.9460142024763293,
+    "mean_fee": 0.0034602758157319747,
+    "mean_gross": -0.003188273852876905,
+    "mean_net": -0.0066485496686088785,
+    "net_95ci_day_bootstrap": [
+     -0.015004712572905126,
+     0.00148169067889909
+    ],
+    "maker_sensitivity_mean_gross_at_mid": -0.000869810633648954
+   },
+   "no_longshot_buy_yes": {
+    "trades": 2717,
+    "days": 106,
+    "hit_rate": 0.9521531100478469,
+    "mean_price": 0.9479260213470739,
+    "mean_fee": 0.003340646945160104,
+    "mean_gross": 0.0042270887007729175,
+    "mean_net": 0.0008864417556128145,
+    "net_95ci_day_bootstrap": [
+     -0.007031066691339742,
+     0.008457565352528614
+    ],
+    "maker_sensitivity_mean_gross_at_mid": 0.00661961722488039
+   },
+   "passed": false,
+   "net_by_month": {
+    "2026-08": -0.0038,
+    "2026-09": 0.0003,
+    "2026-10": -0.0021,
+    "2026-11": -0.0043,
+    "2026-12": -0.0116
+   },
+   "net_by_price_2c_bin": {
+    "86": [
+     375,
+     0.0117
+    ],
+    "88": [
+     414,
+     -0.0228
+    ],
+    "90": [
+     678,
+     -0.0263
+    ],
+    "92": [
+     635,
+     -0.0052
+    ],
+    "94": [
+     714,
+     0.0034
+    ],
+    "96": [
+     1034,
+     0.0036
+    ],
+    "98": [
+     1613,
+     0.0026
+    ]
+   }
+  },
+  "KXXRP15M": {
+   "markets": 10000,
+   "first_close": "2026-08-27T04:15:00Z",
+   "last_close": "2026-12-10T16:00:00Z",
+   "exclusions": {},
+   "all": {
+    "trades": 5472,
+    "days": 106,
+    "hit_rate": 0.9504751461988304,
+    "mean_price": 0.9452309941520468,
+    "mean_fee": 0.00351161119883041,
+    "mean_gross": 0.005244152046783633,
+    "mean_net": 0.001732540847953223,
+    "net_95ci_day_bootstrap": [
+     -0.004679020351164477,
+     0.00775393402491875
+    ],
+    "maker_sensitivity_mean_gross_at_mid": 0.007641081871345029
+   },
+   "halves": {
+    "split_at_close": "2026-10-18T22:15:00Z",
+    "first": {
+     "trades": 2746,
+     "days": 53,
+     "hit_rate": 0.9526584122359796,
+     "mean_price": 0.9425440640932266,
+     "mean_fee": 0.003686730072833213,
+     "mean_gross": 0.010114348142753103,
+     "mean_net": 0.0064276180699198915,
+     "net_95ci_day_bootstrap": [
+      -0.0025991589417404064,
+      0.014728477241503985
+     ],
+     "maker_sensitivity_mean_gross_at_mid": 0.012768754552075748
+    },
+    "second": {
+     "trades": 2726,
+     "days": 54,
+     "hit_rate": 0.9482758620689655,
+     "mean_price": 0.9479376375641966,
+     "mean_fee": 0.0033352075201760825,
+     "mean_gross": 0.0003382245047688979,
+     "mean_net": -0.0029969830154071846,
+     "net_95ci_day_bootstrap": [
+      -0.01317596378793555,
+      0.006330226635338352
+     ],
+     "maker_sensitivity_mean_gross_at_mid": 0.0024757887013939816
+    }
+   },
+   "yes_longshot_buy_no": {
+    "trades": 2710,
+    "days": 106,
+    "hit_rate": 0.9487084870848709,
+    "mean_price": 0.9445734317343173,
+    "mean_fee": 0.003556130391143912,
+    "mean_gross": 0.004135055350553513,
+    "mean_net": 0.0005789249594096012,
+    "net_95ci_day_bootstrap": [
+     -0.008403750208409501,
+     0.008685672529455088
+    ],
+    "maker_sensitivity_mean_gross_at_mid": 0.006555166051660508
+   },
+   "no_longshot_buy_yes": {
+    "trades": 2762,
+    "days": 106,
+    "hit_rate": 0.9522085445329471,
+    "mean_price": 0.9458761766835625,
+    "mean_fee": 0.003467930166545982,
+    "mean_gross": 0.00633236784938451,
+    "mean_net": 0.002864437682838529,
+    "net_95ci_day_bootstrap": [
+     -0.005739605369692527,
+     0.010207873704496792
+    ],
+    "maker_sensitivity_mean_gross_at_mid": 0.008706553222302687
+   },
+   "passed": false,
+   "net_by_month": {
+    "2026-08": 0.0075,
+    "2026-09": 0.0079,
+    "2026-10": 0.0036,
+    "2026-11": -0.0063,
+    "2026-12": -0.0008
+   },
+   "net_by_price_2c_bin": {
+    "86": [
+     381,
+     -0.023
+    ],
+    "88": [
+     431,
+     0.0056
+    ],
+    "90": [
+     728,
+     -0.0135
+    ],
+    "92": [
+     636,
+     -0.0005
+    ],
+    "94": [
+     752,
+     0.0121
+    ],
+    "96": [
+     1108,
+     0.0105
+    ],
+    "98": [
+     1436,
+     0.0037
+    ]
+   }
+  },
+  "KXDOGE15M": {
+   "markets": 10000,
+   "first_close": "2026-08-27T04:15:00Z",
+   "last_close": "2026-12-10T16:00:00Z",
+   "exclusions": {
+    "one_sided_or_crossed": 1
+   },
+   "all": {
+    "trades": 5401,
+    "days": 106,
+    "hit_rate": 0.9542677281984817,
+    "mean_price": 0.9482795778559526,
+    "mean_fee": 0.003324219048324385,
+    "mean_gross": 0.005988150342529169,
+    "mean_net": 0.0026639312942047834,
+    "net_95ci_day_bootstrap": [
+     -0.0027724067672094677,
+     0.00822165771106596
+    ],
+    "maker_sensitivity_mean_gross_at_mid": 0.008953619700055544
+   },
+   "halves": {
+    "split_at_close": "2026-10-18T22:15:00Z",
+    "first": {
+     "trades": 2777,
+     "days": 53,
+     "hit_rate": 0.958588404753331,
+     "mean_price": 0.9478790061217139,
+     "mean_fee": 0.0033563673100468145,
+     "mean_gross": 0.010709398631616861,
+     "mean_net": 0.007353031321570048,
+     "net_95ci_day_bootstrap": [
+      0.0009423583468038286,
+      0.014199254925269385
+     ],
+     "maker_sensitivity_mean_gross_at_mid": 0.01418185091825711
+    },
+    "second": {
+     "trades": 2624,
+     "days": 54,
+     "hit_rate": 0.9496951219512195,
+     "mean_price": 0.948703506097561,
+     "mean_fee": 0.003290196288109757,
+     "mean_gross": 0.0009916158536585429,
+     "mean_net": -0.002298580434451214,
+     "net_95ci_day_bootstrap": [
+      -0.012547434201869155,
+      0.006660771635744042
+     ],
+     "maker_sensitivity_mean_gross_at_mid": 0.0034205411585365836
+    }
+   },
+   "yes_longshot_buy_no": {
+    "trades": 2686,
+    "days": 106,
+    "hit_rate": 0.953090096798213,
+    "mean_price": 0.948252792256143,
+    "mean_fee": 0.0033296523938942672,
+    "mean_gross": 0.004837304542070001,
+    "mean_net": 0.0015076521481757338,
+    "net_95ci_day_bootstrap": [
+     -0.007247232130898014,
+     0.009739522119985286
+    ],
+    "maker_sensitivity_mean_gross_at_mid": 0.007785554728220394
+   },
+   "no_longshot_buy_yes": {
+    "trades": 2715,
+    "days": 106,
+    "hit_rate": 0.9554327808471454,
+    "mean_price": 0.9483060773480663,
+    "mean_fee": 0.0033188437384898714,
+    "mean_gross": 0.007126703499079196,
+    "mean_net": 0.003807859760589324,
+    "net_95ci_day_bootstrap": [
+     -0.004110348384328353,
+     0.01135274824395771
+    ],
+    "maker_sensitivity_mean_gross_at_mid": 0.010109208103130762
+   },
+   "passed": false,
+   "net_by_month": {
+    "2026-08": 0.0022,
+    "2026-09": 0.0108,
+    "2026-10": 0.0034,
+    "2026-11": -0.0007,
+    "2026-12": -0.0167
+   },
+   "net_by_price_2c_bin": {
+    "86": [
+     323,
+     0.0054
+    ],
+    "88": [
+     396,
+     0.0068
+    ],
+    "90": [
+     668,
+     -0.0125
+    ],
+    "92": [
+     603,
+     -0.0121
+    ],
+    "94": [
+     736,
+     0.0142
+    ],
+    "96": [
+     1029,
+     0.0062
+    ],
+    "98": [
+     1646,
+     0.0054
+    ]
+   }
+  },
+  "KXGOLD15M": {
+   "markets": 8933,
+   "first_close": "2026-07-31T18:15:00Z",
+   "last_close": "2026-12-10T16:00:00Z",
+   "exclusions": {
+    "no_candle_at_minute": 231,
+    "one_sided_or_crossed": 7,
+    "decision_not_on_minute": 1
+   },
+   "all": {
+    "trades": 4291,
+    "days": 117,
+    "hit_rate": 0.9508273129806571,
+    "mean_price": 0.9412999300862269,
+    "mean_fee": 0.0037592880261011433,
+    "mean_gross": 0.009527382894430211,
+    "mean_net": 0.005768094868329068,
+    "net_95ci_day_bootstrap": [
+     9.456100000000782e-05,
+     0.011239816396539957
+    ],
+    "maker_sensitivity_mean_gross_at_mid": 0.012698205546492659
+   },
+   "halves": {
+    "split_at_close": "2026-10-01T11:15:00Z",
+    "first": {
+     "trades": 2032,
+     "days": 59,
+     "hit_rate": 0.9498031496062992,
+     "mean_price": 0.9380546259842519,
+     "mean_fee": 0.0039641626624015765,
+     "mean_gross": 0.01174852362204725,
+     "mean_net": 0.007784360959645677,
+     "net_95ci_day_bootstrap": [
+      -0.00048773760020821697,
+      0.015857502972316667
+     ],
+     "maker_sensitivity_mean_gross_at_mid": 0.016544537401574806
+    },
+    "second": {
+     "trades": 2259,
+     "days": 59,
+     "hit_rate": 0.9517485613103143,
+     "mean_price": 0.9442191235059761,
+     "mean_fee": 0.003575000615316512,
+     "mean_gross": 0.007529437804338209,
+     "mean_net": 0.0039544371890216975,
+     "net_95ci_day_bootstrap": [
+      -0.00379188283679283,
+      0.011488857745638206
+     ],
+     "maker_sensitivity_mean_gross_at_mid": 0.009238379814077022
+    }
+   },
+   "yes_longshot_buy_no": {
+    "trades": 2191,
+    "days": 115,
+    "hit_rate": 0.9497946143313556,
+    "mean_price": 0.9391793701506163,
+    "mean_fee": 0.003894539744408947,
+    "mean_gross": 0.010615244180739397,
+    "mean_net": 0.006720704436330451,
+    "net_95ci_day_bootstrap": [
+     -0.0011759483214919988,
+     0.014495013683527895
+    ],
+    "maker_sensitivity_mean_gross_at_mid": 0.013535828388863526
+   },
+   "no_longshot_buy_yes": {
+    "trades": 2100,
+    "days": 116,
+    "hit_rate": 0.9519047619047619,
+    "mean_price": 0.943512380952381,
+    "mean_fee": 0.003618175400000001,
+    "mean_gross": 0.008392380952380958,
+    "mean_net": 0.004774205552380959,
+    "net_95ci_day_bootstrap": [
+     -0.0023337857066902906,
+     0.012277704293732468
+    ],
+    "maker_sensitivity_mean_gross_at_mid": 0.011824285714285721
+   },
+   "passed": false,
+   "net_by_month": {
+    "2026-07": 0.0654,
+    "2026-08": 0.0109,
+    "2026-09": 0.0055,
+    "2026-10": 0.0095,
+    "2026-11": 0.0043,
+    "2026-12": -0.0134
+   },
+   "net_by_price_2c_bin": {
+    "86": [
+     327,
+     0.0285
+    ],
+    "88": [
+     346,
+     0.0039
+    ],
+    "90": [
+     630,
+     -0.0004
+    ],
+    "92": [
+     547,
+     0.004
+    ],
+    "94": [
+     662,
+     0.008
+    ],
+    "96": [
+     851,
+     0.0004
+    ],
+    "98": [
+     928,
+     0.007
+    ]
+   }
+  },
+  "KXWTI15M": {
+   "markets": 9278,
+   "first_close": "2026-07-31T18:15:00Z",
+   "last_close": "2026-12-10T16:00:00Z",
+   "exclusions": {
+    "no_candle_at_minute": 79,
+    "one_sided_or_crossed": 11
+   },
+   "all": {
+    "trades": 4192,
+    "days": 129,
+    "hit_rate": 0.9434637404580153,
+    "mean_price": 0.9387185114503818,
+    "mean_fee": 0.003916934427480917,
+    "mean_gross": 0.004745229007633595,
+    "mean_net": 0.0008282945801526792,
+    "net_95ci_day_bootstrap": [
+     -0.005162877381008754,
+     0.006851056669728991
+    ],
+    "maker_sensitivity_mean_gross_at_mid": 0.008751312022900767
+   },
+   "halves": {
+    "split_at_close": "2026-10-06T16:15:00Z",
+    "first": {
+     "trades": 2104,
+     "days": 64,
+     "hit_rate": 0.9434410646387833,
+     "mean_price": 0.940694391634981,
+     "mean_fee": 0.0038020217538022824,
+     "mean_gross": 0.00274667300380229,
+     "mean_net": -0.0010553487499999916,
+     "net_95ci_day_bootstrap": [
+      -0.010729551413683725,
+      0.007923734311531849
+     ],
+     "maker_sensitivity_mean_gross_at_mid": 0.008243821292775668
+    },
+    "second": {
+     "trades": 2088,
+     "days": 66,
+     "hit_rate": 0.9434865900383141,
+     "mean_price": 0.9367274904214559,
+     "mean_fee": 0.004032727658045978,
+     "mean_gross": 0.0067590996168582435,
+     "mean_net": 0.002726371958812267,
+     "net_95ci_day_bootstrap": [
+      -0.004862704563530545,
+      0.010451295443288764
+     ],
+     "maker_sensitivity_mean_gross_at_mid": 0.00926269157088123
+    }
+   },
+   "yes_longshot_buy_no": {
+    "trades": 2017,
+    "days": 128,
+    "hit_rate": 0.9439762022806147,
+    "mean_price": 0.93767922657412,
+    "mean_fee": 0.003983790337134359,
+    "mean_gross": 0.0062969757064948026,
+    "mean_net": 0.0023131853693604447,
+    "net_95ci_day_bootstrap": [
+     -0.0066319089400921575,
+     0.011242360843431904
+    ],
+    "maker_sensitivity_mean_gross_at_mid": 0.010254586018839856
+   },
+   "no_longshot_buy_yes": {
+    "trades": 2175,
+    "days": 124,
+    "hit_rate": 0.9429885057471264,
+    "mean_price": 0.9396822988505747,
+    "mean_fee": 0.0038549351770114947,
+    "mean_gross": 0.0033062068965517303,
+    "mean_net": -0.0005487282804597639,
+    "net_95ci_day_bootstrap": [
+     -0.008998949340262082,
+     0.007474217769053123
+    ],
+    "maker_sensitivity_mean_gross_at_mid": 0.007357241379310353
+   },
+   "passed": false,
+   "net_by_month": {
+    "2026-08": -0.001,
+    "2026-09": 0.0011,
+    "2026-10": -0.0062,
+    "2026-11": 0.0031,
+    "2026-12": 0.0188
+   },
+   "net_by_price_2c_bin": {
+    "86": [
+     359,
+     -0.0179
+    ],
+    "88": [
+     406,
+     -0.0083
+    ],
+    "90": [
+     578,
+     -0.0035
+    ],
+    "92": [
+     548,
+     0.0026
+    ],
+    "94": [
+     632,
+     0.0001
+    ],
+    "96": [
+     873,
+     0.0135
+    ],
+    "98": [
+     796,
+     0.0024
+    ]
+   }
+  },
+  "KXEURUSD15M": {
+   "markets": 5240,
+   "first_close": "2026-09-23T22:30:00Z",
+   "last_close": "2026-12-10T16:00:00Z",
+   "exclusions": {
+    "no_candle_at_minute": 11,
+    "one_sided_or_crossed": 177
+   },
+   "all": {
+    "trades": 2461,
+    "days": 66,
+    "hit_rate": 0.9366111336854936,
+    "mean_price": 0.9483624542868753,
+    "mean_fee": 0.0033245761885412448,
+    "mean_gross": -0.011751320601381541,
+    "mean_net": -0.015075896789922784,
+    "net_95ci_day_bootstrap": [
+     -0.023287232085987253,
+     -0.007071017944535063
+    ],
+    "maker_sensitivity_mean_gross_at_mid": -0.000707029662738714
+   },
+   "halves": {
+    "split_at_close": "2026-11-02T20:00:00Z",
+    "first": {
+     "trades": 1240,
+     "days": 33,
+     "hit_rate": 0.9443548387096774,
+     "mean_price": 0.9504999999999999,
+     "mean_fee": 0.00319372741935484,
+     "mean_gross": -0.006145161290322569,
+     "mean_net": -0.009338888709677409,
+     "net_95ci_day_bootstrap": [
+      -0.019115457382039562,
+      -0.00030703039750583475
+     ],
+     "maker_sensitivity_mean_gross_at_mid": 0.006447580645161301
+    },
+    "second": {
+     "trades": 1221,
+     "days": 34,
+     "hit_rate": 0.9287469287469288,
+     "mean_price": 0.9461916461916462,
+     "mean_fee": 0.0034574610974610984,
+     "mean_gross": -0.017444717444717435,
+     "mean_net": -0.02090217854217853,
+     "net_95ci_day_bootstrap": [
+      -0.0337817502183406,
+      -0.008622948173321994
+     ],
+     "maker_sensitivity_mean_gross_at_mid": -0.007972972972972963
+    }
+   },
+   "yes_longshot_buy_no": {
+    "trades": 1274,
+    "days": 64,
+    "hit_rate": 0.9285714285714286,
+    "mean_price": 0.9502904238618525,
+    "mean_fee": 0.0032124450549450563,
+    "mean_gross": -0.021718995290423846,
+    "mean_net": -0.024931440345368906,
+    "net_95ci_day_bootstrap": [
+     -0.03860285934065932,
+     -0.012358234848484835
+    ],
+    "maker_sensitivity_mean_gross_at_mid": -0.010800627943485075
+   },
+   "no_longshot_buy_yes": {
+    "trades": 1187,
+    "days": 65,
+    "hit_rate": 0.945240101095198,
+    "mean_price": 0.9462931760741364,
+    "mean_fee": 0.0034449258635214836,
+    "mean_gross": -0.0010530749789384925,
+    "mean_net": -0.004498000842459976,
+    "net_95ci_day_bootstrap": [
+     -0.01582514420803782,
+     0.005981779527559061
+    ],
+    "maker_sensitivity_mean_gross_at_mid": 0.01012636899747263
+   },
+   "passed": false,
+   "net_by_month": {
+    "2026-09": -0.0105,
+    "2026-10": -0.007,
+    "2026-11": -0.0244,
+    "2026-12": -0.0155
+   },
+   "net_by_price_2c_bin": {
+    "86": [
+     119,
+     -0.0095
+    ],
+    "88": [
+     203,
+     -0.0844
+    ],
+    "90": [
+     246,
+     -0.061
+    ],
+    "92": [
+     252,
+     -0.0164
+    ],
+    "94": [
+     321,
+     -0.002
+    ],
+    "96": [
+     463,
+     0.0061
+    ],
+    "98": [
+     857,
+     -0.0022
+    ]
+   }
+  }
+ },
+ "reference_KXBTC15M_round2": {
+  "markets": 25261,
+  "first_close": "2025-12-10T22:00:00Z",
+  "last_close": "2026-09-07T23:45:00Z",
+  "exclusions": {
+   "candles_missing": 18,
+   "no_candle_at_minute": 141,
+   "one_sided_or_crossed": 67
+  },
+  "all": {
+   "trades": 3908,
+   "days": 271,
+   "hit_rate": 0.9234902763561924,
+   "mean_price": 0.9068149948822928,
+   "mean_fee": 0.005839075811156602,
+   "mean_gross": 0.01667528147389969,
+   "mean_net": 0.01083620566274309,
+   "net_95ci_day_bootstrap": [
+    0.002834547498675144,
+    0.019151555013000518
+   ],
+   "maker_sensitivity_mean_gross_at_mid": 0.023233879222108494
+  },
+  "halves": {
+   "split_at_close": "2026-04-27T10:00:00Z",
+   "first": {
+    "trades": 1938,
+    "days": 138,
+    "hit_rate": 0.9251805985552115,
+    "mean_price": 0.9114112487100103,
+    "mean_fee": 0.005568962368421053,
+    "mean_gross": 0.013769349845201237,
+    "mean_net": 0.008200387476780186,
+    "net_95ci_day_bootstrap": [
+     -0.0036533800304413993,
+     0.019440963703506908
+    ],
+    "maker_sensitivity_mean_gross_at_mid": 0.023375386996904023
+   },
+   "second": {
+    "trades": 1970,
+    "days": 134,
+    "hit_rate": 0.9218274111675127,
+    "mean_price": 0.9022934010152285,
+    "mean_fee": 0.006104801624365482,
+    "mean_gross": 0.019534010152284256,
+    "mean_net": 0.013429208527918776,
+    "net_95ci_day_bootstrap": [
+     0.0024867962968832488,
+     0.023985778217171714
+    ],
+    "maker_sensitivity_mean_gross_at_mid": 0.02309467005076142
+   }
+  },
+  "yes_longshot_buy_no": {
+   "trades": 1878,
+   "days": 268,
+   "hit_rate": 0.9286474973375932,
+   "mean_price": 0.9069105431309905,
+   "mean_fee": 0.005833974739084133,
+   "mean_gross": 0.021736954206602765,
+   "mean_net": 0.015902979467518636,
+   "net_95ci_day_bootstrap": [
+    0.004595844800646552,
+    0.02735612446187128
+   ],
+   "maker_sensitivity_mean_gross_at_mid": 0.028279818956336526
+  },
+  "no_longshot_buy_yes": {
+   "trades": 2030,
+   "days": 270,
+   "hit_rate": 0.9187192118226601,
+   "mean_price": 0.9067266009852216,
+   "mean_fee": 0.005843794931034483,
+   "mean_gross": 0.011992610837438418,
+   "mean_net": 0.006148815906403938,
+   "net_95ci_day_bootstrap": [
+    -0.00522229328674699,
+    0.01743327852376137
+   ],
+   "maker_sensitivity_mean_gross_at_mid": 0.018565763546798026
+  },
+  "passed": false,
+  "net_by_month": {
+   "2025-12": -0.011,
+   "2026-01": 0.0116,
+   "2026-02": 0.0123,
+   "2026-03": 0.0036,
+   "2026-04": 0.022,
+   "2026-05": -0.0057,
+   "2026-06": -0.001,
+   "2026-07": 0.0325,
+   "2026-08": 0.0208,
+   "2026-09": 0.0286
+  },
+  "net_by_price_2c_bin": {
+   "86": [
+    779,
+    0.0202
+   ],
+   "88": [
+    810,
+    0.0067
+   ],
+   "90": [
+    933,
+    0.0116
+   ],
+   "92": [
+    621,
+    0.015
+   ],
+   "94": [
+    426,
+    0.0022
+   ],
+   "96": [
+    247,
+    -0.0007
+   ],
+   "98": [
+    92,
+    0.0037
+   ]
+  }
+ },
+ "pooled_secondary": {
+  "all": {
+   "trades": 32661,
+   "days": 130,
+   "hit_rate": 0.9487155935213252,
+   "mean_price": 0.9449729646979578,
+   "mean_fee": 0.003527862567588256,
+   "mean_gross": 0.003742628823367326,
+   "mean_net": 0.00021476625577907088,
+   "net_95ci_day_bootstrap": [
+    -0.0028256122296044426,
+    0.003108427535198171
+   ],
+   "maker_sensitivity_mean_gross_at_mid": 0.007102874988518417
+  },
+  "yes_longshot_buy_no": {
+   "trades": 16330,
+   "days": 130,
+   "hit_rate": 0.9467238211879976,
+   "mean_price": 0.944387752602572,
+   "mean_fee": 0.003567159466013473,
+   "mean_gross": 0.0023360685854256057,
+   "mean_net": -0.001231090880587867,
+   "net_95ci_day_bootstrap": [
+    -0.005317972913433922,
+    0.0030517380450693454
+   ],
+   "maker_sensitivity_mean_gross_at_mid": 0.005660808328230244
+  },
+  "no_longshot_buy_yes": {
+   "trades": 16331,
+   "days": 129,
+   "hit_rate": 0.9507072438919846,
+   "mean_price": 0.9455581409589124,
+   "mean_fee": 0.0034885680754393493,
+   "mean_gross": 0.005149102933072078,
+   "mean_net": 0.0016605348576327291,
+   "net_95ci_day_bootstrap": [
+    -0.002347564566176909,
+    0.005388865726222666
+   ],
+   "maker_sensitivity_mean_gross_at_mid": 0.00854485334639643
+  }
+ },
+ "aggregate": {
+  "series_tested": 7,
+  "series_passed": 0,
+  "passed_at_least_half": false
+ }
+}

@@ -1,0 +1,1112 @@
+{
+ "recorded": "see doc section 'Consistency pre-registration' (2026-12-12)",
+ "min_profit_per_set": 0.01,
+ "pass_share_of_events": 0.05,
+ "fee": "0.07 x multiplier x P x (1-P) per leg",
+ "primary_minutes_before_close": {
+  "fifteen": [
+   10,
+   5
+  ],
+  "hourly": [
+   40,
+   20
+  ]
+ },
+ "sample": {
+  "KXCRYPTOLEAD15M": {
+   "events": 5735,
+   "first_close": "2026-10-11T00:00Z",
+   "last_close": "2026-12-10T16:00Z"
+  },
+  "KXBTCD": {
+   "hours": 166,
+   "first_close": "2026-12-01T12:00Z",
+   "last_close": "2026-12-10T16:00Z"
+  },
+  "KXETHD": {
+   "hours": 132,
+   "first_close": "2026-12-04T19:00Z",
+   "last_close": "2026-12-10T16:00Z"
+  }
+ },
+ "missing_cache_files": {},
+ "identities": {
+  "ladder_adjacent:KXBTCD": {
+   "events": 166,
+   "primary_minutes": {
+    "40": {
+     "events": 166,
+     "sets_checked": 8260,
+     "sets_unevaluable": 22782,
+     "events_evaluable": 166,
+     "qualifying_sets": 0,
+     "positive_subcent_sets": 0,
+     "share_events_with_qualifying": 0.0,
+     "share_sets_qualifying": 0.0,
+     "qualifying_profit_cents": {
+      "n": 0
+     },
+     "realized_payoff_mismatches": 0
+    },
+    "20": {
+     "events": 166,
+     "sets_checked": 9695,
+     "sets_unevaluable": 21347,
+     "events_evaluable": 166,
+     "qualifying_sets": 0,
+     "positive_subcent_sets": 0,
+     "share_events_with_qualifying": 0.0,
+     "share_sets_qualifying": 0.0,
+     "qualifying_profit_cents": {
+      "n": 0
+     },
+     "realized_payoff_mismatches": 0
+    }
+   },
+   "unevaluable_reasons": {
+    "40:no_candle_at_minute": 22782,
+    "20:no_candle_at_minute": 21347
+   },
+   "thin_books": {
+    "sets_evaluated_both_minutes": 17955,
+    "min_open_interest_p25_all_sets": 0.0,
+    "median_min_open_interest_all_sets": 0.0,
+    "median_min_open_interest_qualifying": null,
+    "share_qualifying_below_p25": null,
+    "median_min_volume_all_sets": 0.0,
+    "median_min_volume_qualifying": null
+   },
+   "all_minutes": {
+    "events_with_any_qualifying_minute": 0,
+    "qualifying_set_minutes": 0,
+    "qualifying_set_minutes_by_tag": {},
+    "qualifying_profit_cents_all_minutes": {
+     "n": 0
+    },
+    "best_profit_per_event_cents": {
+     "n": 166,
+     "median": -0.27440000000000025,
+     "p90": -0.13860000000000008,
+     "p99": -0.13860000000000008,
+     "max": -0.08849999999999873
+    },
+    "violation_minutes_per_event": {
+     "n": 0
+    },
+    "qualifying_run_length_minutes": {
+     "n": 0
+    },
+    "runs": 0
+   },
+   "max_share_events_with_qualifying_at_primary": 0,
+   "verdict": "no_exploitable_inconsistency"
+  },
+  "ladder_adjacent:KXETHD": {
+   "events": 132,
+   "primary_minutes": {
+    "40": {
+     "events": 132,
+     "sets_checked": 5532,
+     "sets_unevaluable": 33936,
+     "events_evaluable": 132,
+     "qualifying_sets": 0,
+     "positive_subcent_sets": 0,
+     "share_events_with_qualifying": 0.0,
+     "share_sets_qualifying": 0.0,
+     "qualifying_profit_cents": {
+      "n": 0
+     },
+     "realized_payoff_mismatches": 0
+    },
+    "20": {
+     "events": 132,
+     "sets_checked": 5011,
+     "sets_unevaluable": 34457,
+     "events_evaluable": 132,
+     "qualifying_sets": 0,
+     "positive_subcent_sets": 0,
+     "share_events_with_qualifying": 0.0,
+     "share_sets_qualifying": 0.0,
+     "qualifying_profit_cents": {
+      "n": 0
+     },
+     "realized_payoff_mismatches": 0
+    }
+   },
+   "unevaluable_reasons": {
+    "40:no_candle_at_minute": 33936,
+    "20:no_candle_at_minute": 34457
+   },
+   "thin_books": {
+    "sets_evaluated_both_minutes": 10543,
+    "min_open_interest_p25_all_sets": 0.0,
+    "median_min_open_interest_all_sets": 0.0,
+    "median_min_open_interest_qualifying": null,
+    "share_qualifying_below_p25": null,
+    "median_min_volume_all_sets": 0.0,
+    "median_min_volume_qualifying": null
+   },
+   "all_minutes": {
+    "events_with_any_qualifying_minute": 0,
+    "qualifying_set_minutes": 0,
+    "qualifying_set_minutes_by_tag": {},
+    "qualifying_profit_cents_all_minutes": {
+     "n": 0
+    },
+    "best_profit_per_event_cents": {
+     "n": 132,
+     "median": -1.0693000000000001,
+     "p90": -0.13860000000000008,
+     "p99": -0.13860000000000008,
+     "max": -0.13860000000000008
+    },
+    "violation_minutes_per_event": {
+     "n": 0
+    },
+    "qualifying_run_length_minutes": {
+     "n": 0
+    },
+    "runs": 0
+   },
+   "max_share_events_with_qualifying_at_primary": 0,
+   "verdict": "no_exploitable_inconsistency"
+  },
+  "ladder_adjacent_carry_forward_descriptive:KXBTCD": {
+   "events": 166,
+   "primary_minutes": {
+    "40": {
+     "events": 166,
+     "sets_checked": 31042,
+     "sets_unevaluable": 0,
+     "events_evaluable": 166,
+     "qualifying_sets": 0,
+     "positive_subcent_sets": 0,
+     "share_events_with_qualifying": 0.0,
+     "share_sets_qualifying": 0.0,
+     "qualifying_profit_cents": {
+      "n": 0
+     },
+     "realized_payoff_mismatches": 0
+    },
+    "20": {
+     "events": 166,
+     "sets_checked": 31042,
+     "sets_unevaluable": 0,
+     "events_evaluable": 166,
+     "qualifying_sets": 0,
+     "positive_subcent_sets": 0,
+     "share_events_with_qualifying": 0.0,
+     "share_sets_qualifying": 0.0,
+     "qualifying_profit_cents": {
+      "n": 0
+     },
+     "realized_payoff_mismatches": 0
+    }
+   },
+   "unevaluable_reasons": {},
+   "thin_books": {
+    "sets_evaluated_both_minutes": 62084,
+    "min_open_interest_p25_all_sets": 0.0,
+    "median_min_open_interest_all_sets": 0.0,
+    "median_min_open_interest_qualifying": null,
+    "share_qualifying_below_p25": null,
+    "median_min_volume_all_sets": 0.0,
+    "median_min_volume_qualifying": null
+   },
+   "all_minutes": {
+    "events_with_any_qualifying_minute": 0,
+    "qualifying_set_minutes": 0,
+    "qualifying_set_minutes_by_tag": {},
+    "qualifying_profit_cents_all_minutes": {
+     "n": 0
+    },
+    "best_profit_per_event_cents": {
+     "n": 166,
+     "median": -0.27440000000000025,
+     "p90": -0.13860000000000008,
+     "p99": -0.13860000000000008,
+     "max": -0.08849999999999873
+    },
+    "violation_minutes_per_event": {
+     "n": 0
+    },
+    "qualifying_run_length_minutes": {
+     "n": 0
+    },
+    "runs": 0
+   },
+   "max_share_events_with_qualifying_at_primary": 0,
+   "verdict": "no_exploitable_inconsistency"
+  },
+  "ladder_adjacent_carry_forward_descriptive:KXETHD": {
+   "events": 132,
+   "primary_minutes": {
+    "40": {
+     "events": 132,
+     "sets_checked": 39468,
+     "sets_unevaluable": 0,
+     "events_evaluable": 132,
+     "qualifying_sets": 0,
+     "positive_subcent_sets": 0,
+     "share_events_with_qualifying": 0.0,
+     "share_sets_qualifying": 0.0,
+     "qualifying_profit_cents": {
+      "n": 0
+     },
+     "realized_payoff_mismatches": 0
+    },
+    "20": {
+     "events": 132,
+     "sets_checked": 39468,
+     "sets_unevaluable": 0,
+     "events_evaluable": 132,
+     "qualifying_sets": 0,
+     "positive_subcent_sets": 0,
+     "share_events_with_qualifying": 0.0,
+     "share_sets_qualifying": 0.0,
+     "qualifying_profit_cents": {
+      "n": 0
+     },
+     "realized_payoff_mismatches": 0
+    }
+   },
+   "unevaluable_reasons": {},
+   "thin_books": {
+    "sets_evaluated_both_minutes": 78936,
+    "min_open_interest_p25_all_sets": 0.0,
+    "median_min_open_interest_all_sets": 0.0,
+    "median_min_open_interest_qualifying": null,
+    "share_qualifying_below_p25": null,
+    "median_min_volume_all_sets": 0.0,
+    "median_min_volume_qualifying": null
+   },
+   "all_minutes": {
+    "events_with_any_qualifying_minute": 0,
+    "qualifying_set_minutes": 0,
+    "qualifying_set_minutes_by_tag": {},
+    "qualifying_profit_cents_all_minutes": {
+     "n": 0
+    },
+    "best_profit_per_event_cents": {
+     "n": 132,
+     "median": -1.0693000000000001,
+     "p90": -0.13860000000000008,
+     "p99": -0.13860000000000008,
+     "max": -0.13860000000000008
+    },
+    "violation_minutes_per_event": {
+     "n": 0
+    },
+    "qualifying_run_length_minutes": {
+     "n": 0
+    },
+    "runs": 0
+   },
+   "max_share_events_with_qualifying_at_primary": 0,
+   "verdict": "no_exploitable_inconsistency"
+  },
+  "ladder_any_pair_descriptive:KXBTCD": {
+   "events": 166,
+   "primary_minutes": {
+    "40": {
+     "events": 166,
+     "sets_checked": 8755,
+     "sets_unevaluable": 0,
+     "events_evaluable": 166,
+     "qualifying_sets": 0,
+     "positive_subcent_sets": 0,
+     "share_events_with_qualifying": 0.0,
+     "share_sets_qualifying": 0.0,
+     "qualifying_profit_cents": {
+      "n": 0
+     },
+     "realized_payoff_mismatches": 0
+    },
+    "20": {
+     "events": 166,
+     "sets_checked": 10365,
+     "sets_unevaluable": 0,
+     "events_evaluable": 166,
+     "qualifying_sets": 0,
+     "positive_subcent_sets": 0,
+     "share_events_with_qualifying": 0.0,
+     "share_sets_qualifying": 0.0,
+     "qualifying_profit_cents": {
+      "n": 0
+     },
+     "realized_payoff_mismatches": 0
+    }
+   },
+   "unevaluable_reasons": {},
+   "thin_books": {
+    "sets_evaluated_both_minutes": 19120,
+    "min_open_interest_p25_all_sets": 0.0,
+    "median_min_open_interest_all_sets": 0.0,
+    "median_min_open_interest_qualifying": null,
+    "share_qualifying_below_p25": null,
+    "median_min_volume_all_sets": 0.0,
+    "median_min_volume_qualifying": null
+   },
+   "all_minutes": {
+    "events_with_any_qualifying_minute": 0,
+    "qualifying_set_minutes": 0,
+    "qualifying_set_minutes_by_tag": {},
+    "qualifying_profit_cents_all_minutes": {
+     "n": 0
+    },
+    "best_profit_per_event_cents": {
+     "n": 166,
+     "median": -0.27440000000000014,
+     "p90": -0.13860000000000008,
+     "p99": -0.13860000000000008,
+     "max": -0.08849999999999873
+    },
+    "violation_minutes_per_event": {
+     "n": 0
+    },
+    "qualifying_run_length_minutes": {
+     "n": 0
+    },
+    "runs": 0
+   },
+   "max_share_events_with_qualifying_at_primary": 0,
+   "verdict": "no_exploitable_inconsistency"
+  },
+  "ladder_any_pair_descriptive:KXETHD": {
+   "events": 132,
+   "primary_minutes": {
+    "40": {
+     "events": 132,
+     "sets_checked": 6875,
+     "sets_unevaluable": 0,
+     "events_evaluable": 132,
+     "qualifying_sets": 0,
+     "positive_subcent_sets": 0,
+     "share_events_with_qualifying": 0.0,
+     "share_sets_qualifying": 0.0,
+     "qualifying_profit_cents": {
+      "n": 0
+     },
+     "realized_payoff_mismatches": 0
+    },
+    "20": {
+     "events": 132,
+     "sets_checked": 6276,
+     "sets_unevaluable": 0,
+     "events_evaluable": 132,
+     "qualifying_sets": 0,
+     "positive_subcent_sets": 0,
+     "share_events_with_qualifying": 0.0,
+     "share_sets_qualifying": 0.0,
+     "qualifying_profit_cents": {
+      "n": 0
+     },
+     "realized_payoff_mismatches": 0
+    }
+   },
+   "unevaluable_reasons": {},
+   "thin_books": {
+    "sets_evaluated_both_minutes": 13151,
+    "min_open_interest_p25_all_sets": 0.0,
+    "median_min_open_interest_all_sets": 0.0,
+    "median_min_open_interest_qualifying": null,
+    "share_qualifying_below_p25": null,
+    "median_min_volume_all_sets": 0.0,
+    "median_min_volume_qualifying": null
+   },
+   "all_minutes": {
+    "events_with_any_qualifying_minute": 0,
+    "qualifying_set_minutes": 0,
+    "qualifying_set_minutes_by_tag": {},
+    "qualifying_profit_cents_all_minutes": {
+     "n": 0
+    },
+    "best_profit_per_event_cents": {
+     "n": 132,
+     "median": -1.0693000000000001,
+     "p90": -0.13860000000000008,
+     "p99": -0.13860000000000008,
+     "max": -0.13860000000000008
+    },
+    "violation_minutes_per_event": {
+     "n": 0
+    },
+    "qualifying_run_length_minutes": {
+     "n": 0
+    },
+    "runs": 0
+   },
+   "max_share_events_with_qualifying_at_primary": 0,
+   "verdict": "no_exploitable_inconsistency"
+  },
+  "one_of_n:KXCRYPTOLEAD15M": {
+   "events": 5735,
+   "primary_minutes": {
+    "10": {
+     "events": 5735,
+     "sets_checked": 10960,
+     "sets_unevaluable": 510,
+     "events_evaluable": 5480,
+     "qualifying_sets": 2,
+     "positive_subcent_sets": 2,
+     "events_with_qualifying": 2,
+     "share_events_with_qualifying": 0.000364963503649635,
+     "share_sets_qualifying": 0.0001824817518248175,
+     "qualifying_profit_cents": {
+      "n": 2,
+      "median": 7.10809999999999,
+      "p90": 7.10809999999999,
+      "max": 7.10809999999999,
+      "mean": 5.614349999999998
+     },
+     "realized_payoff_mismatches": 0
+    },
+    "5": {
+     "events": 5735,
+     "sets_checked": 8864,
+     "sets_unevaluable": 2606,
+     "events_evaluable": 4432,
+     "qualifying_sets": 2,
+     "positive_subcent_sets": 1,
+     "events_with_qualifying": 2,
+     "share_events_with_qualifying": 0.0004512635379061372,
+     "share_sets_qualifying": 0.0002256317689530686,
+     "qualifying_profit_cents": {
+      "n": 2,
+      "median": 10.716700000000012,
+      "p90": 10.716700000000012,
+      "max": 10.716700000000012,
+      "mean": 5.862450000000007
+     },
+     "realized_payoff_mismatches": 0
+    }
+   },
+   "unevaluable_reasons": {
+    "5:no_candle_at_minute": 2606,
+    "10:no_candle_at_minute": 510
+   },
+   "thin_books": {
+    "sets_evaluated_both_minutes": 19824,
+    "min_open_interest_p25_all_sets": 0.0,
+    "median_min_open_interest_all_sets": 0.11,
+    "median_min_open_interest_qualifying": 10.68,
+    "share_qualifying_below_p25": 0.0,
+    "median_min_volume_all_sets": 0.0,
+    "median_min_volume_qualifying": 0.0
+   },
+   "all_minutes": {
+    "events_with_any_qualifying_minute": 26,
+    "qualifying_set_minutes": 28,
+    "qualifying_set_minutes_by_tag": {
+     "no_sum": 23,
+     "yes_sum": 5
+    },
+    "qualifying_profit_cents_all_minutes": {
+     "n": 28,
+     "median": 2.3410000000000033,
+     "p90": 7.10809999999999,
+     "max": 10.9063,
+     "mean": 3.1875785714285745
+    },
+    "best_profit_per_event_cents": {
+     "n": 5735,
+     "median": -7.455699999999994,
+     "p90": -2.7993999999999906,
+     "p99": -0.12519999999999962,
+     "max": 10.9063
+    },
+    "violation_minutes_per_event": {
+     "n": 26,
+     "median": 1,
+     "p90": 1,
+     "max": 3,
+     "mean": 1.0769230769230769
+    },
+    "qualifying_run_length_minutes": {
+     "n": 27,
+     "median": 1,
+     "p90": 1,
+     "max": 2,
+     "mean": 1.037037037037037
+    },
+    "runs": 27
+   },
+   "max_share_events_with_qualifying_at_primary": 0.0004512635379061372,
+   "verdict": "no_exploitable_inconsistency"
+  },
+  "one_of_n_carry_forward_descriptive:KXCRYPTOLEAD15M": {
+   "events": 5735,
+   "primary_minutes": {
+    "10": {
+     "events": 5735,
+     "sets_checked": 11470,
+     "sets_unevaluable": 0,
+     "events_evaluable": 5735,
+     "qualifying_sets": 2,
+     "positive_subcent_sets": 2,
+     "events_with_qualifying": 2,
+     "share_events_with_qualifying": 0.0003487358326068004,
+     "share_sets_qualifying": 0.0001743679163034002,
+     "qualifying_profit_cents": {
+      "n": 2,
+      "median": 7.10809999999999,
+      "p90": 7.10809999999999,
+      "max": 7.10809999999999,
+      "mean": 5.614349999999998
+     },
+     "realized_payoff_mismatches": 0
+    },
+    "5": {
+     "events": 5735,
+     "sets_checked": 11470,
+     "sets_unevaluable": 0,
+     "events_evaluable": 5735,
+     "qualifying_sets": 3,
+     "positive_subcent_sets": 1,
+     "events_with_qualifying": 3,
+     "share_events_with_qualifying": 0.0005231037489102005,
+     "share_sets_qualifying": 0.00026155187445510024,
+     "qualifying_profit_cents": {
+      "n": 3,
+      "median": 1.3422000000000052,
+      "p90": 10.716700000000012,
+      "max": 10.716700000000012,
+      "mean": 4.355700000000007
+     },
+     "realized_payoff_mismatches": 0
+    }
+   },
+   "unevaluable_reasons": {},
+   "thin_books": {
+    "sets_evaluated_both_minutes": 22940,
+    "min_open_interest_p25_all_sets": 0.0,
+    "median_min_open_interest_all_sets": 0.03,
+    "median_min_open_interest_qualifying": 9.0,
+    "share_qualifying_below_p25": 0.0,
+    "median_min_volume_all_sets": 0.0,
+    "median_min_volume_qualifying": 0.0
+   },
+   "all_minutes": {
+    "events_with_any_qualifying_minute": 29,
+    "qualifying_set_minutes": 31,
+    "qualifying_set_minutes_by_tag": {
+     "no_sum": 25,
+     "yes_sum": 6
+    },
+    "qualifying_profit_cents_all_minutes": {
+     "n": 31,
+     "median": 2.3410000000000033,
+     "p90": 7.10809999999999,
+     "max": 11.209500000000002,
+     "mean": 3.451206451612906
+    },
+    "best_profit_per_event_cents": {
+     "n": 5735,
+     "median": -6.394800000000006,
+     "p90": -2.2313000000000014,
+     "p99": -0.04489999999999633,
+     "max": 11.209500000000002
+    },
+    "violation_minutes_per_event": {
+     "n": 29,
+     "median": 1,
+     "p90": 1,
+     "max": 3,
+     "mean": 1.0689655172413792
+    },
+    "qualifying_run_length_minutes": {
+     "n": 30,
+     "median": 1,
+     "p90": 1,
+     "max": 2,
+     "mean": 1.0333333333333334
+    },
+    "runs": 30
+   },
+   "max_share_events_with_qualifying_at_primary": 0.0005231037489102005,
+   "verdict": "no_exploitable_inconsistency"
+  },
+  "range_tails_descriptive:KXBTC": {
+   "events": 166,
+   "primary_minutes": {
+    "40": {
+     "events": 166,
+     "sets_checked": 8,
+     "sets_unevaluable": 305,
+     "qualifying_sets": 0,
+     "positive_subcent_sets": 0,
+     "events_evaluable": 4,
+     "share_events_with_qualifying": 0.0,
+     "share_sets_qualifying": 0.0,
+     "qualifying_profit_cents": {
+      "n": 0
+     },
+     "realized_payoff_mismatches": 0
+    },
+    "20": {
+     "events": 166,
+     "sets_checked": 8,
+     "sets_unevaluable": 305,
+     "qualifying_sets": 0,
+     "positive_subcent_sets": 0,
+     "events_evaluable": 4,
+     "share_events_with_qualifying": 0.0,
+     "share_sets_qualifying": 0.0,
+     "qualifying_profit_cents": {
+      "n": 0
+     },
+     "realized_payoff_mismatches": 0
+    }
+   },
+   "unevaluable_reasons": {
+    "40:no_candle_at_minute": 305,
+    "20:no_candle_at_minute": 305
+   },
+   "thin_books": {
+    "sets_evaluated_both_minutes": 16,
+    "min_open_interest_p25_all_sets": 0.0,
+    "median_min_open_interest_all_sets": 0.0,
+    "median_min_open_interest_qualifying": null,
+    "share_qualifying_below_p25": null,
+    "median_min_volume_all_sets": 0.0,
+    "median_min_volume_qualifying": null
+   },
+   "all_minutes": {
+    "events_with_any_qualifying_minute": 0,
+    "qualifying_set_minutes": 0,
+    "qualifying_set_minutes_by_tag": {},
+    "qualifying_profit_cents_all_minutes": {
+     "n": 0
+    },
+    "best_profit_per_event_cents": {
+     "n": 166,
+     "median": -1.0693000000000001,
+     "p90": -1.0693000000000001,
+     "p99": -0.1386000000000001,
+     "max": -0.13860000000000008
+    },
+    "violation_minutes_per_event": {
+     "n": 0
+    },
+    "qualifying_run_length_minutes": {
+     "n": 0
+    },
+    "runs": 0
+   },
+   "max_share_events_with_qualifying_at_primary": 0,
+   "verdict": "no_exploitable_inconsistency"
+  },
+  "range_tails_descriptive:KXETH": {
+   "events": 132,
+   "primary_minutes": {
+    "40": {
+     "events": 132,
+     "sets_checked": 4,
+     "sets_unevaluable": 262,
+     "qualifying_sets": 0,
+     "positive_subcent_sets": 0,
+     "events_evaluable": 2,
+     "share_events_with_qualifying": 0.0,
+     "share_sets_qualifying": 0.0,
+     "qualifying_profit_cents": {
+      "n": 0
+     },
+     "realized_payoff_mismatches": 0
+    },
+    "20": {
+     "events": 132,
+     "sets_checked": 8,
+     "sets_unevaluable": 260,
+     "qualifying_sets": 0,
+     "positive_subcent_sets": 0,
+     "events_evaluable": 4,
+     "share_events_with_qualifying": 0.0,
+     "share_sets_qualifying": 0.0,
+     "qualifying_profit_cents": {
+      "n": 0
+     },
+     "realized_payoff_mismatches": 0
+    }
+   },
+   "unevaluable_reasons": {
+    "40:no_candle_at_minute": 262,
+    "20:no_candle_at_minute": 260
+   },
+   "thin_books": {
+    "sets_evaluated_both_minutes": 12,
+    "min_open_interest_p25_all_sets": 0.0,
+    "median_min_open_interest_all_sets": 0.0,
+    "median_min_open_interest_qualifying": null,
+    "share_qualifying_below_p25": null,
+    "median_min_volume_all_sets": 0.0,
+    "median_min_volume_qualifying": null
+   },
+   "all_minutes": {
+    "events_with_any_qualifying_minute": 0,
+    "qualifying_set_minutes": 0,
+    "qualifying_set_minutes_by_tag": {},
+    "qualifying_profit_cents_all_minutes": {
+     "n": 0
+    },
+    "best_profit_per_event_cents": {
+     "n": 132,
+     "median": -1.0693000000000001,
+     "p90": -1.0693000000000001,
+     "p99": -1.0693000000000001,
+     "max": -1.0693000000000001
+    },
+    "violation_minutes_per_event": {
+     "n": 0
+    },
+    "qualifying_run_length_minutes": {
+     "n": 0
+    },
+    "runs": 0
+   },
+   "max_share_events_with_qualifying_at_primary": 0,
+   "verdict": "no_exploitable_inconsistency"
+  },
+  "range_vs_ladder:KXBTC": {
+   "events": 166,
+   "primary_minutes": {
+    "40": {
+     "events": 166,
+     "sets_checked": 8526,
+     "sets_unevaluable": 53042,
+     "events_evaluable": 166,
+     "qualifying_sets": 0,
+     "positive_subcent_sets": 3,
+     "share_events_with_qualifying": 0.0,
+     "share_sets_qualifying": 0.0,
+     "qualifying_profit_cents": {
+      "n": 0
+     },
+     "realized_payoff_mismatches": 0
+    },
+    "20": {
+     "events": 166,
+     "sets_checked": 7434,
+     "sets_unevaluable": 54134,
+     "events_evaluable": 166,
+     "qualifying_sets": 0,
+     "positive_subcent_sets": 2,
+     "share_events_with_qualifying": 0.0,
+     "share_sets_qualifying": 0.0,
+     "qualifying_profit_cents": {
+      "n": 0
+     },
+     "realized_payoff_mismatches": 0
+    }
+   },
+   "unevaluable_reasons": {
+    "40:no_candle_at_minute": 53042,
+    "20:no_candle_at_minute": 54134
+   },
+   "thin_books": {
+    "sets_evaluated_both_minutes": 15960,
+    "min_open_interest_p25_all_sets": 0.0,
+    "median_min_open_interest_all_sets": 23.0,
+    "median_min_open_interest_qualifying": null,
+    "share_qualifying_below_p25": null,
+    "median_min_volume_all_sets": 0.0,
+    "median_min_volume_qualifying": null
+   },
+   "all_minutes": {
+    "events_with_any_qualifying_minute": 5,
+    "qualifying_set_minutes": 6,
+    "qualifying_set_minutes_by_tag": {
+     "set1": 3,
+     "set2": 3
+    },
+    "qualifying_profit_cents_all_minutes": {
+     "n": 6,
+     "median": 1.3251999999999993,
+     "p90": 1.4981999999999944,
+     "max": 1.4981999999999944,
+     "mean": 1.2815999999999983
+    },
+    "best_profit_per_event_cents": {
+     "n": 166,
+     "median": -0.1164999999999884,
+     "p90": 0.7920999999999998,
+     "p99": 1.325200000000001,
+     "max": 1.4981999999999944
+    },
+    "violation_minutes_per_event": {
+     "n": 5,
+     "median": 1,
+     "p90": 2,
+     "max": 2,
+     "mean": 1.2
+    },
+    "qualifying_run_length_minutes": {
+     "n": 6,
+     "median": 1,
+     "p90": 1,
+     "max": 1,
+     "mean": 1.0
+    },
+    "runs": 6
+   },
+   "max_share_events_with_qualifying_at_primary": 0,
+   "verdict": "no_exploitable_inconsistency"
+  },
+  "range_vs_ladder:KXETH": {
+   "events": 132,
+   "primary_minutes": {
+    "40": {
+     "events": 132,
+     "sets_checked": 5812,
+     "sets_unevaluable": 72860,
+     "events_evaluable": 132,
+     "qualifying_sets": 0,
+     "positive_subcent_sets": 0,
+     "share_events_with_qualifying": 0.0,
+     "share_sets_qualifying": 0.0,
+     "qualifying_profit_cents": {
+      "n": 0
+     },
+     "realized_payoff_mismatches": 0
+    },
+    "20": {
+     "events": 132,
+     "sets_checked": 5380,
+     "sets_unevaluable": 73292,
+     "events_evaluable": 132,
+     "qualifying_sets": 0,
+     "positive_subcent_sets": 0,
+     "share_events_with_qualifying": 0.0,
+     "share_sets_qualifying": 0.0,
+     "qualifying_profit_cents": {
+      "n": 0
+     },
+     "realized_payoff_mismatches": 0
+    }
+   },
+   "unevaluable_reasons": {
+    "40:no_candle_at_minute": 72860,
+    "20:no_candle_at_minute": 73292
+   },
+   "thin_books": {
+    "sets_evaluated_both_minutes": 11192,
+    "min_open_interest_p25_all_sets": 0.0,
+    "median_min_open_interest_all_sets": 0.0,
+    "median_min_open_interest_qualifying": null,
+    "share_qualifying_below_p25": null,
+    "median_min_volume_all_sets": 0.0,
+    "median_min_volume_qualifying": null
+   },
+   "all_minutes": {
+    "events_with_any_qualifying_minute": 6,
+    "qualifying_set_minutes": 6,
+    "qualifying_set_minutes_by_tag": {
+     "set1": 5,
+     "set2": 1
+    },
+    "qualifying_profit_cents_all_minutes": {
+     "n": 6,
+     "median": 1.6353999999999949,
+     "p90": 1.8919000000000001,
+     "max": 1.8919000000000001,
+     "mean": 1.444033333333332
+    },
+    "best_profit_per_event_cents": {
+     "n": 132,
+     "median": -0.13860000000000008,
+     "p90": 0.7920999999999998,
+     "p99": 1.6577999999999995,
+     "max": 1.8919000000000001
+    },
+    "violation_minutes_per_event": {
+     "n": 6,
+     "median": 1,
+     "p90": 1,
+     "max": 1,
+     "mean": 1.0
+    },
+    "qualifying_run_length_minutes": {
+     "n": 6,
+     "median": 1,
+     "p90": 1,
+     "max": 1,
+     "mean": 1.0
+    },
+    "runs": 6
+   },
+   "max_share_events_with_qualifying_at_primary": 0,
+   "verdict": "no_exploitable_inconsistency"
+  },
+  "range_vs_ladder_carry_forward_descriptive:KXBTC": {
+   "events": 166,
+   "primary_minutes": {
+    "40": {
+     "events": 166,
+     "sets_checked": 61568,
+     "sets_unevaluable": 0,
+     "events_evaluable": 166,
+     "qualifying_sets": 0,
+     "positive_subcent_sets": 3,
+     "share_events_with_qualifying": 0.0,
+     "share_sets_qualifying": 0.0,
+     "qualifying_profit_cents": {
+      "n": 0
+     },
+     "realized_payoff_mismatches": 0
+    },
+    "20": {
+     "events": 166,
+     "sets_checked": 61568,
+     "sets_unevaluable": 0,
+     "events_evaluable": 166,
+     "qualifying_sets": 0,
+     "positive_subcent_sets": 3,
+     "share_events_with_qualifying": 0.0,
+     "share_sets_qualifying": 0.0,
+     "qualifying_profit_cents": {
+      "n": 0
+     },
+     "realized_payoff_mismatches": 0
+    }
+   },
+   "unevaluable_reasons": {},
+   "thin_books": {
+    "sets_evaluated_both_minutes": 123136,
+    "min_open_interest_p25_all_sets": 0.0,
+    "median_min_open_interest_all_sets": 0.0,
+    "median_min_open_interest_qualifying": null,
+    "share_qualifying_below_p25": null,
+    "median_min_volume_all_sets": 0.0,
+    "median_min_volume_qualifying": null
+   },
+   "all_minutes": {
+    "events_with_any_qualifying_minute": 7,
+    "qualifying_set_minutes": 8,
+    "qualifying_set_minutes_by_tag": {
+     "set1": 5,
+     "set2": 3
+    },
+    "qualifying_profit_cents_all_minutes": {
+     "n": 8,
+     "median": 1.3251999999999993,
+     "p90": 1.5657000000000005,
+     "max": 1.5657000000000005,
+     "mean": 1.3076874999999977
+    },
+    "best_profit_per_event_cents": {
+     "n": 166,
+     "median": -0.10950000000000767,
+     "p90": 0.7920999999999998,
+     "p99": 1.4981999999999944,
+     "max": 1.5657000000000005
+    },
+    "violation_minutes_per_event": {
+     "n": 7,
+     "median": 1,
+     "p90": 2,
+     "max": 2,
+     "mean": 1.1428571428571428
+    },
+    "qualifying_run_length_minutes": {
+     "n": 8,
+     "median": 1,
+     "p90": 1,
+     "max": 1,
+     "mean": 1.0
+    },
+    "runs": 8
+   },
+   "max_share_events_with_qualifying_at_primary": 0,
+   "verdict": "no_exploitable_inconsistency"
+  },
+  "range_vs_ladder_carry_forward_descriptive:KXETH": {
+   "events": 132,
+   "primary_minutes": {
+    "40": {
+     "events": 132,
+     "sets_checked": 78664,
+     "sets_unevaluable": 8,
+     "events_evaluable": 132,
+     "qualifying_sets": 0,
+     "positive_subcent_sets": 1,
+     "share_events_with_qualifying": 0.0,
+     "share_sets_qualifying": 0.0,
+     "qualifying_profit_cents": {
+      "n": 0
+     },
+     "realized_payoff_mismatches": 0
+    },
+    "20": {
+     "events": 132,
+     "sets_checked": 78672,
+     "sets_unevaluable": 0,
+     "events_evaluable": 132,
+     "qualifying_sets": 0,
+     "positive_subcent_sets": 0,
+     "share_events_with_qualifying": 0.0,
+     "share_sets_qualifying": 0.0,
+     "qualifying_profit_cents": {
+      "n": 0
+     },
+     "realized_payoff_mismatches": 0
+    }
+   },
+   "unevaluable_reasons": {
+    "40:no_candle_at_minute": 8
+   },
+   "thin_books": {
+    "sets_evaluated_both_minutes": 157336,
+    "min_open_interest_p25_all_sets": 0.0,
+    "median_min_open_interest_all_sets": 0.0,
+    "median_min_open_interest_qualifying": null,
+    "share_qualifying_below_p25": null,
+    "median_min_volume_all_sets": 0.0,
+    "median_min_volume_qualifying": null
+   },
+   "all_minutes": {
+    "events_with_any_qualifying_minute": 9,
+    "qualifying_set_minutes": 10,
+    "qualifying_set_minutes_by_tag": {
+     "set1": 9,
+     "set2": 1
+    },
+    "qualifying_profit_cents_all_minutes": {
+     "n": 10,
+     "median": 1.4610000000000023,
+     "p90": 1.8919000000000001,
+     "max": 1.8919000000000001,
+     "mean": 1.3875399999999996
+    },
+    "best_profit_per_event_cents": {
+     "n": 132,
+     "median": -0.13860000000000008,
+     "p90": 0.7921000000000006,
+     "p99": 1.6577999999999995,
+     "max": 1.8919000000000001
+    },
+    "violation_minutes_per_event": {
+     "n": 9,
+     "median": 1,
+     "p90": 2,
+     "max": 2,
+     "mean": 1.1111111111111112
+    },
+    "qualifying_run_length_minutes": {
+     "n": 9,
+     "median": 1,
+     "p90": 2,
+     "max": 2,
+     "mean": 1.1111111111111112
+    },
+    "runs": 9
+   },
+   "max_share_events_with_qualifying_at_primary": 0,
+   "verdict": "no_exploitable_inconsistency"
+  }
+ },
+ "aggregate": {
+  "identities_scored": 5,
+  "identities_passing": 0,
+  "research_question_any_exploitable": false
+ }
+}

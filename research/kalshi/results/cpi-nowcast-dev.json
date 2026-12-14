@@ -1,0 +1,1112 @@
+{
+ "hypothesis": "EH-001",
+ "period": "dev",
+ "split_utc": "2025-06-01T00:00:00Z",
+ "computed_utc": "2026-12-12T21:53:42Z",
+ "nowcast_file": {
+  "source": "Federal Reserve Bank of Cleveland, Inflation Nowcasting chart data (monthly month-over-month)",
+  "url": "https://www.clevelandfed.org/-/media/files/webcharts/inflationnowcasting/nowcast_month.json?sc_lang=en",
+  "page": "https://www.clevelandfed.org/indicators-and-data/inflation-nowcasting",
+  "downloaded_utc": "2026-12-12T21:49:23Z",
+  "bytes": 7734884,
+  "sha256": "289883c3f008233d96d37972b6d5784c95eead9177822c904a659dc6bc1505b5",
+  "file_comment": "2026-12-11 00:00",
+  "notes": "Downloaded with curl into the session scratchpad at about 19:55 UTC and copied here unchanged. Sibling files nowcast_quarter.json and nowcast_year.json exist at the same path pattern and were not kept. No credential, account or cookie was used."
+ },
+ "settled_markets_in_period": 371,
+ "greater_markets": 250,
+ "events": 29,
+ "exclusions": {
+  "24h_quote_no_candle": 239,
+  "1h_quote_one_sided_or_crossed": 71,
+  "1h_quote_no_candle": 56,
+  "strike_type_not_greater": 121,
+  "24h_quote_one_sided_or_crossed": 2
+ },
+ "sigma": {
+  "events": 29,
+  "mean_residual": -0.05303227507519385,
+  "sample_std": 0.12290906494928693,
+  "floor": 0.05,
+  "sigma": 0.12290906494928693,
+  "residuals": {
+   "KXCPI-25APR": -0.01774878087451598,
+   "KXCPI-25MAR": -0.1281482293168166,
+   "KXCPI-25FEB": -0.03048698468408098,
+   "KXCPI-25JAN": 0.257575370852849,
+   "KXCPI-24DEC": 0.023281635891143015,
+   "KXCPI-24NOV": 0.037132272046817016,
+   "CPI-24OCT": 0.018165533348305007,
+   "CPI-24SEP": 0.09377326672273702,
+   "CPI-24AUG": -0.004545921378091983,
+   "CPI-24JUL": -0.03720780730336698,
+   "CPI-24JUN": -0.1681915069361153,
+   "CPI-24MAY": -0.0849008879271337,
+   "CPI-24APR": -0.11249502616939,
+   "CPI-24MAR": 0.05858768100630002,
+   "CPI-24FEB": -0.033506258882889994,
+   "CPI-24JAN": 0.16899153499435998,
+   "CPI-23DEC": -0.0012023880961199995,
+   "CPI-23NOV": 0.10913471914003273,
+   "CPI-23OCT": -0.0708885450707759,
+   "CPI-23SEP": 0.00947048901715003,
+   "CPI-23JUL": -0.20627613073656198,
+   "CPI-23MAY": -0.09110251709439199,
+   "CPI-22DEC": -0.221098241931858,
+   "CPI-23AUG": -0.18934671706981698,
+   "CPI-23JUN": -0.22379590220149698,
+   "CPI-23APR": -0.208716511827863,
+   "CPI-23MAR": -0.20058616657362802,
+   "CPI-23FEB": -0.13674986574312897,
+   "CPI-23JAN": -0.14705409038227202
+  }
+ },
+ "rounding_offset": 0.05,
+ "publication_hour_eastern": 10,
+ "seed": 20261212,
+ "scores": {
+  "24h": {
+   "markets": 9,
+   "months": 6,
+   "events": [
+    "CPI-23DEC",
+    "CPI-23MAY",
+    "CPI-24AUG",
+    "CPI-24JUL",
+    "CPI-24JUN",
+    "KXCPI-25APR"
+   ],
+   "median_quote_age_s": 5100,
+   "median_nowcast_age_s": 253500,
+   "p_market": {
+    "logloss": 0.4360533184630168,
+    "brier": 0.14090277777777777,
+    "clipped": 0,
+    "reliability": [
+     {
+      "lo": 0.1,
+      "hi": 0.2,
+      "n": 1,
+      "mean_p": 0.10500000000000001,
+      "freq": 0.0
+     },
+     {
+      "lo": 0.3,
+      "hi": 0.4,
+      "n": 1,
+      "mean_p": 0.35,
+      "freq": 0.0
+     },
+     {
+      "lo": 0.4,
+      "hi": 0.5,
+      "n": 2,
+      "mean_p": 0.4725,
+      "freq": 0.5
+     },
+     {
+      "lo": 0.5,
+      "hi": 0.6,
+      "n": 2,
+      "mean_p": 0.5725,
+      "freq": 0.5
+     },
+     {
+      "lo": 0.7,
+      "hi": 0.8,
+      "n": 1,
+      "mean_p": 0.715,
+      "freq": 1.0
+     },
+     {
+      "lo": 0.8,
+      "hi": 0.9,
+      "n": 1,
+      "mean_p": 0.88,
+      "freq": 1.0
+     },
+     {
+      "lo": 0.9,
+      "hi": 1.0,
+      "n": 1,
+      "mean_p": 0.925,
+      "freq": 1.0
+     }
+    ]
+   },
+   "p_model": {
+    "logloss": 0.4505661157634344,
+    "brier": 0.14381435387381575,
+    "clipped": 0,
+    "reliability": [
+     {
+      "lo": 0.3,
+      "hi": 0.4,
+      "n": 2,
+      "mean_p": 0.35620332692345336,
+      "freq": 0.0
+     },
+     {
+      "lo": 0.5,
+      "hi": 0.6,
+      "n": 1,
+      "mean_p": 0.5588317150277551,
+      "freq": 0.0
+     },
+     {
+      "lo": 0.6,
+      "hi": 0.7,
+      "n": 3,
+      "mean_p": 0.654626493554841,
+      "freq": 0.6666666666666666
+     },
+     {
+      "lo": 0.7,
+      "hi": 0.8,
+      "n": 1,
+      "mean_p": 0.7092553467669849,
+      "freq": 1.0
+     },
+     {
+      "lo": 0.8,
+      "hi": 0.9,
+      "n": 1,
+      "mean_p": 0.8745206058845263,
+      "freq": 1.0
+     },
+     {
+      "lo": 0.9,
+      "hi": 1.0,
+      "n": 1,
+      "mean_p": 0.9361382541163326,
+      "freq": 1.0
+     }
+    ]
+   },
+   "p_blend": {
+    "logloss": 0.4320621862000173,
+    "brier": 0.1347694784488356,
+    "clipped": 0,
+    "reliability": [
+     {
+      "lo": 0.2,
+      "hi": 0.3,
+      "n": 1,
+      "mean_p": 0.21044987135099835,
+      "freq": 0.0
+     },
+     {
+      "lo": 0.4,
+      "hi": 0.5,
+      "n": 2,
+      "mean_p": 0.49311833460217747,
+      "freq": 0.0
+     },
+     {
+      "lo": 0.5,
+      "hi": 0.6,
+      "n": 2,
+      "mean_p": 0.541335415468398,
+      "freq": 0.5
+     },
+     {
+      "lo": 0.6,
+      "hi": 0.7,
+      "n": 1,
+      "mean_p": 0.6107015532774432,
+      "freq": 1.0
+     },
+     {
+      "lo": 0.7,
+      "hi": 0.8,
+      "n": 2,
+      "mean_p": 0.7946939881628778,
+      "freq": 1.0
+     },
+     {
+      "lo": 0.9,
+      "hi": 1.0,
+      "n": 1,
+      "mean_p": 0.9305691270581663,
+      "freq": 1.0
+     }
+    ]
+   },
+   "coin_flip": {
+    "logloss": 0.6931471805599453,
+    "brier": 0.25
+   },
+   "market_minus_model": {
+    "logloss_diff": -0.014512797300417633,
+    "ci95_month_bootstrap": [
+     -0.15364621020218688,
+     0.17353796957780213
+    ],
+    "beats_market": false
+   },
+   "market_minus_blend": {
+    "logloss_diff": 0.003991132262999513,
+    "ci95_month_bootstrap": [
+     -0.06336462229898299,
+     0.0947705751733065
+    ],
+    "beats_market": false
+   },
+   "disagreements_over_0_2": [
+    {
+     "ticker": "CPI-23MAY-T0.2",
+     "k": 0.2,
+     "nowcast": 0.191102517094392,
+     "p_model": 0.3159,
+     "p_market": 0.10500000000000001,
+     "y": 0
+    },
+    {
+     "ticker": "CPI-23MAY-T0.1",
+     "k": 0.1,
+     "nowcast": 0.191102517094392,
+     "p_model": 0.631,
+     "p_market": 0.35,
+     "y": 0
+    }
+   ]
+  },
+  "1h": {
+   "markets": 123,
+   "months": 29,
+   "events": [
+    "CPI-22DEC",
+    "CPI-23APR",
+    "CPI-23AUG",
+    "CPI-23DEC",
+    "CPI-23FEB",
+    "CPI-23JAN",
+    "CPI-23JUL",
+    "CPI-23JUN",
+    "CPI-23MAR",
+    "CPI-23MAY",
+    "CPI-23NOV",
+    "CPI-23OCT",
+    "CPI-23SEP",
+    "CPI-24APR",
+    "CPI-24AUG",
+    "CPI-24FEB",
+    "CPI-24JAN",
+    "CPI-24JUL",
+    "CPI-24JUN",
+    "CPI-24MAR",
+    "CPI-24MAY",
+    "CPI-24OCT",
+    "CPI-24SEP",
+    "KXCPI-24DEC",
+    "KXCPI-24NOV",
+    "KXCPI-25APR",
+    "KXCPI-25FEB",
+    "KXCPI-25JAN",
+    "KXCPI-25MAR"
+   ],
+   "median_quote_age_s": 26700,
+   "median_nowcast_age_s": 77100,
+   "p_market": {
+    "logloss": 0.3390846259727677,
+    "brier": 0.10435833333333334,
+    "clipped": 0,
+    "reliability": [
+     {
+      "lo": 0.0,
+      "hi": 0.1,
+      "n": 31,
+      "mean_p": 0.04887096774193549,
+      "freq": 0.03225806451612903
+     },
+     {
+      "lo": 0.1,
+      "hi": 0.2,
+      "n": 9,
+      "mean_p": 0.15000000000000002,
+      "freq": 0.1111111111111111
+     },
+     {
+      "lo": 0.2,
+      "hi": 0.3,
+      "n": 9,
+      "mean_p": 0.24611111111111109,
+      "freq": 0.1111111111111111
+     },
+     {
+      "lo": 0.3,
+      "hi": 0.4,
+      "n": 6,
+      "mean_p": 0.35000000000000003,
+      "freq": 0.16666666666666666
+     },
+     {
+      "lo": 0.4,
+      "hi": 0.5,
+      "n": 3,
+      "mean_p": 0.45166666666666666,
+      "freq": 0.6666666666666666
+     },
+     {
+      "lo": 0.5,
+      "hi": 0.6,
+      "n": 8,
+      "mean_p": 0.538125,
+      "freq": 0.25
+     },
+     {
+      "lo": 0.6,
+      "hi": 0.7,
+      "n": 7,
+      "mean_p": 0.6428571428571429,
+      "freq": 0.8571428571428571
+     },
+     {
+      "lo": 0.7,
+      "hi": 0.8,
+      "n": 9,
+      "mean_p": 0.7544444444444445,
+      "freq": 0.7777777777777778
+     },
+     {
+      "lo": 0.8,
+      "hi": 0.9,
+      "n": 9,
+      "mean_p": 0.8377777777777777,
+      "freq": 0.6666666666666666
+     },
+     {
+      "lo": 0.9,
+      "hi": 1.0,
+      "n": 32,
+      "mean_p": 0.94828125,
+      "freq": 0.96875
+     }
+    ]
+   },
+   "p_model": {
+    "logloss": 0.4853971235592794,
+    "brier": 0.16382786367624844,
+    "clipped": 5,
+    "reliability": [
+     {
+      "lo": 0.0,
+      "hi": 0.1,
+      "n": 10,
+      "mean_p": 0.057044407470094705,
+      "freq": 0.0
+     },
+     {
+      "lo": 0.1,
+      "hi": 0.2,
+      "n": 12,
+      "mean_p": 0.15382706586610642,
+      "freq": 0.16666666666666666
+     },
+     {
+      "lo": 0.2,
+      "hi": 0.3,
+      "n": 7,
+      "mean_p": 0.2594750586289154,
+      "freq": 0.0
+     },
+     {
+      "lo": 0.3,
+      "hi": 0.4,
+      "n": 12,
+      "mean_p": 0.3473711111695506,
+      "freq": 0.16666666666666666
+     },
+     {
+      "lo": 0.4,
+      "hi": 0.5,
+      "n": 10,
+      "mean_p": 0.45122898864245703,
+      "freq": 0.3
+     },
+     {
+      "lo": 0.5,
+      "hi": 0.6,
+      "n": 4,
+      "mean_p": 0.5635107296293378,
+      "freq": 0.5
+     },
+     {
+      "lo": 0.6,
+      "hi": 0.7,
+      "n": 13,
+      "mean_p": 0.6502575209767714,
+      "freq": 0.46153846153846156
+     },
+     {
+      "lo": 0.7,
+      "hi": 0.8,
+      "n": 11,
+      "mean_p": 0.7462764542264416,
+      "freq": 0.5454545454545454
+     },
+     {
+      "lo": 0.8,
+      "hi": 0.9,
+      "n": 12,
+      "mean_p": 0.8714420761646258,
+      "freq": 0.6666666666666666
+     },
+     {
+      "lo": 0.9,
+      "hi": 1.0,
+      "n": 32,
+      "mean_p": 0.971725988362589,
+      "freq": 0.90625
+     }
+    ]
+   },
+   "p_blend": {
+    "logloss": 0.37217204391440734,
+    "brier": 0.11770235468046758,
+    "clipped": 0,
+    "reliability": [
+     {
+      "lo": 0.0,
+      "hi": 0.1,
+      "n": 12,
+      "mean_p": 0.060554673506560575,
+      "freq": 0.0
+     },
+     {
+      "lo": 0.1,
+      "hi": 0.2,
+      "n": 13,
+      "mean_p": 0.157311094838865,
+      "freq": 0.07692307692307693
+     },
+     {
+      "lo": 0.2,
+      "hi": 0.3,
+      "n": 15,
+      "mean_p": 0.24669587251039493,
+      "freq": 0.13333333333333333
+     },
+     {
+      "lo": 0.3,
+      "hi": 0.4,
+      "n": 8,
+      "mean_p": 0.35199468381353655,
+      "freq": 0.125
+     },
+     {
+      "lo": 0.4,
+      "hi": 0.5,
+      "n": 5,
+      "mean_p": 0.44392800002981947,
+      "freq": 0.2
+     },
+     {
+      "lo": 0.5,
+      "hi": 0.6,
+      "n": 11,
+      "mean_p": 0.5431087315845461,
+      "freq": 0.2727272727272727
+     },
+     {
+      "lo": 0.6,
+      "hi": 0.7,
+      "n": 11,
+      "mean_p": 0.6531714138470831,
+      "freq": 0.45454545454545453
+     },
+     {
+      "lo": 0.7,
+      "hi": 0.8,
+      "n": 5,
+      "mean_p": 0.7470469466185896,
+      "freq": 1.0
+     },
+     {
+      "lo": 0.8,
+      "hi": 0.9,
+      "n": 17,
+      "mean_p": 0.8499547391688204,
+      "freq": 0.8235294117647058
+     },
+     {
+      "lo": 0.9,
+      "hi": 1.0,
+      "n": 26,
+      "mean_p": 0.9556700034850809,
+      "freq": 1.0
+     }
+    ]
+   },
+   "coin_flip": {
+    "logloss": 0.6931471805599453,
+    "brier": 0.25
+   },
+   "market_minus_model": {
+    "logloss_diff": -0.14631249758651174,
+    "ci95_month_bootstrap": [
+     -0.24983736484194508,
+     -0.03547134688303814
+    ],
+    "beats_market": false
+   },
+   "market_minus_blend": {
+    "logloss_diff": -0.03308741794163967,
+    "ci95_month_bootstrap": [
+     -0.07456995554771968,
+     0.013769891991801397
+    ],
+    "beats_market": false
+   },
+   "disagreements_over_0_2": [
+    {
+     "ticker": "KXCPI-25APR-T0.2",
+     "k": 0.2,
+     "nowcast": 0.217748780874516,
+     "p_model": 0.3965,
+     "p_market": 0.645,
+     "y": 0
+    },
+    {
+     "ticker": "KXCPI-25MAR-T-0.1",
+     "k": -0.1,
+     "nowcast": 0.0281482293168166,
+     "p_model": 0.7376,
+     "p_market": 0.9550000000000001,
+     "y": 0
+    },
+    {
+     "ticker": "KXCPI-25FEB-T0.2",
+     "k": 0.2,
+     "nowcast": 0.230486984684081,
+     "p_model": 0.4369,
+     "p_market": 0.8,
+     "y": 0
+    },
+    {
+     "ticker": "KXCPI-25FEB-T0.1",
+     "k": 0.1,
+     "nowcast": 0.230486984684081,
+     "p_model": 0.7437,
+     "p_market": 0.96,
+     "y": 1
+    },
+    {
+     "ticker": "KXCPI-25JAN-T0.2",
+     "k": 0.2,
+     "nowcast": 0.242424629147151,
+     "p_model": 0.4754,
+     "p_market": 0.8500000000000001,
+     "y": 1
+    },
+    {
+     "ticker": "CPI-24OCT-T0.4",
+     "k": 0.4,
+     "nowcast": 0.181834466651695,
+     "p_model": 0.0146,
+     "p_market": 0.5,
+     "y": 0
+    },
+    {
+     "ticker": "CPI-24OCT-T0.3",
+     "k": 0.3,
+     "nowcast": 0.181834466651695,
+     "p_model": 0.0856,
+     "p_market": 0.5,
+     "y": 0
+    },
+    {
+     "ticker": "CPI-24OCT-T0.2",
+     "k": 0.2,
+     "nowcast": 0.181834466651695,
+     "p_model": 0.2896,
+     "p_market": 0.5,
+     "y": 0
+    },
+    {
+     "ticker": "CPI-24OCT-T0.1",
+     "k": 0.1,
+     "nowcast": 0.181834466651695,
+     "p_model": 0.6022,
+     "p_market": 0.835,
+     "y": 1
+    },
+    {
+     "ticker": "CPI-24AUG-T0.2",
+     "k": 0.2,
+     "nowcast": 0.204545921378092,
+     "p_model": 0.3558,
+     "p_market": 0.12,
+     "y": 0
+    },
+    {
+     "ticker": "CPI-24JUL-T0.2",
+     "k": 0.2,
+     "nowcast": 0.237207807303367,
+     "p_model": 0.4586,
+     "p_market": 0.175,
+     "y": 0
+    },
+    {
+     "ticker": "CPI-24MAR-T0.3",
+     "k": 0.3,
+     "nowcast": 0.3414123189937,
+     "p_model": 0.4721,
+     "p_market": 0.16,
+     "y": 1
+    },
+    {
+     "ticker": "CPI-24JAN-T0.1",
+     "k": 0.1,
+     "nowcast": 0.13100846500564,
+     "p_model": 0.4386,
+     "p_market": 0.6499999999999999,
+     "y": 1
+    },
+    {
+     "ticker": "CPI-23DEC-T0.3",
+     "k": 0.3,
+     "nowcast": 0.30120238809612,
+     "p_model": 0.3457,
+     "p_market": 0.04,
+     "y": 0
+    },
+    {
+     "ticker": "CPI-23NOV-T-0.1",
+     "k": -0.1,
+     "nowcast": -0.00913471914003272,
+     "p_model": 0.6302,
+     "p_market": 0.9199999999999999,
+     "y": 1
+    },
+    {
+     "ticker": "CPI-22DEC-TN0.2",
+     "k": -0.2,
+     "nowcast": 0.121098241931858,
+     "p_model": 0.9863,
+     "p_market": 0.625,
+     "y": 1
+    },
+    {
+     "ticker": "CPI-22DEC-TN0.1",
+     "k": -0.1,
+     "nowcast": 0.121098241931858,
+     "p_model": 0.918,
+     "p_market": 0.24,
+     "y": 0
+    },
+    {
+     "ticker": "CPI-23NOV-T0.0",
+     "k": 0.0,
+     "nowcast": -0.00913471914003272,
+     "p_model": 0.3152,
+     "p_market": 0.5549999999999999,
+     "y": 1
+    },
+    {
+     "ticker": "CPI-23SEP-T0.4",
+     "k": 0.4,
+     "nowcast": 0.39052951098285,
+     "p_model": 0.3142,
+     "p_market": 0.08,
+     "y": 0
+    },
+    {
+     "ticker": "CPI-23SEP-T0.3",
+     "k": 0.3,
+     "nowcast": 0.39052951098285,
+     "p_model": 0.6292,
+     "p_market": 0.405,
+     "y": 1
+    },
+    {
+     "ticker": "CPI-23AUG-T0.8",
+     "k": 0.8,
+     "nowcast": 0.789346717069817,
+     "p_model": 0.3108,
+     "p_market": 0.015,
+     "y": 0
+    },
+    {
+     "ticker": "CPI-23AUG-T0.7",
+     "k": 0.7,
+     "nowcast": 0.789346717069817,
+     "p_model": 0.6256,
+     "p_market": 0.085,
+     "y": 0
+    },
+    {
+     "ticker": "CPI-23AUG-T0.6",
+     "k": 0.6,
+     "nowcast": 0.789346717069817,
+     "p_model": 0.8715,
+     "p_market": 0.515,
+     "y": 0
+    },
+    {
+     "ticker": "CPI-23JUL-T0.4",
+     "k": 0.4,
+     "nowcast": 0.406276130736562,
+     "p_model": 0.361,
+     "p_market": 0.015,
+     "y": 0
+    },
+    {
+     "ticker": "CPI-23JUL-T0.3",
+     "k": 0.3,
+     "nowcast": 0.406276130736562,
+     "p_model": 0.6765,
+     "p_market": 0.05500000000000001,
+     "y": 0
+    },
+    {
+     "ticker": "CPI-23JUL-T0.2",
+     "k": 0.2,
+     "nowcast": 0.406276130736562,
+     "p_model": 0.8982,
+     "p_market": 0.24,
+     "y": 0
+    },
+    {
+     "ticker": "CPI-23JUN-T0.3",
+     "k": 0.3,
+     "nowcast": 0.423795902201497,
+     "p_model": 0.7259,
+     "p_market": 0.045000000000000005,
+     "y": 0
+    },
+    {
+     "ticker": "CPI-23JUN-T0.2",
+     "k": 0.2,
+     "nowcast": 0.423795902201497,
+     "p_model": 0.9213,
+     "p_market": 0.27,
+     "y": 0
+    },
+    {
+     "ticker": "CPI-23JUN-T0.1",
+     "k": 0.1,
+     "nowcast": 0.423795902201497,
+     "p_model": 0.987,
+     "p_market": 0.635,
+     "y": 1
+    },
+    {
+     "ticker": "CPI-23MAY-T0.1",
+     "k": 0.1,
+     "nowcast": 0.191102517094392,
+     "p_model": 0.631,
+     "p_market": 0.33999999999999997,
+     "y": 0
+    },
+    {
+     "ticker": "CPI-23APR-T0.6",
+     "k": 0.6,
+     "nowcast": 0.608716511827863,
+     "p_model": 0.3685,
+     "p_market": 0.030000000000000002,
+     "y": 0
+    },
+    {
+     "ticker": "CPI-23APR-T0.5",
+     "k": 0.5,
+     "nowcast": 0.608716511827863,
+     "p_model": 0.6836,
+     "p_market": 0.065,
+     "y": 0
+    },
+    {
+     "ticker": "CPI-23APR-T0.4",
+     "k": 0.4,
+     "nowcast": 0.608716511827863,
+     "p_model": 0.9017,
+     "p_market": 0.345,
+     "y": 0
+    },
+    {
+     "ticker": "CPI-23MAR-T0.3",
+     "k": 0.3,
+     "nowcast": 0.300586166573628,
+     "p_model": 0.3438,
+     "p_market": 0.07,
+     "y": 0
+    },
+    {
+     "ticker": "CPI-23MAR-T0.2",
+     "k": 0.2,
+     "nowcast": 0.300586166573628,
+     "p_model": 0.6597,
+     "p_market": 0.375,
+     "y": 0
+    },
+    {
+     "ticker": "CPI-23FEB-T0.5",
+     "k": 0.5,
+     "nowcast": 0.536749865743129,
+     "p_model": 0.4571,
+     "p_market": 0.09,
+     "y": 0
+    },
+    {
+     "ticker": "CPI-23FEB-T0.4",
+     "k": 0.4,
+     "nowcast": 0.536749865743129,
+     "p_model": 0.7598,
+     "p_market": 0.315,
+     "y": 0
+    },
+    {
+     "ticker": "CPI-23JAN-T0.6",
+     "k": 0.6,
+     "nowcast": 0.647054090382272,
+     "p_model": 0.4904,
+     "p_market": 0.07500000000000001,
+     "y": 0
+    },
+    {
+     "ticker": "CPI-23JAN-T0.5",
+     "k": 0.5,
+     "nowcast": 0.647054090382272,
+     "p_model": 0.7851,
+     "p_market": 0.185,
+     "y": 0
+    },
+    {
+     "ticker": "CPI-23JAN-T0.4",
+     "k": 0.4,
+     "nowcast": 0.647054090382272,
+     "p_model": 0.9456,
+     "p_market": 0.5700000000000001,
+     "y": 1
+    },
+    {
+     "ticker": "CPI-22DEC-T0.1",
+     "k": 0.1,
+     "nowcast": 0.121098241931858,
+     "p_model": 0.407,
+     "p_market": 0.03,
+     "y": 0
+    },
+    {
+     "ticker": "CPI-22DEC-T0.0",
+     "k": 0.0,
+     "nowcast": 0.121098241931858,
+     "p_model": 0.7185,
+     "p_market": 0.09,
+     "y": 0
+    }
+   ]
+  },
+  "trading_rule": {
+   "scored": false,
+   "reason": "development primary rule not passed"
+  },
+  "primary_model_beats_market_1h": false,
+  "secondary_blend_beats_market_1h": false
+ },
+ "settled_value_vs_cleveland_actual": [
+  {
+   "event": "KXCPI-25APR",
+   "kalshi_value": 0.2,
+   "cleveland_actual": 0.22089075919467,
+   "cleveland_release_label": "05/13",
+   "one_decimal_matches": true
+  },
+  {
+   "event": "KXCPI-25MAR",
+   "kalshi_value": -0.1,
+   "cleveland_actual": -0.0500351809866184,
+   "cleveland_release_label": "04/10",
+   "one_decimal_matches": true
+  },
+  {
+   "event": "KXCPI-25FEB",
+   "kalshi_value": 0.2,
+   "cleveland_actual": 0.215929247914337,
+   "cleveland_release_label": "03/12",
+   "one_decimal_matches": true
+  },
+  {
+   "event": "KXCPI-25JAN",
+   "kalshi_value": 0.5,
+   "cleveland_actual": 0.466935136003133,
+   "cleveland_release_label": "02/12",
+   "one_decimal_matches": true
+  },
+  {
+   "event": "KXCPI-24DEC",
+   "kalshi_value": 0.4,
+   "cleveland_actual": 0.3931222565976,
+   "cleveland_release_label": "01/15",
+   "one_decimal_matches": true
+  },
+  {
+   "event": "KXCPI-24NOV",
+   "kalshi_value": 0.3,
+   "cleveland_actual": 0.312882385387403,
+   "cleveland_release_label": "12/11",
+   "one_decimal_matches": true
+  },
+  {
+   "event": "CPI-24OCT",
+   "kalshi_value": 0.2,
+   "cleveland_actual": 0.244052801840566,
+   "cleveland_release_label": "11/13",
+   "one_decimal_matches": true
+  },
+  {
+   "event": "CPI-24SEP",
+   "kalshi_value": 0.2,
+   "cleveland_actual": 0.17986699392909,
+   "cleveland_release_label": "10/10",
+   "one_decimal_matches": true
+  },
+  {
+   "event": "CPI-24AUG",
+   "kalshi_value": 0.2,
+   "cleveland_actual": 0.187220524727771,
+   "cleveland_release_label": "09/11",
+   "one_decimal_matches": true
+  },
+  {
+   "event": "CPI-24JUL",
+   "kalshi_value": 0.2,
+   "cleveland_actual": 0.15492782280091,
+   "cleveland_release_label": "08/14",
+   "one_decimal_matches": true
+  },
+  {
+   "event": "CPI-24JUN",
+   "kalshi_value": -0.1,
+   "cleveland_actual": -0.0561896400351314,
+   "cleveland_release_label": "07/11",
+   "one_decimal_matches": true
+  },
+  {
+   "event": "CPI-24MAY",
+   "kalshi_value": 0.0,
+   "cleveland_actual": 0.00574699799176237,
+   "cleveland_release_label": "06/12",
+   "one_decimal_matches": true
+  },
+  {
+   "event": "CPI-24APR",
+   "kalshi_value": 0.3,
+   "cleveland_actual": 0.312910354546325,
+   "cleveland_release_label": "05/15",
+   "one_decimal_matches": true
+  },
+  {
+   "event": "CPI-24MAR",
+   "kalshi_value": 0.4,
+   "cleveland_actual": 0.378069402740366,
+   "cleveland_release_label": "04/10",
+   "one_decimal_matches": true
+  },
+  {
+   "event": "CPI-24FEB",
+   "kalshi_value": 0.4,
+   "cleveland_actual": 0.442062095354956,
+   "cleveland_release_label": "03/12",
+   "one_decimal_matches": true
+  },
+  {
+   "event": "CPI-24JAN",
+   "kalshi_value": 0.3,
+   "cleveland_actual": 0.305433015268397,
+   "cleveland_release_label": "02/13",
+   "one_decimal_matches": true
+  },
+  {
+   "event": "CPI-23DEC",
+   "kalshi_value": 0.3,
+   "cleveland_actual": 0.303003731525076,
+   "cleveland_release_label": "01/11",
+   "one_decimal_matches": true
+  },
+  {
+   "event": "CPI-23NOV",
+   "kalshi_value": 0.1,
+   "cleveland_actual": 0.0968730800112949,
+   "cleveland_release_label": "12/12",
+   "one_decimal_matches": true
+  },
+  {
+   "event": "CPI-23OCT",
+   "kalshi_value": 0.0,
+   "cleveland_actual": 0.0448808219044583,
+   "cleveland_release_label": "11/14",
+   "one_decimal_matches": true
+  },
+  {
+   "event": "CPI-23SEP",
+   "kalshi_value": 0.4,
+   "cleveland_actual": 0.395730550594409,
+   "cleveland_release_label": "10/12",
+   "one_decimal_matches": true
+  },
+  {
+   "event": "CPI-23JUL",
+   "kalshi_value": 0.2,
+   "cleveland_actual": 0.166863589838107,
+   "cleveland_release_label": "08/10",
+   "one_decimal_matches": true
+  },
+  {
+   "event": "CPI-23MAY",
+   "kalshi_value": 0.1,
+   "cleveland_actual": 0.124126001095992,
+   "cleveland_release_label": "06/13",
+   "one_decimal_matches": true
+  },
+  {
+   "event": "CPI-22DEC",
+   "kalshi_value": -0.1,
+   "cleveland_actual": -0.0794371692212748,
+   "cleveland_release_label": "01/12",
+   "one_decimal_matches": true
+  },
+  {
+   "event": "CPI-23AUG",
+   "kalshi_value": 0.6,
+   "cleveland_actual": 0.631185353608377,
+   "cleveland_release_label": "09/13",
+   "one_decimal_matches": true
+  },
+  {
+   "event": "CPI-23JUN",
+   "kalshi_value": 0.2,
+   "cleveland_actual": 0.18035305677,
+   "cleveland_release_label": "07/12",
+   "one_decimal_matches": true
+  },
+  {
+   "event": "CPI-23APR",
+   "kalshi_value": 0.4,
+   "cleveland_actual": 0.367783491491291,
+   "cleveland_release_label": "05/10",
+   "one_decimal_matches": true
+  },
+  {
+   "event": "CPI-23MAR",
+   "kalshi_value": 0.1,
+   "cleveland_actual": 0.0530419561873385,
+   "cleveland_release_label": "04/12",
+   "one_decimal_matches": true
+  },
+  {
+   "event": "CPI-23FEB",
+   "kalshi_value": 0.4,
+   "cleveland_actual": 0.370005590012523,
+   "cleveland_release_label": "03/14",
+   "one_decimal_matches": true
+  },
+  {
+   "event": "CPI-23JAN",
+   "kalshi_value": 0.5,
+   "cleveland_actual": 0.517074149637109,
+   "cleveland_release_label": "02/14",
+   "one_decimal_matches": true
+  }
+ ]
+}

@@ -1,0 +1,465 @@
+{
+ "hypothesis": "EH-003",
+ "period": "holdout",
+ "computed_utc": "2026-12-13T17:27:52Z",
+ "definition": "dev: day 0 before 2024-01-01; holdout: day 0 from 2024-01-01 with day +61 inside the data",
+ "sessions": {
+  "first": "2020-05-18",
+  "last": "2026-12-11",
+  "count": 1652
+ },
+ "thresholds": {
+  "q5_minus_q1_points": 1.0,
+  "q5_points": 0.5
+ },
+ "cost_per_side": {
+  "1B-5B": 0.0015,
+  "100M-1B": 0.003
+ },
+ "seed": 20261212,
+ "resamples": 2000,
+ "exclusions": {
+  "price_below_5": 15246,
+  "median_dollar_volume_below_1M": 5523,
+  "dedup_within_20_sessions": 4295,
+  "market_cap_outside_100M_5B": 24124,
+  "fewer_than_60_volume_sessions": 1385,
+  "no_shares_outstanding_before_day_plus1": 7328,
+  "ear_unknown_empty_benchmark_at_day_minus1": 56,
+  "no_bar_day_minus1_or_plus1": 951,
+  "window_edge_no_day_minus1_or_day_plus2": 47,
+  "day0_after_last_session": 2
+ },
+ "event_steps": {
+  "filings_in_window": 89222,
+  "after_dedup": 84925,
+  "passed_filters": 30265
+ },
+ "conventions": {
+  "acceptance_time_zone": "acceptanceDateTime is UTC (verified: after-17:30 Eastern acceptances carry the next filingDate); converted to America/New_York for the day-0 rule",
+  "session_calendar": "sessions are the dates with an SPY SIP daily bar in the download window",
+  "primary_symbol_per_cik": "a CIK with several listed Alpaca symbols (units, warrants, rights, preferreds, second classes, ETNs) is represented by the first of its tickers in company_tickers.json order, then submissions `tickers` order; only primary symbols form the universe and the equal-weighted benchmark",
+  "event_form": "form exactly '8-K' (8-K/A excluded); items split on ',' include '2.02'",
+  "dedup": "per CIK, events sorted by day 0 then acceptance time; an event whose day 0 is fewer than 20 sessions after the last kept event's day 0 is dropped; applied before the formation filters; filings before the bar window are not seen",
+  "formation_prices": "the $5 and market-cap filters use the unadjusted (raw) SIP close of day +1; returns and EAR use split-adjusted closes",
+  "shares_outstanding": "dei:EntityCommonStockSharesOutstanding facts filed strictly before day +1's date; the latest filed date, then the latest period end; ties take the last listed",
+  "dollar_volume": "median of raw close x raw volume over the 60 sessions ending at day +1 inclusive; fewer than 60 bars in that span excludes the event",
+  "ear_and_benchmark": "equal-weighted benchmark over sessions a..b = mean of adj(b)/adj(a)-1 over universe primary symbols that pass all three formation filters at session a (research lead answer 1, 2026-12-13) and have bars on both a and b; EAR uses a = day -1, holding uses a = entry (day +2); no trimming or winsorizing",
+  "ranking_pool": "events passing the formation filters whose day +1 lies in the 252 sessions ending at this event's day +1 (inclusive, same-day events included); quintile = min(5, floor(5 x share of pool EARs strictly below this EAR) + 1); scored only if day 0 is at or after session 252 and the pool holds at least 300 events",
+  "exit": "close of day +61, or the last split-adjusted bar on or before day +61 (an early exit if that is not day +61); the benchmark uses the same entry and exit sessions",
+  "missing_bars": "an event without a bar on day -1, day +1 or day +2 is excluded and counted; an event whose EAR benchmark set is empty (day -1 in the first 59 sessions, before any stock has 60 bars of volume history) has an unknown EAR and is excluded and counted",
+  "costs": "per side by market-cap bucket at formation ($1B-$5B: 15 bp; $100M-$1B: 30 bp), charged at entry and exit; Q5 net = excess - 2c; Q1 short net = -excess - 2c; Q5-Q1 = mean(Q5 net) + mean(Q1 short net)",
+  "bootstrap": "calendar months of day 0 resampled with replacement (as many draws as months), 2,000 resamples, random.Random(20261212) per statistic, interval = sorted values at int(0.025n) and int(0.975n)-1",
+  "mde": "1.96 x 2 (month clustering) x sd x sqrt(1/n_Q5 + 1/n_Q1), sd = development-period standard deviation of 60-session excess returns over the answer-1 benchmark stock-dates (start session in development, window inside the data)",
+  "halves": "descriptive: each period split at the calendar midpoint between its first and last scored day 0"
+ },
+ "results": {
+  "main": {
+   "n_q5": 2780,
+   "n_q1": 2847,
+   "months": 33,
+   "q5_minus_q1": {
+    "mean": 0.0032273370798008637,
+    "ci95": [
+     -0.012665066394557327,
+     0.01974100704553821
+    ]
+   },
+   "q5": {
+    "mean": 0.0022907386808807126,
+    "ci95": [
+     -0.010579637434061857,
+     0.015801896509544833
+    ],
+    "hit_rate": 0.4553956834532374
+   },
+   "q1_short": {
+    "mean": 0.000936598398920151,
+    "hit_rate": 0.5570776255707762
+   }
+  },
+  "verdict_this_period": {
+   "primary": false,
+   "tradability": false
+  },
+  "quintile_means_after_costs_long": {
+   "1": -0.009676324426317415,
+   "2": -0.012073455604578594,
+   "3": -0.01204486965444508,
+   "4": -0.008303891984501483,
+   "5": 0.0022907386808807126
+  },
+  "quintile_counts": {
+   "1": 2847,
+   "2": 2744,
+   "3": 2778,
+   "4": 2726,
+   "5": 2780
+  },
+  "by_half": {
+   "midpoint": "2025-05-09",
+   "first": {
+    "n_q5": 1403,
+    "n_q1": 1452,
+    "months": 17,
+    "q5_minus_q1": {
+     "mean": 0.017945216729077933,
+     "ci95": [
+      -0.002857284106224418,
+      0.03543658789651496
+     ]
+    },
+    "q5": {
+     "mean": 0.0012037949904042421,
+     "ci95": [
+      -0.01441329593067381,
+      0.016955202394810232
+     ],
+     "hit_rate": 0.4568781183178902
+    },
+    "q1_short": {
+     "mean": 0.01674142173867369,
+     "hit_rate": 0.5681818181818182
+    }
+   },
+   "second": {
+    "n_q5": 1377,
+    "n_q1": 1395,
+    "months": 17,
+    "q5_minus_q1": {
+     "mean": -0.01211580778499086,
+     "ci95": [
+      -0.033088722502402024,
+      0.010089990478443958
+     ]
+    },
+    "q5": {
+     "mean": 0.003398205636391597,
+     "ci95": [
+      -0.01463238959970752,
+      0.0271784476550362
+     ],
+     "hit_rate": 0.4538852578068264
+    },
+    "q1_short": {
+     "mean": -0.015514013421382457,
+     "hit_rate": 0.5455197132616487
+    }
+   }
+  },
+  "by_year": {
+   "2024": {
+    "n_q5": 963,
+    "n_q1": 974,
+    "months": 12,
+    "q5_minus_q1": {
+     "mean": 0.02873466057667841,
+     "ci95": [
+      0.008235712140988963,
+      0.04279456381455013
+     ]
+    },
+    "q5": {
+     "mean": 0.003007204082538612,
+     "ci95": [
+      -0.015698865477342512,
+      0.018062485818632505
+     ],
+     "hit_rate": 0.4652128764278297
+    },
+    "q1_short": {
+     "mean": 0.025727456494139798,
+     "hit_rate": 0.5770020533880903
+    }
+   },
+   "2025": {
+    "n_q5": 1047,
+    "n_q1": 1047,
+    "months": 12,
+    "q5_minus_q1": {
+     "mean": -0.0016301764420787626,
+     "ci95": [
+      -0.02179707044082564,
+      0.02205247970005056
+     ]
+    },
+    "q5": {
+     "mean": 0.0036958569246421497,
+     "ci95": [
+      -0.021876046018664205,
+      0.035525080674228666
+     ],
+     "hit_rate": 0.44317096466093603
+    },
+    "q1_short": {
+     "mean": -0.005326033366720912,
+     "hit_rate": 0.5558739255014327
+    }
+   },
+   "2026": {
+    "n_q5": 770,
+    "n_q1": 826,
+    "months": 9,
+    "q5_minus_q1": {
+     "mean": -0.020873882421285374,
+     "ci95": [
+      -0.046957224365120113,
+      0.009544688694116232
+     ]
+    },
+    "q5": {
+     "mean": -0.0005159041542034199,
+     "ci95": [
+      -0.015636457814786824,
+      0.023326249582332995
+     ],
+     "hit_rate": 0.4597402597402597
+    },
+    "q1_short": {
+     "mean": -0.020357978267081956,
+     "hit_rate": 0.5351089588377724
+    }
+   }
+  },
+  "by_bucket": {
+   "1B-5B": {
+    "n_q5": 1672,
+    "n_q1": 1547,
+    "months": 33,
+    "q5_minus_q1": {
+     "mean": -0.0005982835236152404,
+     "ci95": [
+      -0.020171227897969116,
+      0.02140282793694814
+     ]
+    },
+    "q5": {
+     "mean": -0.0012497062672099696,
+     "ci95": [
+      -0.01095545944880523,
+      0.009111280893384999
+     ],
+     "hit_rate": 0.45753588516746413
+    },
+    "q1_short": {
+     "mean": 0.0006514227435947292,
+     "hit_rate": 0.5559146735617324
+    }
+   },
+   "100M-1B": {
+    "n_q5": 1108,
+    "n_q1": 1300,
+    "months": 33,
+    "q5_minus_q1": {
+     "mean": 0.008909317006034884,
+     "ci95": [
+      -0.017286177356581587,
+      0.034196757708255206
+     ]
+    },
+    "q5": {
+     "mean": 0.007633359577277481,
+     "ci95": [
+      -0.016087749015874325,
+      0.03163316290772606
+     ],
+     "hit_rate": 0.45216606498194944
+    },
+    "q1_short": {
+     "mean": 0.0012759574287574027,
+     "hit_rate": 0.5584615384615385
+    }
+   }
+  },
+  "doubled_costs": {
+   "n_q5": 2780,
+   "n_q1": 2847,
+   "months": 33,
+   "q5_minus_q1": {
+    "mean": -0.00533820938713518,
+    "ci95": [
+     -0.021248932409629627,
+     0.011229894329518025
+    ]
+   },
+   "q5": {
+    "mean": -0.0019049447723566988,
+    "ci95": [
+     -0.014700320076470319,
+     0.011603077611907037
+    ],
+    "hit_rate": 0.4485611510791367
+   },
+   "q1_short": {
+    "mean": -0.003433264614778481,
+    "hit_rate": 0.5465402177730945
+   }
+  },
+  "exit_day21": {
+   "n_q5": 2780,
+   "n_q1": 2847,
+   "months": 33,
+   "q5_minus_q1": {
+    "mean": -0.0032745447119079474,
+    "ci95": [
+     -0.013692270536235514,
+     0.007421284936004652
+    ]
+   },
+   "q5": {
+    "mean": -0.0028379454105764454,
+    "ci95": [
+     -0.009203039496087756,
+     0.003703477049085797
+    ],
+    "hit_rate": 0.45359712230215826
+   },
+   "q1_short": {
+    "mean": -0.00043659930133150193,
+    "hit_rate": 0.5353003161222339
+   }
+  },
+  "exit_day41": {
+   "n_q5": 2780,
+   "n_q1": 2847,
+   "months": 33,
+   "q5_minus_q1": {
+    "mean": 0.001526130832115227,
+    "ci95": [
+     -0.012754328959324868,
+     0.016554108376893195
+    ]
+   },
+   "q5": {
+    "mean": 0.0038726511616920087,
+    "ci95": [
+     -0.007075999776521489,
+     0.01528924055474627
+    ],
+    "hit_rate": 0.4607913669064748
+   },
+   "q1_short": {
+    "mean": -0.0023465203295767816,
+    "hit_rate": 0.5472427116262732
+   }
+  },
+  "q5_excess_over_spy_after_costs": {
+   "mean": -0.010211137934715038,
+   "ci95": [
+    -0.029005175783293025,
+    0.009487681624306894
+   ],
+   "n": 2780
+  },
+  "q5_excess_over_ew_before_costs": 0.006486422134118125,
+  "counts": {
+   "scored_events": 13875,
+   "intraday_acceptances": 456,
+   "intraday_acceptances_q1_q5": 112,
+   "early_exits": 1,
+   "early_exits_q1_q5": 1,
+   "months": 33,
+   "first_day0": "2024-01-02",
+   "last_day0": "2026-09-15"
+  },
+  "extreme_single_session_prints": {
+   "rule": "split-adjusted close-to-close move above +300% or below -80% between day -1 and the day +61 exit; descriptive, all events stay in the verdict",
+   "events": 16,
+   "events_q1_q5": 6,
+   "detail": [
+    {
+     "symbol": "AMLX",
+     "day0": "2024-02-22",
+     "q": 5
+    },
+    {
+     "symbol": "JBIO",
+     "day0": "2024-03-26",
+     "q": 4
+    },
+    {
+     "symbol": "JBIO",
+     "day0": "2024-05-14",
+     "q": 5
+    },
+    {
+     "symbol": "SRRK",
+     "day0": "2024-08-08",
+     "q": 3
+    },
+    {
+     "symbol": "FLNA",
+     "day0": "2024-11-07",
+     "q": 3
+    },
+    {
+     "symbol": "NMRA",
+     "day0": "2024-11-12",
+     "q": 1
+    },
+    {
+     "symbol": "TVRD",
+     "day0": "2025-08-15",
+     "q": 4
+    },
+    {
+     "symbol": "RZLT",
+     "day0": "2025-09-18",
+     "q": 3
+    },
+    {
+     "symbol": "RZLT",
+     "day0": "2025-11-07",
+     "q": 4
+    },
+    {
+     "symbol": "CAPR",
+     "day0": "2025-11-11",
+     "q": 4
+    },
+    {
+     "symbol": "ENGN",
+     "day0": "2026-03-09",
+     "q": 1
+    },
+    {
+     "symbol": "SION",
+     "day0": "2026-05-12",
+     "q": 2
+    },
+    {
+     "symbol": "TENX",
+     "day0": "2026-05-12",
+     "q": 3
+    },
+    {
+     "symbol": "TENX",
+     "day0": "2026-07-31",
+     "q": 2
+    },
+    {
+     "symbol": "EYPT",
+     "day0": "2026-08-05",
+     "q": 5
+    },
+    {
+     "symbol": "SION",
+     "day0": "2026-08-06",
+     "q": 5
+    }
+   ]
+  }
+ },
+ "verdict": {
+  "primary_pass": false,
+  "tradability_pass": false,
+  "development": {
+   "primary": false,
+   "tradability": false
+  },
+  "holdout": {
+   "primary": false,
+   "tradability": false
+  }
+ }
+}

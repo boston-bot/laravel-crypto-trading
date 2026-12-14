@@ -2,22 +2,116 @@
 
 All milestones below are initially **not implemented/verified by this documentation task**. Work in order. A green checkbox requires test evidence, not only code presence. Use [the implementation plan](IMPLEMENTATION-PLAN.md) as the specification.
 
-## Edge hypothesis register and EH-001 pre-registration (December 12, documentation only)
+## Quant research program and scoreboard (December 12, documentation only)
+
+Owner instruction: the research lead owns the idea queue and test design without being
+prompted; Opus sessions implement and run; records are merged to `main` and pushed. Wrote
+[the program](QUANT-RESEARCH-PROGRAM.md) (roles, standing authorizations and gates, cycle,
+handoff template, ranking, queue, power note on the L10 forward capture, model usage, Git
+policy) and [the scoreboard](RESEARCH-SCOREBOARD.md) (every test in plain language, the
+ledger, open items, owner decisions). Added the research standards section to the
+register. No code, migration, gate, schedule, policy or order path changed; no tests apply.
+
+- [x] Program, scoreboard and standards written and linked from the index.
+- [x] Sibling research branches `claude/kalshi-l10-cross-market-f9522c` and
+  `claude/gallant-pare-63b4e2` merged here; `main` fast-forwarded and pushed.
+- [ ] Owner decisions on the scoreboard: L10 sample size; SEC EDGAR contact for EH-003.
+- [x] EH-003 designed and pre-registered (universe, 8-K Item 2.02 events, EAR signal,
+  trailing quintiles, +2 to +61 holding, size-bucket costs, split at 2024-01-01, MDE
+  estimate 1.5–1.8 points, +1.0-point threshold, primary and tradability rules, limits,
+  implementer brief). No data downloaded.
+- [x] EH-003 step 1: owner set `SEC_EDGAR_USER_AGENT`; the implementer ran coverage,
+  development and holdout once on December 13 (section above).
+
+## EH-003 post-earnings drift: data, coverage, development and holdout (December 13, research only)
+
+Implementer run of [EH-003](EDGE-HYPOTHESIS-REGISTER.md#eh-003-post-earnings-announcement-drift-in-small-and-mid-caps)
+on branch `claude/research-eh-003-pead-4f1054` (pre-registration commit `ee2e50d`).
+Research scripts and public/keyed read-only downloads only: no application code,
+migration, gate, schedule, policy or order path changed; no LLM call; no PHPUnit tests
+apply. Credentials read from the main checkout's `.env` at run time, never printed or
+committed (checked by searching every script, result and log for the values).
+
+- [x] Step 2: `research/pead/fetch.py` (resumable, SEC one request per 150 ms with the
+  owner's User-Agent, Alpaca 100 symbols and at most 100 requests per minute) downloaded
+  `company_tickers.json`, `submissions.zip` (1,585,130,406 bytes), `companyfacts.zip`
+  (1,431,965,201 bytes), the Alpaca assets list (paper host) and SIP daily bars for 5,463
+  symbols, split-adjusted and raw, 2020-05-18 to 2026-12-11; every file in `MANIFEST.json`
+  with URL, bytes, SHA-256 and UTC time.
+- [x] Step 3: `python3 -I research/pead/pead_test.py coverage` →
+  `research/pead/results/pead-coverage.json`: inactive symbols with an operating CIK 3.6%
+  (103 of 105 are reused tickers, so the universe is effectively survivors); inactive bar
+  coverage 15/20 and 18/20; development 11,669 scored events (Q1 2,383, Q5 2,446), holdout
+  13,875 (Q1 2,855, Q5 2,763); literal MDE 30.2 / 28.0 points (underpowered).
+- [x] Research lead answered the seven implementer questions (recorded verbatim, commit
+  `4439c9c`, before any outcome): benchmark = primary symbols passing all three formation
+  filters at the window's first session; raw prices for the filters; the provisional
+  conventions confirmed. Coverage rerun: development SD of 60-session excess returns
+  25.8%, MDE 2.91 / 2.70 points (underpowered); development 11,669 scored events (Q1 2,397,
+  Q5 2,438), holdout 13,875 (Q1 2,847, Q5 2,780).
+- [x] Step 4: `pead_test.py dev` at 17:25 UTC, written down in the register (commit
+  `7cfbfb7`) before the holdout: Q5−Q1 −0.55 points after costs (−2.85 to +1.69); Q5
+  −0.06 (−1.69 to +1.54).
+- [x] Step 5: `pead_test.py holdout` once at 17:27 UTC; a second run is refused. Q5−Q1
+  +0.32 (−1.27 to +1.97); Q5 +0.23 (−1.06 to +1.58).
+- [x] Verdict recorded against the fixed rules: **primary fail, tradability fail**; regime
+  tables (halves, years, size buckets, doubled costs, exits +21/+41, Q5 over SPY, intraday
+  and early-exit counts, extreme-print counts) in the register. Draft scoreboard row added.
+- [ ] Research lead: interpretation, scoreboard ledger and queue; merge to `main` and push.
+
+## Edge hypothesis register and EH-001 CPI nowcast test (December 12, research only)
 
 Owner asked for the next phase beyond simple rules. Drafted [the register](EDGE-HYPOTHESIS-REGISTER.md):
 a mechanism-first gate, a table of candidate/rejected hypotheses cross-referenced to
 existing results, and the EH-001 CPI nowcast protocol recorded at about 19:05 UTC
-before any nowcast input was downloaded. No code, migration, gate, schedule, policy
-or order path changed; no tests apply.
+before any nowcast input was downloaded, then ran the same day. Research script and
+public download only: no application code, migration, gate, schedule, policy or order
+path changed; no PHPUnit tests apply. [Results](EDGE-HYPOTHESIS-REGISTER.md#eh-001-results-computed-2026-12-12-after-the-pre-registration).
 
 - [x] Register gate and candidate table written; existing rejected lines recorded.
 - [x] EH-001 pre-registered: inputs, point-in-time rule, one-parameter model, split,
   scores, bootstrap, primary/secondary/fail rules and known limits.
-- [ ] Owner accepts the Cleveland Fed nowcast as a public research input.
-- [ ] Step 1: download nowcast history, record hash, confirm vintage dates exist
-  (stop and record if not).
-- [ ] Steps 2–5: development results, one holdout computation, dated verdict.
+- [x] Owner accepts the Cleveland Fed nowcast as a public research input (December 12
+  instruction to continue evaluating and testing the next strategy; recorded in the register).
+- [x] Step 1: `nowcast_month.json` (7,734,884 bytes, SHA-256 `289883c3…505b5`) filed with
+  a manifest after pre-registration commit `0733a0a`; dated daily vintages present for
+  162 months from July 2013; publisher's 2023 commentary confirms real-time publication.
+- [x] Steps 2–5: development scored 21:53 UTC (123 markets / 29 months at 1 h), holdout
+  once at 21:55 UTC (73 / 18). Market log loss beats the model and the blend in both
+  periods with intervals above zero on the market's side. **Verdict: no edge found;**
+  the single-input nowcast line ends. Trading rule not scored, as pre-registered.
+  `research/kalshi/cpi_nowcast_test.py`, results in `research/kalshi/results/`.
 - [ ] Next register entries (EH-002 to EH-005) chosen by the owner.
+## Kalshi intra-event consistency scan (December 12 UTC, research only, no deployment)
+
+Pre-registered at 18:16 UTC (commit `89a0bb5`, before any price was read) and scored
+the same day: three arithmetic identities that legs of one Kalshi event must satisfy
+(one-of-N YES asks summing below 1 or NO asks below N-1; hourly ladder monotonicity
+across adjacent strikes; range price equal to the difference of the adjacent
+above/below strikes), each at the same candle-close minute for every leg, with the
+taker fee 0.07 x P x (1 - P) charged per leg. Public GETs only, generic client name,
+no credential, no order, at most 2 requests/s with the live capture's quiet window.
+
+- [x] Sample fixed from cached listings only: KXCRYPTOLEAD15M 5,735 five-leg events
+  (2026-10-11 to 2026-12-10), KXBTCD+KXBTC 166 complete hours (December 1–10),
+  KXETHD+KXETH 132 complete hours (December 4–10); 1,981 batch requests, 0 missing.
+- [x] Decision minutes 10 and 5 before close (15-minute events), 40 and 20 before
+  close (hourly); a violation qualifies only at 1 cent or more per set after all fees;
+  verdict needs 5% of events with a qualifying set, the test 3A bar.
+- [x] **Result: no exploitable inconsistency on any identity or series.** Ladder and
+  range identities: 0 qualifying sets at any decision minute (and none within a tenth
+  of a cent in 298 ladder hours). Coin Race: 4 qualifying "buy every NO" sets out of
+  19,824 (0.04–0.05% of events), each lasting a minute, at leader flips, in books whose
+  smallest leg typically holds under one contract. Carry-forward, any-pair and tail
+  sensitivity scans found nothing more. Realized payoffs matched guaranteed payoffs.
+- [x] Conclusion recorded: with test 3A, the model-free question is closed; under the
+  owner's stopping rule the Kalshi research track closes and the KXBTC15M forward
+  capture runs out its clock to February 6, 2027.
+- [ ] Not done: no change under `app/`; no tests added (research script only); the
+  October 1–10 ladder hours (pre-cutoff) and the SOL hourly series were not scanned.
+
+Script `research/kalshi/consistency_arb.py`; report `research/kalshi/results/consistency-arb.json`.
+[Pre-registration and results](KALSHI-HISTORICAL-PRICE-TESTS.md#consistency-pre-registration-arithmetic-identities-inside-kalshi-events-recorded-2026-12-12-1816-utc-before-any-of-these-prices-were-read).
 
 ## Robinhood quote contract review (December 10)
 
@@ -41,6 +135,34 @@ or order path changed; no tests apply.
 No broker mutation, migration or backfill used as a test. OFF v11 and verified
 ON v12 are recorded; 62 flags/environment and all prior agents preserved.
 [Exact contract and release boundary](QUOTE-CONTRACT-REVIEW-2026-12-10.md).
+
+## Kalshi L10 cross-market historical test (December 10 UTC, research only, no deployment)
+
+Pre-registered at 16:32 UTC (commit `02c2de5`, before any price was read) and scored
+the same day: the round-2 10-minute long-shot rule, unchanged (0.15 / 0.85 at two
+thirds of market life, taker fee 0.07 x P x (1 - P)), on seven other one-market-per-
+event 15-minute series. Public GETs only, generic client name, no credential, no order.
+
+- [x] Discovery: 150 sub-daily series counted; 77 with 2,000+ settled markets, all
+  quadratic fees at multiplier 1; only 15-minute up/down series are one market per event.
+- [x] Sample fixed before download: KXETH15M, KXSOL15M, KXXRP15M, KXDOGE15M (10,000 most
+  recent markets each), KXGOLD15M, KXWTI15M, KXEURUSD15M (all); 63,450 candle files,
+  zero download errors. Throttled from 16:52 UTC to 2 requests/s with a 20-second quiet
+  window at every fifth minute after the live capture's 16:50:05 read was rate-limited
+  (`PROVIDER_RATE_LIMITED`); recorded as a method amendment before scoring.
+- [x] Pass rule (stricter than round 2): mean net > 0 and day-bootstrap 95% interval
+  above zero in both chronological halves. **Result: 0 of 7 pass**; pooled 32,661
+  trades +0.0002 per contract (-0.0028 to +0.0031); EURUSD negative (-0.0151); Gold
+  whole-sample interval barely above zero but fails per half. KXBTC15M's round-2
+  sample also fails this stricter rule (first-half interval includes zero).
+- [x] Conclusion recorded: the long-shot overpricing is not a general pattern in
+  fast-settling Kalshi markets. The BTC forward capture continues unchanged to its
+  February 6, 2027 evaluation with a lowered prior; it is not widened to other series.
+- [ ] Not done: no change under `app/`; no tests added (research scripts only); the
+  other 15 one-market-per-event series and all ladder series remain untested.
+
+Script `research/kalshi/l10_cross_market.py`; report `research/kalshi/results/l10-cross-market.json`.
+[Pre-registration, amendment and results](KALSHI-HISTORICAL-PRICE-TESTS.md#cross-market-pre-registration-l10-on-other-fast-settling-series-recorded-2026-12-10-1632-utc-before-any-of-their-prices-or-outcome-rates-were-read).
 
 ## Kalshi BTC 15-minute L10 forward paper capture (December 8 UTC, deployed and capturing)
 
